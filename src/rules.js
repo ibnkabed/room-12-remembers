@@ -10,7 +10,7 @@ export const REASONS = new RegExp(
   "separated|separation|separating|shelter|homeless|foster|abus|funeral|\\bdied\\b|death|grief|griev|bereav|pregnan|" +
   "cancer|chemo|\\brehab|addict|alcohol|\\bdrunk|self-harm|suicid|evict|deport|asylum|refugee|trauma|stammer|stutter|tourette|\\bdeaf|" +
   "sickle|\\bwets\\b|incontinen|migraine|infect|in hiding|social (worker|services)|philia\\b|arthrit|mutism|eczema|transplant|\\bclinic|medicat|medical (condition|reason|need)|" +
-  "probation|injunction|restraining|food (bank|parcel)|free (lunch|meal)|birth (mother|father|parent)|\\bbull(y|ied)", "i");
+  "probation|injunction|restraining|food (bank|parcel)|free (lunch|meal)|birth (mother|father|parent)|children's home|care home|\\bin care\\b|(support|case|key) worker|(mum|mom|mother|dad|father|parents?|brother|sister|uncle|aunt|partner) (is|are) (not|no longer) allowed|\\bbull(y|ied)", "i");
 
 // The writer says it is not for the classroom. Only a safety card may still leave such a note.
 const STAYS = /\b(do|does|don't|doesn't) (not )?need (this|to know|to do anything)|\bfor my records\b|\b(do not|don't) (discuss|share|repeat)|\bnobody (in class )?needs\b|\bconfidential\b|\bno action\b|\bnothing (for|to do for|to do in) (the )?class|\b(do not|don't) (raise|mention) (it|this)\b|\bleave the subject\b/i;
@@ -58,7 +58,7 @@ export function lostParts(older, newer, children) {
   });
 }
 
-const ALONG = /\bwherever\b|\beverywhere\b|\b(?:goes?|comes?|take|takes|bring|brings|along) (?:\S+ ){0,3}?with (?:you|the class|the children|them|him|her)\b/;
+const ALONG = /\bwherever\b|\beverywhere\b|\b(?:goes?|comes?|take|takes|bring|brings|along) (?:\S+ ){0,3}?with (?:you|the class|the children|them|(?:him|her)(?! (?!to |when|where|if |on |at |for |and |every)\w))\b/;
 /** Orders in a note that no card carries at all: none of their words arrived, whatever the ending. */
 export function untold(text, said, children) {
   if (staysHere(text)) return [];
@@ -154,7 +154,10 @@ export function bothNames(action, text, children) {
 
 /** Might this note change that older instruction? They share a word that carries meaning, or a number. A model says whether it does. */
 const DESK_WORDS = new Set("nurse teacher office ring call them does did will not off our out new now".split(" "));
-export function touches(text, action, children) {
+const NEW_NUMBER = /\b(number|extension|phone|line)\b/i, CALLS = /\b(call|ring|phone|dial)\b[^.!?]*?\b\d+\b/i;
+export function touches(text, action, children, sameDesk = false) {
+  // "I have a new number, 26" does not say which one it was. Every line of that desk that says whom to ring is looked at.
+  if (sameDesk && NEW_NUMBER.test(text) && /\d/.test(text) && CALLS.test(action)) return true;
   const root = (w) => w.slice(0, 5), of = (t) => [...meaning(t, children).filter((w) => !DESK_WORDS.has(w)), ...(plain(t).match(/\b\d+([:.]\d+)?\b/g) || []), ...childrenIn(t, children)].map(root);
   const y = new Set(of(action));
   return of(text).some((w) => y.has(w));
