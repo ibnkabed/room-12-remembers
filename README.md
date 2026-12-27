@@ -77,7 +77,7 @@ npm run measure:report  # the first result, added up from measure/results
 ## The public site
 
 - The class it opens with was written to Meko once, by `scripts/ready.js`, and every record and trace in `seed/ready.json` carries the id Meko gave it. All visitors share it, so looking costs nothing.
-- What a visitor writes is in their own copy and in our Meko datapacks. The copy is erased a week after its last change. The words in Meko are not.
+- What a visitor writes is in their own copy and, while Meko answers, in our Meko datapacks. The copy is erased a week after its last change. The words in Meko are not.
 - A lesson approved on the public site is not promoted to Meko's shared memory: strangers would be teaching each other's substitutes.
 - When Meko does not answer or its free allowance is used up, the visitor's copy carries on alone, and "Why?" says that the trace is not live. When the model's free allowance for the day is used up, a new note becomes "Ring before the bell".
 

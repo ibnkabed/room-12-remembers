@@ -51,7 +51,7 @@ async function why({ n, id }) {
       w.replaced ? [el("dt", { textContent: "Changed" }), el("dd", { textContent: "It takes the place of an older instruction." })] : null,
       w.written ? [el("dt", { textContent: "Written" }), el("dd", { textContent: new Date(w.written).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) })] : null,
       el("dt", { textContent: "The reason" }), el("dd", { textContent: `If there is one, it stays with ${w.called}.` })),
-      el("h3", { textContent: "Where Meko keeps this" }), el("p", { className: "soft", textContent: w.trace.live ? "This answer was read from the decision trace just now, not from the page." : "Meko is not answering at the moment, so this is the copy of the trace kept beside it." }), el("dl", {},
+      el("h3", { textContent: "Where Meko keeps this" }), el("p", { className: "soft", textContent: w.trace.live ? "This answer was read from the decision trace just now, not from the page." : "Meko did not show this turn just now, so this is the copy of the trace kept beside it." }), el("dl", {},
       w.trace.conversation ? [el("dt", { textContent: "Conversation" }), el("dd", {}, el("code", { textContent: w.trace.conversation }))] : null,
       w.trace.message ? [el("dt", { textContent: "Turn" }), el("dd", {}, el("code", { textContent: w.trace.message }))] : null,
       w.trace.memory ? [el("dt", { textContent: "Memory" }), el("dd", {}, el("code", { textContent: w.trace.memory }))] : null), close);
@@ -157,7 +157,7 @@ try {
   room = await api("room"); date = room.days[0].date;
   if (room.copies) {
     if (!/^v[a-z0-9]{20,36}$/.test(space)) space = myCopy();
-    $("copy").replaceChildren("This is your own copy of the class. Change anything: no other visitor sees it, and it is erased after a week. What you write is also kept in our Meko account, so invent everybody. ",
+    $("copy").replaceChildren("This is your own copy of the class. Change anything: no other visitor sees it, and it is erased after a week. What you write may also be kept in our Meko account, so invent everybody. ",
       el("button", { className: "quiet", textContent: "Start again", onclick: () => { newCopy(); location.assign(location.pathname); } }));
   }
   $("version").textContent = `Version ${room.version}`; await show(); }
