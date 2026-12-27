@@ -1,0 +1,44 @@
+# Room 12 Remembers
+
+A substitute teacher walks into a class they have never met. By the first bell, they know the five things that matter today.
+
+Four agents share what they know through [Meko](https://mekodata.ai). The nurse, the class teacher and the office each keep a datapack of their own. The substitute's agent gets what to do, never the medical, family or legal reason, and says when something was kept.
+
+## What works
+
+1. A member of staff writes a note as they would to a colleague. A model proposes cards for that one note; the rules in `src/rules.js` decide what may leave the desk.
+2. The morning sheet: safety first, then what changed today, then what is due. Five things at the top.
+3. "Why was I told this?" is read back from the decision trace in Meko: who said it, by which rule, and the ids of the turn and the memory.
+4. The substitute asks. A card or the staff handbook answers. A private question is sent to the person who holds it. When nobody has said, that person is asked and the answer comes back.
+5. At the end of the day the substitute writes what they learned. It reaches the next substitute only after a yes: from the class teacher, or from the desk whose safety instruction it touches.
+
+## What Meko does here
+
+Separate datapacks for each desk, memories for every note and card, conversations with decision traces, context search over cards and the handbook in the knowledge base, the sheet as an artifact, and promoted memories for approved lessons.
+
+## Run it
+
+Node 22 or newer, no packages to install.
+
+| Name | Value |
+|---|---|
+| `MEKO_API_KEY` | your Meko key |
+| `MEKO_MCP_URL`, `MEKO_API_URL` | only for Meko on your own computer |
+| `DATAPACKS` | a name pattern, `room12-{who}` when left out |
+| `MODEL_URL`, `MODEL_NAME`, `MODEL_KEY` | any OpenAI-compatible chat address |
+| `MODEL_HEADERS`, `MODEL_EXTRA` | JSON, optional |
+
+```
+npm run seed     # the invented class
+npm start        # http://127.0.0.1:4112
+npm test         # the rules
+npm run day      # one whole day against a real Meko
+```
+
+`npm run stamp` writes the build number from committed code.
+
+## Honest limits
+
+- Everyone in Room 12 is invented. Do not put real children in it.
+- There is no sign-in: anyone who opens the page can sit at every desk. A school would need one.
+- A model reads the notes. The rules catch the mistakes we have seen, and each desk shows its writer exactly what the substitute reads.

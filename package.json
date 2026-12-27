@@ -1,0 +1,16 @@
+{
+  "name": "room-12-remembers",
+  "version": "0.1.0",
+  "description": "A substitute teacher walks into a class they have never met. By the first bell, they know the five things that matter today.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test",
+    "day": "node scripts/day.js",
+    "stamp": "node scripts/stamp.js"
+  }
+}

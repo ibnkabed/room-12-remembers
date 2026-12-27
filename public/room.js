@@ -1,0 +1,111 @@
+const $ = (id) => document.getElementById(id), main = $("main");
+const space = new URLSearchParams(location.search).get("space") || "main";
+let room, date, seat = "sub", turn = 0;
+
+/** Text only ever goes in as text. */
+function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k in e && k !== "list" ? (e[k] = v) : e.setAttribute(k, v);
+  e.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false));
+  return e;
+}
+async function api(path, body) {
+  const [p, q = ""] = path.split("?");
+  const r = await fetch(`/api/${p}?space=${space}&date=${date || ""}&${q}`.replace("&date=&", "&"), body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date, ...body }) });
+  const out = await r.json().catch(() => ({ error: "Room 12 did not answer. Try again." }));
+  if (!r.ok) throw new Error(out.error);
+  return out;
+}
+const list = (names) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+const pretty = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+
+/** A box to write in. send returns what to show under it. */
+function box({ label, hint, button, every, send }) {
+  const field = el("textarea", { id: `f${++turn}`, maxLength: 600, required: true, placeholder: hint || "" });
+  const always = every && el("input", { type: "checkbox" });
+  const go = el("button", { className: "go", textContent: button }), out = el("div", { role: "status" });
+  const form = el("form", {}, el("label", { htmlFor: field.id, textContent: label }), field, el("div", { className: "row" }, go, every && el("label", {}, always, every)), out);
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const was = go.textContent;
+    go.disabled = true; go.textContent = "One moment"; out.replaceChildren();
+    try { out.replaceChildren(await send(field.value, Boolean(always?.checked)) || ""); field.value = ""; }
+    catch (x) { out.replaceChildren(el("p", { className: "trouble", textContent: x.message })); }
+    go.disabled = false; go.textContent = was;
+  };
+  return form;
+}
+
+async function why(n) {
+  const box = $("why"), close = el("button", { textContent: "Close", onclick: () => box.close() });
+  box.replaceChildren(el("p", { textContent: "Reading the trace" }), close);
+  box.showModal();
+  try {
+    const w = await api(`why?line=${n}`);
+    box.replaceChildren(el("h2", { textContent: "Why was I told this?" }), el("dl", {},
+      el("dt", { textContent: "Who said it" }), el("dd", { textContent: w.learnedBy ? `${w.learnedBy}, approved by ${w.name}` : `${w.name}, ${w.called}` }),
+      el("dt", { textContent: "The rule" }), el("dd", { textContent: w.why[0].toUpperCase() + w.why.slice(1) }),
+      w.replaced ? [el("dt", { textContent: "Changed" }), el("dd", { textContent: "It takes the place of an older instruction." })] : null,
+      el("dt", { textContent: "The reason" }), el("dd", { textContent: `If there is one, it stays with ${w.called}.` }),
+      el("dt", { textContent: "Meko trace" }), el("dd", {}, el("code", { textContent: w.trace.message })),
+      el("dt", { textContent: "Meko memory" }), el("dd", {}, el("code", { textContent: w.trace.memory }))), close);
+  } catch (x) { box.replaceChildren(el("p", { className: "trouble", textContent: x.message }), close); }
+}
+
+const lines = (rows) => el("ol", {}, rows.map((l) => el("li", {}, el("b", { textContent: l.n }),
+  el("button", { onclick: () => why(l.n), title: "Why was I told this?" }, l.text, el("small", { textContent: l.learnedBy ? `from ${l.learnedBy}` : `from ${room.desks[l.from].called}` })))));
+
+async function sheet(mine) {
+  const [s, asked] = await Promise.all([api("sheet"), api("asked")]);
+  if (mine !== turn) return;
+  const n = s.kept.reduce((a, k) => a + k.count, 0), count = ["Nothing", "One thing", "Two things", "Three things", "Four things", "Five things"][s.first.length];
+  const answers = el("div");
+  const showAsked = (rows) => answers.replaceChildren(...rows.map((q) => el("div", { className: "said" }, el("small", { textContent: q.text }), q.done ? q.answer : `Waiting for ${q.called}.`)));
+  showAsked(asked);
+  main.replaceChildren(
+    el("section", { className: "sheet" },
+      el("h2", { textContent: `${count} to know before the ${s.bell} bell` }), lines(s.first),
+      s.later.length ? [el("h3", { textContent: "Also today" }), lines(s.later)] : null,
+      s.lessons.length ? [el("h3", { textContent: "Learned by the last substitute" }), lines(s.lessons)] : null,
+      s.more.length ? el("details", {}, el("summary", { textContent: `Good to know (${s.more.length})` }), lines(s.more)) : null,
+      s.traced ? null : el("p", { className: "trouble", textContent: "The trace of this sheet is not saved yet. Open it again in a moment." }),
+      n ? el("p", { className: "kept", textContent: `${n === 1 ? "One thing was" : `${n} things were`} kept from you. If you need more, ask ${list(s.kept.map((k) => k.called)).replace(" and ", " or ")}.` }) : null),
+    el("section", { className: "sheet" }, box({ label: "Ask Room 12", hint: "Where is the hall pass?", button: "Ask",
+      send: async (text) => { const a = await api("ask", { text }); showAsked(await api("asked")); return a.kind === "unknown" ? "" : el("div", { className: "said" }, el("small", { textContent: text }), a.text); } }), answers),
+    el("section", { className: "sheet" }, box({ label: "What did you learn today?", hint: "Something that would help the next substitute", button: "Send for approval",
+      send: async (text) => { const l = await api("learn", { text }); return el("div", { className: "said", textContent: `${l.name} will read it first. With a yes, the next substitute will know.` }); } })));
+}
+
+async function desk(who, mine) {
+  const d = await api(`desk?who=${who}`);
+  if (mine !== turn) return;
+  const again = () => show();
+  const parts = [el("section", { className: "sheet" }, el("h2", { textContent: `${d.name}'s desk` }),
+    box({ label: "What should Room 12 know?", hint: "Write it as you would to a colleague. Reasons stay here.", button: "Tell Room 12", every: "Every day, not just today",
+      send: async (text, every) => { await api("tell", { who, text, every }); again(); } }))];
+  if (d.asked.length) parts.push(el("section", { className: "sheet" }, el("h2", { textContent: "Questions waiting for you" }), d.asked.map((q) => el("div", { className: "note" },
+    box({ label: q.text, button: "Answer", every: "True every day", send: async (text, every) => { await api("answer", { who, id: q.id, text, every, date: q.date }); again(); } })))));
+  if (d.lessons.length) parts.push(el("section", { className: "sheet" }, el("h2", { textContent: "From the substitute, for you to approve" }), d.lessons.map((l) => {
+    const act = async (yes, b) => { b.parentNode.querySelectorAll("button").forEach((x) => (x.disabled = true)); try { await api("review", { who, id: l.id, yes, date: l.date }); again(); } catch (x) { b.parentNode.append(el("p", { className: "trouble", textContent: x.message })); } };
+    return el("div", { className: "note" }, el("p", { textContent: l.text }), el("small", { textContent: `${l.by}, ${pretty(l.date)}. The next substitute would read:` }),
+      l.cards.length ? l.cards.map((c) => el("div", { className: "card", textContent: c })) : el("div", { className: "card stays", textContent: "Nothing. This is private, so it stays with you." }),
+      el("div", { className: "row", style: "margin-top:10px" }, l.cards.length ? el("button", { className: "go", textContent: "Yes, pass it on", onclick: (e) => act(true, e.target) }) : null, el("button", { textContent: "Do not pass it on", onclick: (e) => act(false, e.target) })));
+  })));
+  parts.push(el("section", { className: "sheet" }, el("h2", { textContent: "What you wrote, and what the substitute reads" }), d.notes.map((n) => el("div", { className: "note" }, el("p", { textContent: n.text }), el("small", { textContent: n.date ? "Today only" : "Every day" }),
+    n.cards.map((c) => c.state === "said" ? el("div", { className: "card", textContent: c.text }) : el("div", { className: "card stays", textContent: c.state === "kept" ? "Stays with you." : c.text ? `${c.text} (${c.state})` : c.state }))))));
+  main.replaceChildren(...parts);
+}
+
+async function show() {
+  const mine = ++turn, day = room.days.find((d) => d.date === date);
+  $("who").textContent = `${day.substitute} teaches today`;
+  $("days").replaceChildren(...room.days.map((d) => el("button", { textContent: pretty(d.date), ariaPressed: d.date === date, onclick: () => { date = d.date; show(); } })));
+  const seats = [["sub", day.substitute], ...Object.entries(room.desks).map(([k, v]) => [k, v.name])];
+  $("seats").replaceChildren(...seats.map(([k, name]) => el("button", { textContent: name, ariaPressed: k === seat, onclick: () => { seat = k; show(); } })));
+  main.replaceChildren(el("p", { className: "wait", textContent: seat === "sub" ? "Asking the nurse, the teacher and the office" : "Opening the desk" }));
+  try { await (seat === "sub" ? sheet(turn) : desk(seat, turn)); }
+  catch (x) { if (mine === turn) main.replaceChildren(el("p", { className: "trouble", textContent: x.message }), el("button", { textContent: "Try again", onclick: show })); }
+}
+
+try { room = await api("room"); date = room.days[0].date; $("version").textContent = `Version ${room.version}`; await show(); }
+catch (x) { main.replaceChildren(el("p", { className: "trouble", textContent: x.message })); }

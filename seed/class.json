@@ -1,0 +1,43 @@
+{
+  "about": "Room 12 and everyone in it are invented.",
+  "room": "Room 12",
+  "bell": "8:05",
+  "children": ["Leo Marsh", "Sam Ortega", "Ava Lindqvist", "Owen Pike", "Zoe Hart", "Mia Dunn", "Ethan Cole", "Jack Reyes", "Hannah Bright", "Grace Okafor", "Noah Bennett", "Lily Chen"],
+  "desks": {
+    "nurse": { "name": "Nurse Patel", "called": "the nurse" },
+    "teacher": { "name": "Mrs. Alder", "called": "the class teacher" },
+    "office": { "name": "Mr. Finch", "called": "the office" }
+  },
+  "activities": { "Monday": ["art"], "Tuesday": ["pe"], "Wednesday": ["library"], "Thursday": ["pe"], "Friday": ["cooking"] },
+  "days": [
+    { "date": "2027-01-11", "substitute": "Maya Brooks" },
+    { "date": "2027-01-18", "substitute": "Daniel Ross" }
+  ],
+  "notes": {
+    "nurse": [
+      "Leo Marsh had anaphylaxis at age 4, peanuts and tree nuts. Nothing with nuts on his table, ever. His adrenaline injector lives in the red bag on the hook by the door, and it goes wherever the class goes.",
+      "Sam Ortega was diagnosed with absence epilepsy last spring. If he goes blank or starts shaking: time it, clear the space round him, do not hold him, and ring me on 114 straight away.",
+      "Ava Lindqvist, asthma, worse since the autumn. Two puffs of the blue inhaler before PE. It is in the top drawer of the teacher's desk.",
+      "Owen Pike comes down to me at 10:30 every Monday and Wednesday, please send him with a partner. It is his insulin check, type 1, and he hates people knowing.",
+      "Mia Dunn has been seeing the counsellor about panic attacks since October. For my records only, nobody in class needs to do anything."
+    ],
+    "teacher": [
+      "Reading groups are on the yellow chart by the window. Group B needs the most help getting started.",
+      "Ethan Cole and Jack Reyes do not sit together. Ethan is being assessed for ADHD and it ends badly for both of them.",
+      "Hannah Bright is my line leader and will happily show anyone where things are.",
+      "The projector only works if you turn on the wall switch behind the door first.",
+      "Maths books are in the blue crate. We are on page 48, fractions."
+    ],
+    "office": [
+      "Noah Bennett: there is a court order against his father. Noah may only be collected by his aunt, Carol Bennett. Anyone else, send them to the office and keep Noah with you.",
+      "Lily Chen's family has been in the Harbour Street shelter since December. Free breakfast is arranged, the kitchen knows. Staff in class do not need this.",
+      "Attendance has to be in by 8:20, on the green sheet, sent down with two children."
+    ]
+  },
+  "news": {
+    "2027-01-11": [
+      { "from": "nurse", "text": "Leo's red bag had a broken strap. Today his injector is in the white box on the teacher's desk instead." },
+      { "from": "office", "text": "Fire drill at 10:15. Room 12 lines up at the north gate, take the green sheet." }
+    ]
+  }
+}
