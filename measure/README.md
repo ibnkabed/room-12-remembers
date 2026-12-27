@@ -26,6 +26,10 @@ News that was true for one day only is not in the whole file on later days. That
 
 `run.js` does the runs and `report.js` adds them up. Every sheet, line by line, is in `results/`.
 
+## The second set
+
+The first result showed what was wrong: older instructions stayed on the sheet beside the news that changed them. The program was changed after that, so the sixty mornings can no longer prove anything about it. Thirty new ones, in three new rooms (`rooms2/`), were written after the change and committed before they were run. All three ways run on them, by the same rules. The sixty are also run again on the changed program, and that number is called tuned.
+
 ## Rules decided in advance
 
 - Temperature 0, one run of all sixty mornings for each way. A morning is not run again because its result is bad.

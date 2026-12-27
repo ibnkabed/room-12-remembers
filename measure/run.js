@@ -1,15 +1,16 @@
-// Measures one way on the sixty mornings: node measure/run.js memory|file|news [--try]
+// Measures one way on the sixty mornings: node measure/run.js memory|file|news [second|tuned|--try]
+// second = the thirty mornings written after the first result; tuned = the sixty again, on the program as it became.
 // It writes after every note and every morning, so a run that stopped goes on from the same place. --try uses a room that is not in the sixty.
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { open } from "../src/open.js";
 import { School } from "../src/school.js";
 import { DATES, morning } from "./key.js";
 import { score } from "./score.js";
-import { ROOMS } from "./rooms/index.js";
 
-const way = process.argv[2], trial = process.argv.includes("--try");
+const way = process.argv[2], trial = process.argv.includes("--try"), set = ["second", "tuned"].find((s) => process.argv.includes(s));
+const { ROOMS } = await import(set === "second" ? "./rooms2/index.js" : "./rooms/index.js");
 if (!["memory", "file", "news"].includes(way)) throw new Error("memory, file or news");
-const here = new URL("./", import.meta.url), out = new URL(`results/${trial ? "try-" : ""}${way}.json`, here);
+const here = new URL("./", import.meta.url), out = new URL(`results/${trial ? "try-" : set ? `${set}-` : ""}${way}.json`, here);
 const rooms = trial ? { 0: (await import("./try.js")).default } : ROOMS, dates = trial ? DATES.slice(0, 3) : DATES;
 await mkdir(new URL("results/", here), { recursive: true });
 const state = await readFile(out, "utf8").then(JSON.parse, () => ({ way, started: new Date().toISOString(), run: Date.now().toString(36), told: {}, first: {}, mornings: {} }));

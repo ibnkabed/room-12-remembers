@@ -1,6 +1,6 @@
 {
   "name": "room-12-remembers",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A substitute teacher walks into a class they have never met. By the first bell, they know the five things that matter today.",
   "type": "module",
   "private": true,

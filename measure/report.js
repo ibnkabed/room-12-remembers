@@ -1,9 +1,10 @@
-// Adds up what run.js wrote and prints the table for the README: node measure/report.js
+// Adds up what run.js wrote and prints the table for the README: node measure/report.js [second|tuned] [--detail]
 import { readFile } from "node:fs/promises";
+const set = ["second", "tuned"].find((s) => process.argv.includes(s));
 const NAMES = { memory: "Room 12 Remembers", file: "The whole file", news: "No memory" }, rows = [];
 const sum = (list, f) => list.reduce((a, x) => a + (f(x) || 0), 0), pc = (a, b) => `${a} of ${b} (${(100 * a / b).toFixed(1)}%)`;
 for (const way of Object.keys(NAMES)) {
-  const s = await readFile(new URL(`results/${way}.json`, import.meta.url), "utf8").then(JSON.parse, () => null);
+  const s = await readFile(new URL(`results/${set ? `${set}-` : ""}${way}.json`, import.meta.url), "utf8").then(JSON.parse, () => null);
   if (!s) continue;
   const m = Object.values(s.mornings), n = m.length, first = sum(Object.values(s.first), (x) => x.read);
   rows.push([NAMES[way], n, pc(sum(m, (x) => x.told), sum(m, (x) => x.due)), pc(sum(m, (x) => x.safetyTold), sum(m, (x) => x.safetyDue)), sum(m, (x) => new Set(x.leaks.map((l) => l.line)).size), sum(m, (x) => new Set(x.stale.map((l) => l.line)).size),
