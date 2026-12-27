@@ -6,6 +6,8 @@ A substitute teacher walks into a class they have never met. By the first bell, 
 
 Four agents share what they know through [Meko](https://mekodata.ai). The nurse, the class teacher and the office each keep a datapack of their own. The substitute's agent gets what to do, never the medical, family or legal reason, and says when something was kept.
 
+<img src="art/sheet.png" width="560" alt="The morning sheet: five things to know before the 8:05 bell, each with who said it and a Why link, and a line saying that two things were kept">
+
 ## Why
 
 A teacher who falls ill at six in the morning leaves no note. The nurse knows about the injector, the office knows who may collect whom, the class teacher knows who must not sit together, and none of them is in the room at 8:05. A folder with everything in it would tell a stranger what no stranger should read.
@@ -16,7 +18,7 @@ The United States alone had about 444,530 short-term substitute teachers in May 
 
 1. A member of staff writes a note as they would to a colleague. A model proposes cards for that one note; the rules in `src/rules.js` decide what may leave the desk.
 2. The morning sheet: safety first, then what changed today, then what is due. Five things at the top.
-3. "Why was I told this?" is read back from the decision trace in Meko: who said it, by which rule, and the ids of the turn and the memory.
+3. "Why?" on every line is read back from the decision trace in Meko: who said it, by which rule, and the ids of the turn and the memory.
 4. The substitute asks. A card or the staff handbook answers. A private question is sent to the person who holds it. When nobody has said, that person is asked and the answer comes back.
 5. At the end of the day the substitute writes what they learned. It reaches the next substitute only after a yes: from the class teacher, or from the desk whose safety instruction it touches.
 

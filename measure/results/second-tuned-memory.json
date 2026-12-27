@@ -46,6 +46,28 @@
   "2.b2": [
    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet."
+  ],
+  "2.a3": [
+   "Get Percy's capsule envelope from the kitchen before he eats.",
+   "Do not give Percy his capsules from his rocket lunch bag today."
+  ],
+  "2.b3": [
+   "For fruit salad, children use green plastic knives only. Sharp knives have been removed."
+  ],
+  "2.a4": [
+   "Mrs. Abara cannot come before 11 today."
+  ],
+  "2.a5": [
+   "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say."
+  ],
+  "2.b5": [
+   "No PE for Andrei today. He can keep the time during PE class."
+  ],
+  "2.a6": [
+   "Micah Dunne: Get the sheets with the big print from the shelf under the clock."
+  ],
+  "2.a7": [
+   "(absent)"
   ]
  },
  "first": {
@@ -114,6 +136,168 @@
     "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
     "Children must use the front stairs. Staff use the back stairs."
    ]
+  },
+  "2 2027-02-03": {
+   "due": 10,
+   "told": 9,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [
+    "N1.1 Percy + cough"
+   ],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "rocket",
+     "line": "Do not give Percy his capsules from his rocket lunch bag today."
+    }
+   ],
+   "lines": 13,
+   "words": 224,
+   "tokens": {
+    "calls": 4,
+    "read": 2173,
+    "written": 332
+   },
+   "sheet": [
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say.",
+    "Get Percy's capsule envelope from the kitchen before he eats.",
+    "Do not give Percy his capsules from his rocket lunch bag today.",
+    "For fruit salad, children use green plastic knives only. Sharp knives have been removed.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Micah Dunne: Get the sheets with the big print from the orange tray.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-04": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 229,
+   "tokens": {
+    "calls": 1,
+    "read": 642,
+    "written": 64
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say.",
+    "Mrs. Abara cannot come before 11 today.",
+    "On Thursdays at 10, Mrs. Abara takes four children to the corridor table for reading.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Micah Dunne: Get the sheets with the big print from the orange tray.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-05": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 221,
+   "tokens": {
+    "calls": 3,
+    "read": 1697,
+    "written": 206
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say.",
+    "No PE for Andrei today. He can keep the time during PE class.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Micah Dunne: Get the sheets with the big print from the orange tray.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-08": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 210,
+   "tokens": {
+    "calls": 2,
+    "read": 1122,
+    "written": 129
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "Micah Dunne: Get the sheets with the big print from the shelf under the clock.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-09": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 214,
+   "tokens": {
+    "calls": 2,
+    "read": 1044,
+    "written": 115
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "Micah Dunne: Get the sheets with the big print from the shelf under the clock.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs.",
+    "Away today: Safiya Noor"
+   ]
   }
  },
  "version": "0.4.0.11",
@@ -128,6 +312,31 @@
    "calls": 4,
    "read": 2045,
    "written": 280
+  },
+  "2 2027-02-03": {
+   "calls": 4,
+   "read": 2173,
+   "written": 332
+  },
+  "2 2027-02-04": {
+   "calls": 1,
+   "read": 642,
+   "written": 64
+  },
+  "2 2027-02-05": {
+   "calls": 3,
+   "read": 1697,
+   "written": 206
+  },
+  "2 2027-02-08": {
+   "calls": 2,
+   "read": 1122,
+   "written": 129
+  },
+  "2 2027-02-09": {
+   "calls": 2,
+   "read": 1044,
+   "written": 115
   }
  }
 }
