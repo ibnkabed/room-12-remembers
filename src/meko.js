@@ -10,7 +10,11 @@ export class Meko {
   async #send(method, url, body) {
     const headers = { Authorization: `Bearer ${this.key}`, "User-Agent": "room-12-remembers/1.0", Accept: "application/json, text/event-stream" };
     if (body) headers["Content-Type"] = "application/json";
-    const reply = await fetch(url, { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(45000) });
+    let reply;
+    for (let n = 1; !reply; n++) { // a dropped line is tried again; a record that was written twice is read once
+      try { reply = await fetch(url, { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(45000) }); }
+      catch (e) { if (n === 3 || e.name === "TimeoutError") throw e; await new Promise((r) => setTimeout(r, 400 * n)); }
+    }
     let text = await reply.text();
     if (!reply.ok) throw new Error(`Meko ${method} ${new URL(url).pathname}: ${reply.status} ${text.slice(0, 200)}`);
     if (/^(event:|data:|:)/.test(text)) text = text.split("\n").filter((l) => l.startsWith("data:")).pop().slice(5);
@@ -62,11 +66,13 @@ export class Meko {
 
   /** Every record of one space in a datapack, oldest first. */
   async records(pack, space) {
-    const out = [];
+    const out = [], seen = new Set();
     for (let page = 1; ; page++) {
       const d = await this.get(`/memories?datapack_id=${pack}&page_size=100&page=${page}`);
       for (const m of d.memories) {
-        const r = Meko.read(m.data ?? m.memory);
+        const text = m.data ?? m.memory, r = Meko.read(text);
+        if (seen.has(text)) continue;
+        seen.add(text);
         if (r?.fields?.space === space) out.push({ ...r, memory: m.id });
       }
       if (d.memories.length < 100) break;

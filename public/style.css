@@ -28,6 +28,9 @@ ol li button { text-align: left; border: 0; background: none; padding: 12px 0; b
 ol li button small { display: block; color: var(--soft); }
 details { margin-top: 20px; border-top: 1px solid var(--line); }
 summary { cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--board); min-height: 44px; }
+mark { background: var(--board); color: #fff; border-radius: 4px; padding: 1px 7px; font-size: 13px; margin-right: 8px; }
+.away { margin: 14px 0 0; }
+button.quiet { border: 0; background: none; color: var(--board); text-decoration: underline; padding: 6px 0; }
 .kept { border-top: 2px solid var(--board); margin: 18px 0 0; padding-top: 12px; font-weight: 600; }
 form { display: grid; gap: 10px; }
 label { font-weight: 600; }

@@ -4,10 +4,10 @@ import { DESKS, School } from "./school.js";
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const bad = (error, status = 400) => json({ error }, status);
 
-export function openApp({ meko, ask, packs, klass, version }) {
+export function openApp({ meko, ask, packs, klass, version, fresh }) {
   const schools = new Map();
   const schoolOf = (space) => {
-    if (!schools.has(space)) schools.set(space, new School({ meko, ask, packs, klass, space }));
+    if (!schools.has(space)) schools.set(space, new School({ meko, ask, packs, klass, space, fresh }));
     return schools.get(space);
   };
   return async function handle(request) {
@@ -21,9 +21,9 @@ export function openApp({ meko, ask, packs, klass, version }) {
     }
     const date = String(body.date || q.get("date") || klass.days[0].date);
     if (!klass.days.some((d) => d.date === date)) return bad("Room 12 has no morning on that date.");
-    const text = String(body.text || "").trim(), who = String(body.who || q.get("who") || "");
+    const text = String(body.text || "").replaceAll("||", "/").trim(), who = String(body.who || q.get("who") || "");
     const needs = (ok, say) => { if (!ok) throw Object.assign(new Error(say), { ask: true }); };
-    const written = () => needs(text.length > 2 && text.length <= 600 && !text.includes("||"), "Write between 3 and 600 letters.");
+    const written = () => needs(text.length > 2 && text.length <= 600, "Write between 3 and 600 letters.");
     const desk = () => needs(DESKS.includes(who), "Choose the nurse, the teacher or the office.");
     const school = schoolOf(space);
     try {
@@ -31,7 +31,7 @@ export function openApp({ meko, ask, packs, klass, version }) {
         case "GET /api/room": return json({ room: klass.room, bell: klass.bell, days: klass.days, desks: klass.desks, version });
         case "GET /api/sheet": return json(await school.sheet(date));
         case "GET /api/why": {
-          const why = await school.why(date, Number(q.get("line")));
+          const why = await school.why(date, Number(q.get("line")), /^[\w.-]{1,60}$/.test(q.get("card") || "") ? `${q.get("card")} | ` : "");
           return why ? json(why) : bad("Meko has no trace for that line.", 404);
         }
         case "GET /api/asked": return json(await school.asked(date));
@@ -43,6 +43,16 @@ export function openApp({ meko, ask, packs, klass, version }) {
           desk(); written();
           const done = await school.answer(who, String(body.id || ""), text, date, Boolean(body.every));
           return done ? json(done) : bad("That question was already answered.", 409);
+        }
+        case "POST /api/back": {
+          desk();
+          const done = await school.takeBack(who, String(body.id || ""));
+          return done ? json(done) : bad("That was already taken back.", 409);
+        }
+        case "POST /api/again": {
+          desk();
+          const done = await school.readAgain(who, String(body.id || ""));
+          return !done ? bad("That note was already read.", 409) : done.read ? json(done) : bad("It still cannot be read safely. The substitute is told to ring you.", 503);
         }
         case "POST /api/review": {
           desk();

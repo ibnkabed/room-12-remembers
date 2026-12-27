@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy } from "../src/rules.js";
+import { asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy } from "../src/rules.js";
 
 const children = ["Leo Marsh", "Noah Bennett", "Mia Dunn", "Ethan Cole", "Jack Reyes"];
 const about = (over) => ({ note: "N1", from: "nurse", date: "", text: "", children, called: "the nurse", ...over });
@@ -95,4 +95,35 @@ test("a drill that takes the green sheet does not cancel attendance on the green
   const existing = { c1: card({ id: "att", kind: "useful", action: "Send attendance on the green sheet down to the office with two children by 8:20 every day." }) };
   const raw = [{ kind: "safety", action: "Fire drill: At 10:15, line up Room 12 at the north gate and take the green sheet.", replaces: ["c1"] }];
   assert.deepEqual(tidy(raw, about({ from: "office", date: "2027-01-11", existing }))[0].replaces, []);
+});
+test("a child said to be away and then here gets every safety line back", () => {
+  const cards = [card({ id: "a", child: "Leo Marsh" }), card({ id: "b", kind: "absent", child: "Leo Marsh", date: "2027-01-11", at: "1" }), card({ id: "c", kind: "back", child: "Leo Marsh", date: "2027-01-11", at: "2" })];
+  assert.deepEqual(decide(cards.slice(0, 2), "2027-01-11", []).away, ["Leo Marsh"]);
+  const day = decide(cards, "2027-01-11", []);
+  assert.deepEqual([day.away, day.said.map((c) => c.id)], [[], ["a"]]);
+});
+test("a hurried hand writes names small, and a name that is a word is not found in one", () => {
+  assert.ok(isPrivateQuestion("why cant noah go with his dad", children));
+  assert.ok(!isPrivateQuestion("why will the bell ring early", [...children, "Will Hobbs"]));
+  assert.ok(isPrivateQuestion("Why is Will away so often?", [...children, "Will Hobbs"]));
+});
+test("an instruction with a reason beside it is noticed; a record is not one", () => {
+  assert.ok(asksSomething("Please never call on Ivy to read aloud. They laughed at her."));
+  assert.ok(asksSomething("No photos of Nina, not for anything."));
+  assert.ok(!asksSomething("Mia sees someone on Fridays. For my records only, nobody in class needs to do anything."));
+});
+test("the same words about one child in a fuller line are said once", () => {
+  const nuts = card({ id: "a", child: "Leo Marsh", action: "Leo Marsh: No food containing nuts on his table." });
+  const both = card({ id: "b", child: "Leo Marsh", date: "2027-01-11", action: "Leo Marsh: Injector in the white box. No food containing nuts on his table." });
+  assert.deepEqual(decide([nuts, both], "2027-01-11", []).said.map((c) => c.id), ["b"]);
+  assert.deepEqual(decide([nuts, { ...both, kind: "useful" }], "2027-01-11", []).said.length, 2);
+});
+test("a note about one child does not carry an old card about another", () => {
+  const existing = { c1: card({ id: "n", child: "Noah Bennett", action: "Only Carol Bennett may collect Noah at three." }) };
+  const raw = [{ kind: "safety", action: "Leo's bag is on the desk." }, { kind: "safety", child: "Noah Bennett", action: "Only Carol Bennett may collect Noah today at three." }];
+  assert.deepEqual(tidy(raw, about({ date: "2027-01-11", text: "Leo's bag is on the desk today.", existing })).map((c) => c.action), ["Leo's bag is on the desk."]);
+});
+test("three notes a desk could not have read ask for one call", () => {
+  const lost = (id, from) => card({ id, from, unread: true, action: "Ring before the bell." });
+  assert.deepEqual(decide([lost("a", "nurse"), lost("b", "nurse"), lost("c", "office")], "2027-01-11", []).said.map((c) => c.id), ["a", "c"]);
 });

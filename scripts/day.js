@@ -43,7 +43,7 @@ check("no inhaler on a day with no PE", !says(one, "inhaler"), one);
 check("it says something was kept, and whom to ask", one.kept?.reduce((n, k) => n + k.count, 0) === 2, one.kept);
 
 // 2. Why was I told this?
-const leo = lines(one).find((l) => /white box/.test(l.text)), why = await call(`why?date=${MON}&line=${leo?.n}`); seen.push(why);
+const leo = lines(one).find((l) => /white box/.test(l.text)), why = await call(`why?date=${MON}&line=${leo?.n}&card=${leo?.id}`); seen.push(why);
 check("why: the nurse, the rule, the trace in Meko", why.from === "nurse" && /safety/.test(why.why) && why.replaced > 0 && why.trace.message && why.trace.memory === leo.memory, why);
 
 // 3. Maya's questions

@@ -12,6 +12,13 @@ Four agents share what they know through [Meko](https://mekodata.ai). The nurse,
 4. The substitute asks. A card or the staff handbook answers. A private question is sent to the person who holds it. When nobody has said, that person is asked and the answer comes back.
 5. At the end of the day the substitute writes what they learned. It reaches the next substitute only after a yes: from the class teacher, or from the desk whose safety instruction it touches.
 
+## When something goes wrong
+
+- A note no model can read becomes "Ring before the bell", and the desk can have it read again.
+- What a model calls private is read a second time, so a reason never hides its instruction.
+- A desk that does not answer is named on the sheet. If Meko is away, the page shows the last sheet and its time.
+- A writer can take back a note or an approved lesson. What it had replaced is true again.
+
 ## What Meko does here
 
 Separate datapacks for each desk, memories for every note and card, conversations with decision traces, context search over cards and the handbook in the knowledge base, the sheet as an artifact, and promoted memories for approved lessons.
@@ -33,6 +40,7 @@ npm run seed     # the invented class
 npm start        # http://127.0.0.1:4112
 npm test         # the rules
 npm run day      # one whole day against a real Meko
+npm run people   # a simulation: invented people in three classrooms, each with their own copy
 ```
 
 `npm run stamp` writes the build number from committed code.
@@ -41,4 +49,5 @@ npm run day      # one whole day against a real Meko
 
 - Everyone in Room 12 is invented. Do not put real children in it.
 - There is no sign-in: anyone who opens the page can sit at every desk. A school would need one.
+- Meko keeps a shared memory until a person removes it on its site. Taking a lesson back shares a correction beside it.
 - A model reads the notes. The rules catch the mistakes we have seen, and each desk shows its writer exactly what the substitute reads.

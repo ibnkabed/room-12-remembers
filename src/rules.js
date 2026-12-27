@@ -7,10 +7,17 @@ export const dayOf = (date) => DAYS[new Date(date + "T12:00:00Z").getUTCDay()];
 export const REASONS = new RegExp(
   "allerg|anaphyl|asthma|epilep|seizure|diabet|insulin|co?eliac|gluten|adhd|autis|dyslex|anxiety|anxious|panic|depress|counsel|" +
   "therap|diagnos|syndrome|disorder|surgery|hospital|concuss|injur|illness|\\bcourt\\b|custody|police|arrest|prison|divorc|" +
-  "separated|separation|separating|shelter|homeless|foster|abus|funeral|\\bdied\\b|death|grief|griev|bereav|pregnan", "i");
+  "separated|separation|separating|shelter|homeless|foster|abus|funeral|\\bdied\\b|death|grief|griev|bereav|pregnan|" +
+  "cancer|chemo|\\brehab|addict|alcohol|\\bdrunk|self-harm|suicid|evict|deport|asylum|refugee|trauma|stammer|stutter|tourette|\\bdeaf|" +
+  "sickle|\\bwets\\b|incontinen|migraine|infect|in hiding|social worker|\\bbull(y|ied)", "i");
 
 // The writer says it is not for the classroom. Only a safety card may still leave such a note.
 const STAYS = /\b(do|does|don't|doesn't) (not )?need (this|to know|to do anything)|\bfor my records\b|\b(do not|don't) (discuss|share|repeat)|\bnobody (in class )?needs\b|\bconfidential\b|\bno action\b/i;
+
+/** A note that tells somebody to do or avoid something, and was not marked as staying. It may not vanish as private. */
+const ORDER = /\b(please|never|always|must|only|don't|do not|no|not|keep|let|ring|send|give|make sure|ask|sit|watch|avoid|needs? to|has to|have to)\b/i;
+export const staysHere = (text) => STAYS.test(plain(text));
+export const asksSomething = (text) => !staysHere(text) && ORDER.test(plain(text));
 
 const EVENT = /\b((fire|evacuation|lockdown) drill|(field|school|class) trip|assembly|photo day)\b/i;
 
@@ -47,13 +54,15 @@ export function lostParts(older, newer, children) {
   });
 }
 
+/** Names that are also words count only with a capital letter; a hurried hand writes the others small. */
+const ALSO_WORDS = new Set("will may mark grace rose hope art bill faith joy ivy frost hart cole pike brown green white black young long short day".split(" "));
 export const childrenIn = (text, children) => children.filter((c) =>
-  c.split(" ").some((name) => new RegExp(`\\b${name}\\b`).test(text || "")));
+  c.split(" ").some((name) => new RegExp(`\\b${name}\\b`, ALSO_WORDS.has(name.toLowerCase()) ? "" : "i").test(text || "")));
 
 /** A question about why, or about a private matter, of a child it names. */
 export function isPrivateQuestion(text, children) {
   return childrenIn(text, children).length > 0 &&
-    (REASONS.test(text) || /\bwhy\b|wrong with|matter with|happened to|problem with|at home\b|parents?\b|father|mother|\bdad\b|\bmum\b|\bmom\b/i.test(text));
+    (REASONS.test(text) || /\bwhy\b|wrong with|matter with|happened to|problem with|at home\b|parents?\b|father|mother|famil|\bdad\b|\bmum\b|\bmom\b|medical|condition|medicine|\bsick\b|\bill\b|\bsecret/i.test(text));
 }
 
 /**
@@ -65,14 +74,16 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
   const cards = [];
   for (const c of Array.isArray(raw) ? raw : []) {
     const action = String(c.action || "").trim();
-    if (action && old.some((o) => plain(o.action) === plain(action))) continue; // an old card said again is not news
-    let kind = ["safety", "today", "useful", "private", "absent"].includes(c.kind) ? c.kind : "useful";
+    // An old card said again is not news, and neither is one in new words about another child than the note names.
+    if (action && old.some((o) => plain(o.action) === plain(action) || (o.child && childrenIn(text, children).length && !childrenIn(text, [o.child]).length && alike(o.action, action) > 0.7))) continue;
+    let kind = ["safety", "today", "useful", "private", "absent", "back"].includes(c.kind) ? c.kind : "useful";
     let child = children.find((n) => plain(n) === plain(c.child)) || (childrenIn(action || text, children).length === 1 ? childrenIn(action || text, children)[0] : "");
-    if (kind === "absent" && (!child || !date)) continue;
-    if (kind !== "private" && kind !== "absent" && !action) kind = "private";
-    if (kind !== "safety" && kind !== "absent" && STAYS.test(plain(text))) kind = "private";
+    const roll = kind === "absent" || kind === "back"; // who is here today
+    if (roll && (!child || !date)) continue;
+    if (kind !== "private" && !roll && !action) kind = "private";
+    if (kind !== "safety" && !roll && STAYS.test(plain(text))) kind = "private";
     if (kind === "private" && cards.some((o) => o.kind === "private")) continue; // one note, one thing kept
-    const silent = kind === "private" || kind === "absent";
+    const silent = kind === "private" || roll;
     let replaces = silent ? [] : (c.replaces || []).map((r) => existing[r]).filter(Boolean);
     // A model may call anything replaced. An instruction disappears only for one about the same matter.
     replaces = replaces.filter((o) => (!o.child || !child || o.child === child) && sameMatter(o.action, action, children, Boolean(child) && o.child === child));
@@ -109,22 +120,36 @@ export const unread = (note, from, date, called) => ({
   action: `${called[0].toUpperCase()}${called.slice(1)} left a message that could not be read safely. Ring before the bell.`,
 });
 
+export const silentDesk = (from, date, called) => ({
+  ...unread(`${from}-silent`, from, date, called), id: `${from}-silent`, why: "this desk did not answer", memory: "",
+  action: `${called[0].toUpperCase()}${called.slice(1)} could not be reached just now. Ring before the bell.`,
+});
+
 /** Which cards are true on this date, and why each one is said, kept or left out. */
 export function decide(cards, date, activities) {
   const day = dayOf(date);
   const live = cards.filter((c) => (!c.date || c.date === date) && (!c.since || date > c.since));
-  const gone = new Set(live.filter((c) => c.kind === "absent").map((c) => c.child));
+  const gone = new Set(); // the last word on a child counts
+  for (const c of [...live].sort((a, b) => String(a.at || "").localeCompare(String(b.at || "")))) if (c.kind === "absent") gone.add(c.child); else if (c.kind === "back") gone.delete(c.child);
   const replaced = new Set(live.flatMap((c) => c.replaces));
   const said = [], kept = [], left = [];
   for (const c of live) {
-    if (c.kind === "absent") continue;
+    if (c.kind === "absent" || c.kind === "back") continue;
     if (c.kind === "private") { kept.push({ ...c, why: "private: nothing to do in class" }); continue; }
     const out = c.child && gone.has(c.child) ? "absent today" : replaced.has(c.id) ? "replaced by newer word" :
       c.days.length && !c.days.includes(day) ? "not today" : c.activity && !activities.includes(c.activity) ? `no ${c.activity} today` : "";
     if (out) left.push({ ...c, why: out });
     else said.push({ ...c, why: c.kind === "safety" ? "safety is always said" : c.kind === "today" ? "changed today" : c.days.length ? "due today" : c.learnedBy ? "learned by a substitute, approved" : "helps today" });
   }
-  return { said, kept, left };
+  // One call to a desk is enough, however many of its notes could not be read.
+  for (const c of said.filter((x, i) => x.unread && said.findIndex((y) => y.unread && y.from === x.from) < i)) { said.splice(said.indexOf(c), 1); left.push({ ...c, why: "said once for this desk" }); }
+  // One child, one desk, the same words inside a fuller line: said once.
+  const inside = (a, b) => { const x = meaning(a.action, []), y = words(b.action); return x.length && x.filter((w) => y.has(w)).length / x.length >= 0.8; };
+  for (const c of [...said]) {
+    const fuller = c.child && said.find((d) => d !== c && d.child === c.child && d.from === c.from && (d.kind === "safety" || c.kind !== "safety") && d.action.length >= c.action.length && inside(c, d));
+    if (fuller) { said.splice(said.indexOf(c), 1); left.push({ ...c, why: "said in a fuller line" }); }
+  }
+  return { said, kept, left, away: [...gone] };
 }
 
 /** Who must approve a lesson: the desk whose safety card is about a child it names, else the class teacher. */

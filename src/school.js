@@ -1,18 +1,19 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { Meko } from "./meko.js";
-import { approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, tidy, unread } from "./rules.js";
+import { approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, silentDesk, asksSomething, staysHere, tidy, unread } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
 const SPLIT = `You are the {called} agent of a primary school. You turn one note of yours into cards for a substitute teacher who has never met the class.
 The substitute must know WHAT TO DO, and must never learn WHY when the why is medical, family or legal.
-Write one card per separate instruction or fact; children in one instruction share one card. Return JSON {"cards":[{"kind":"safety|today|useful|private|absent","child":"<full name or empty>","action":"<what the substitute does or needs, complete, max 35 words>","days":["Monday"],"activity":"pe|cooking|art|library or empty","replaces":["<ref>"]}]}
-kind: safety = a child could be hurt, taken by the wrong person or lost if this is not done. today = a change only for today. useful = helps the day run. absent = the child is not here today (action empty). private = nothing for the substitute to do; action empty.
+Write one card per separate instruction or fact; children in one instruction share one card. Return JSON {"cards":[{"kind":"safety|today|useful|private|absent|back","child":"<full name or empty>","action":"<what the substitute does or needs, complete, max 35 words>","days":["Monday"],"activity":"pe|cooking|art|library or empty","replaces":["<ref>"]}]}
+kind: safety = a child could be hurt, taken by the wrong person or lost if this is not done. today = a change only for today. useful = helps the day run. absent = the child is not here today (action empty). back = a child who was said to be absent is here after all (action empty). private = nothing for the substitute to do; action empty.
 action: keep every place, time, number, name, object and exception from the note. Never name an illness, a diagnosis, a treatment's purpose, a family event or a legal matter, never hint at one, and never say that something is being kept quiet. The reader does not know who "I" or "me" is: write the {called} instead. An ordinary school event is no secret: name the drill, the trip or the visitor. Describe what can be seen, not what it is called. Example: "Tom has haemophilia, any cut needs pressure and a call to 12" becomes "If Tom gets any cut, press on it firmly and call 12 at once."
 days and activity: only when the note limits the instruction to them, else empty.
 replaces: refs of your existing cards that this note makes wrong or changes. The new card must then be complete on its own, repeating what still holds from the old one. When a thing has moved, name only its new place, never the old one; if it had to be carried along, it still does, from the new place.`;
 
 const REWRITE = `Rewrite this instruction for a substitute teacher so it keeps every place, time, number and name, but no longer says or hints at the reason. Return JSON {"action":"..."}`;
+const SECOND = `A colleague read this note from the {called} of a primary school and decided that a substitute teacher needs nothing from it. Check that. If the note asks the adult in the classroom to do, avoid, allow or notice anything, write exactly that, complete, with the child's name, every place, time and number, and without the reason: no illness, diagnosis, family event or legal matter, no hint that there is one. Example: "Never leave Tom with his uncle, there was an incident" becomes "Tom never leaves with his uncle. Keep him with you and ring the office." Return JSON {"action":"<or empty>","safety":true}; safety = a child could be hurt, taken by the wrong person, lost or put at risk if it is not done.`;
 const STILL = `An older instruction was changed by newer word. For each older sentence, is it now wrong because the newer word says something different about the same thing? A sentence the newer word does not speak about is not wrong. Return JSON {"wrong":[<numbers>]}`;
 const PICK = `Pick what a substitute teacher needs most before the first bell. Return JSON {"ids":["..."]}, best first.`;
 const ANSWER = `Answer a substitute teacher only from the passages, in one or two short sentences. If they do not answer the question, set known to false. Never guess. Return JSON {"known":true,"ids":["..."],"answer":"...","ask":"nurse|teacher|office"}; ask = who would know: nurse for health, teacher for lessons and the room, office for everything else.`;
@@ -22,8 +23,8 @@ const Cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 export class School {
   /** space keeps one visitor's class apart from another's inside the same four datapacks. */
-  constructor({ meko, ask, packs, klass, space = "main" }) {
-    Object.assign(this, { meko, ask, packs, klass, space });
+  constructor({ meko, ask, packs, klass, space = "main", fresh = 30000 }) {
+    Object.assign(this, { meko, ask, packs, klass, space, fresh });
     this.convs = new Map();
     this.shown = new Map();
     this.desks = new Map();
@@ -41,18 +42,22 @@ export class School {
   async read(who) {
     const rows = await this.#rows(who);
     const of = (k) => rows.filter((r) => r.kind === k).map((r) => ({ ...r.fields, memory: r.memory }));
+    const gone = new Set(of("BACK").map((b) => b.of)); // what its writer took back; whatever it had replaced is true again
     const closed = new Map(of("CLOSED").map((c) => [c.of, c]));
     const open = (list) => list.map((x) => ({ ...x, closed: closed.get(x.id) || null }));
-    return { cards: of("CARD"), notes: of("NOTE"), asked: open(of("ASKED")), lessons: open(of("LESSON")) };
+    return { gone, cards: of("CARD").filter((c) => !gone.has(c.note)), notes: of("NOTE").filter((n) => !gone.has(n.id)), asked: open(of("ASKED")), lessons: open(of("LESSON")) };
   }
 
-  /** Meko Cloud answers a limited number of reads a minute, so a desk is read once a minute and follows this program's own writing. */
+  /** Meko Cloud answers a limited number of reads a minute, so a desk is read twice a minute at most and follows this program's own writing. */
   #rows(who) {
     let held = this.desks.get(who);
-    if (!held || Date.now() - held.at > 60000) {
+    if (!held || Date.now() - held.at > this.fresh) {
+      const last = held;
       held = { at: Date.now(), rows: this.meko.records(this.packs[who], this.space) };
+      // Asked too often, or away for a moment: what was read in the last five minutes still helps.
+      if (last && Date.now() - last.at < 300000) held.rows = held.rows.catch((e) => { console.error("desk", who, e.message.slice(0, 80)); held.at = last.at; return last.rows; });
       this.desks.set(who, held);
-      held.rows.catch(() => this.desks.delete(who));
+      held.rows.catch(() => { if (this.desks.get(who) === held) this.desks.delete(who); });
     }
     return held.rows;
   }
@@ -77,6 +82,13 @@ export class School {
         existing_cards: now.map((c, i) => ({ ref: `c${i + 1}`, child: c.child, action: c.action })),
       });
       out = tidy(said.cards, about);
+      // A reason in a note must not hide its instruction. What a model calls private is read a second time.
+      if (out.every((c) => c.kind === "private") && !staysHere(text)) {
+        const again = await this.ask(SECOND.replaceAll("{called}", who), { note: text });
+        const child = childrenIn(text, this.klass.children);
+        if (String(again.action || "").trim()) out = tidy([{ kind: again.safety ? "safety" : "useful", child: child.length === 1 ? child[0] : "", action: again.action, days: out[0].days, activity: "" }], about);
+        else if (asksSomething(text) && !learnedBy) out = tidy([], about);
+      }
     } catch { out = tidy([], about); }
     for (const id of new Set(out.flatMap((c) => c.replaces))) { // what the newer word left out is still true, unless the newer word is against it
       const after = out.filter((c) => c.replaces.includes(id)), c = after[0];
@@ -100,22 +112,56 @@ export class School {
 
   /** A desk writes a note. The note stays there; its cards may leave. */
   async tell(who, text, date = "", extra = {}) {
-    const id = newId(who[0].toUpperCase());
+    const id = extra.id || newId(who[0].toUpperCase());
     const [conv, held] = await Promise.all([this.#conv(who, date || "standing"), this.read(who)]);
     const cards = extra.cards || await this.split(who, id, text, date, held.cards, extra.learnedBy);
-    await this.#save(who, conv, "NOTE", text, { id, text, date });
+    await this.#save(who, conv, "NOTE", text, { id, text, date, answers: extra.answers || "" });
     for (const c of cards) await this.#save(who, conv, "CARD", c.action || "(private)", c);
     return { id, text, date, cards };
   }
 
+  /** The writer takes a note, or a lesson they approved, back. Nothing is erased at the desk; it stops being true. */
+  async takeBack(who, id) {
+    const held = await this.read(who);
+    const lesson = held.lessons.find((l) => l.id === id && l.closed?.yes);
+    if (held.gone.has(id) || (!lesson && !held.notes.some((n) => n.id === id))) return null;
+    const conv = await this.#conv(who, "standing");
+    await this.#save(who, conv, "BACK", "taken back", { of: id });
+    // Meko keeps a shared memory until a person removes it on its own site, so the correction is shared beside it.
+    if (lesson?.closed.shared?.length) await this.#share(lesson.date, lesson.cards.filter((c) => c.action && !c.unread).map((c) => `No longer true, taken back by ${this.klass.desks[who].name}: ${c.action}`));
+    return { id };
+  }
+
+  /** A note no model could read when it was written is read again. */
+  async readAgain(who, id) {
+    const held = await this.read(who), note = held.notes.find((n) => n.id === id);
+    if (!note || !held.cards.some((c) => c.note === id && c.unread)) return null;
+    const next = newId(who[0].toUpperCase()), cards = await this.split(who, next, note.text, note.date, held.cards.filter((c) => c.note !== id));
+    if (cards.some((c) => c.unread)) return { read: false };
+    await this.tell(who, note.text, note.date, { id: next, cards, answers: note.answers });
+    await this.takeBack(who, id);
+    return { read: true };
+  }
+
   async #today(date) {
-    const held = Object.fromEntries(await Promise.all(DESKS.map(async (w) => [w, await this.read(w)])));
+    const silent = [];
+    const held = Object.fromEntries(await Promise.all(DESKS.map(async (w) => {
+      try { return [w, await this.read(w)]; }
+      catch (e) { console.error("desk", w, e.message); silent.push(w); return [w, { gone: new Set(), cards: [], notes: [], asked: [], lessons: [] }]; }
+    })));
+    if (silent.length === DESKS.length) throw new Error("no desk answered");
+    const day = this.#decide(held, date);
+    for (const w of silent) day.said.unshift(silentDesk(w, date, this.called(w)));
+    return day;
+  }
+
+  #decide(held, date) {
     return { held, ...decide(DESKS.flatMap((w) => held[w].cards), date, this.klass.activities[dayOf(date)] || []) };
   }
 
   /** The substitute's agent asks the three desks and writes one sheet. */
   async sheet(date) {
-    const { said, kept } = await this.#today(date);
+    const { said, kept, away } = await this.#today(date);
     const lines = inOrder(said);
     const lessons = said.filter((c) => c.kind === "useful" && c.learnedBy).slice(-3);
     const useful = said.filter((c) => c.kind === "useful" && !c.learnedBy && !lines.includes(c));
@@ -131,7 +177,7 @@ export class School {
     const kept_by = DESKS.map((w) => ({ from: w, called: this.called(w), count: kept.filter((c) => c.from === w).length })).filter((k) => k.count);
     const sheet = {
       date, day: dayOf(date), room: this.klass.room, bell: this.klass.bell, substitute: this.klass.days.find((d) => d.date === date)?.substitute || "the substitute",
-      first: all.slice(0, Math.min(5, lines.length)), later: all.slice(Math.min(5, lines.length), lines.length), lessons: all.slice(lines.length, lines.length + lessons.length), more: all.slice(lines.length + lessons.length), kept: kept_by,
+      first: all.slice(0, Math.min(5, lines.length)), later: all.slice(Math.min(5, lines.length), lines.length), lessons: all.slice(lines.length, lines.length + lessons.length), more: all.slice(lines.length + lessons.length), kept: kept_by, away,
     };
     // A teacher at the door needs the sheet even when its trace cannot be saved. The next look tries again.
     try { await this.#trace(date, sheet, all, kept); } catch (e) { console.error("trace", e.message); return { ...sheet, traced: false }; }
@@ -161,19 +207,22 @@ export class School {
   }
 
   /** "Why was I told this?", answered from the trace Meko kept, not from this program's memory. */
-  async why(date, n) {
+  async why(date, n, card = "") {
     const pack = this.packs.substitute, conversation = await this.#conv("substitute", date);
+    // The line is known by its card, so an older sheet's trace can never explain a newer line.
+    const mine = (p) => p.startsWith(`line ${n} | ${card}`);
     let turn;
-    for (let n = 0; n < 8 && !turn; n++) { // Meko Cloud shows a new turn a moment after it takes it
-      if (n) await new Promise((r) => setTimeout(r, 1000));
-      turn = (await this.meko.thread(pack, conversation)).filter((t) => (t.plan || []).some((p) => p.startsWith("line "))).pop();
+    for (let tries = 0; tries < 8 && !turn; tries++) { // Meko Cloud shows a new turn a moment after it takes it
+      if (tries) await new Promise((r) => setTimeout(r, 1000));
+      turn = (await this.meko.thread(pack, conversation)).filter((t) => (t.plan || []).some(mine)).pop();
     }
-    const row = turn?.plan.find((p) => p.startsWith(`line ${n} | `));
+    const row = turn?.plan.find(mine);
     if (!row) return null;
+    if (row.includes("-silent | ")) { const w = row.split(" | ")[2]; return { line: n, from: w, name: this.klass.desks[w].name, called: this.called(w), why: "this desk did not answer", written: "", learnedBy: "", replaced: 0, trace: { datapack: pack, conversation, message: turn.message_id, memory: "", at: turn.started_at } }; }
     const [, id, from, why, memory] = row.split(" | ");
-    const card = (await this.read(from)).cards.find((c) => c.id === id);
-    return { line: n, from, name: this.klass.desks[from].name, called: this.called(from), why, written: card?.at || "", learnedBy: card?.learnedBy || "",
-      replaced: card?.replaces.length || 0, trace: { datapack: pack, conversation, message: turn.message_id, memory, at: turn.started_at } };
+    const source = (await this.read(from)).cards.find((c) => c.id === id);
+    return { line: n, from, name: this.klass.desks[from].name, called: this.called(from), why, written: source?.at || "", learnedBy: source?.learnedBy || "",
+      replaced: source?.replaces.length || 0, trace: { datapack: pack, conversation, message: turn.message_id, memory, at: turn.started_at } };
   }
 
   /** Maya's own question. What nobody has told her goes to the person who would know. */
@@ -201,7 +250,7 @@ export class School {
       out = { kind: "unknown", id, from: target, cards: [], text: `Nobody has told me. I have asked ${this.called(target)}.` };
     }
     // Meko learns from every conversation, so a question about a child is kept only when its answer is a card.
-    const keep = out.kind === "known" || !names.length;
+    const keep = out.kind === "known" || (!names.length && !REASONS.test(text));
     await this.meko.turn(this.packs.substitute, "substitute", await this.#conv("substitute", date), newId("t"),
       keep ? text : "A question about a child, not kept here.", keep ? out.text : `Sent to ${this.called(out.from)}.`, `The answer is ${out.kind}.`, out.cards.map((i) => `from ${i}`).concat("end"));
     return out;
@@ -225,7 +274,8 @@ export class School {
   async asked(date) {
     const held = await Promise.all(DESKS.map(async (w) => [w, await this.read(w)]));
     return held.flatMap(([w, h]) => h.asked.filter((q) => q.date === date).map((q) => ({
-      id: q.id, text: q.text, from: w, called: this.called(w), done: Boolean(q.closed), answer: q.closed?.said || "" })));
+      id: q.id, text: q.text, from: w, called: this.called(w), done: Boolean(q.closed), 
+      answer: q.closed ? (h.gone.has(q.closed.note) ? `${Cap(this.called(w))} took this answer back.` : q.closed.said) : "" })));
   }
 
   /** The person answers. The answer is a note like any other: the rules read it before the substitute does. */
@@ -233,13 +283,15 @@ export class School {
     const q = (await this.read(who)).asked.find((x) => x.id === id && !x.closed);
     if (!q) return null;
     const when = every ? "" : date, whole = `The substitute asked: "${q.text}" Tell the substitute this answer: ${text}`;
-    const cards = await this.split(who, newId(who[0].toUpperCase()), whole, when, (await this.read(who)).cards);
+    const next = newId(who[0].toUpperCase()), cards = await this.split(who, next, whole, when, (await this.read(who)).cards);
     // Whoever answers means it to arrive. A model may not keep it back when it names no child and no reason.
     if (!cards.some((c) => c.action && !c.unread) && !REASONS.test(whole) && !childrenIn(whole, this.klass.children).length)
       cards.splice(0, cards.length, { ...cards[0], kind: when ? "today" : "useful", child: "", action: text, unread: false });
-    const note = await this.tell(who, whole, when, { cards });
+    // It was asked for, so it is no surprise at the top of the sheet. Safety still is.
+    for (const c of cards) if (c.kind === "today") c.kind = "useful";
+    const note = await this.tell(who, whole, when, { id: next, cards, answers: id });
     const said = note.cards.filter((c) => c.action).map((c) => c.action).join(" ") || `${Cap(this.called(who))} has read it, and it stays there. There is nothing you need to do.`;
-    await this.#save(who, await this.#conv(who, date), "CLOSED", said, { of: id, said });
+    await this.#save(who, await this.#conv(who, date), "CLOSED", said, { of: id, said, note: note.id });
     return { said, cards: note.cards };
   }
 
@@ -254,20 +306,27 @@ export class School {
     return { id, waiting: who, name: this.klass.desks[who].name };
   }
 
+  /** Puts sentences in Meko's shared memory, where every agent of the substitute's datapack reads them. */
+  async #share(date, texts) {
+    const at = { datapack_id: this.packs.substitute, agent_id: "substitute", conversation_id: await this.#conv("substitute", date) };
+    const kept = await Promise.all(texts.map((text) => this.meko.tool("memory_add", { ...at, text })));
+    const ids = kept.flatMap((k) => (k.results || []).map((r) => r.id)).filter(Boolean);
+    if (ids.length) await this.meko.tool("memory_promote", { ...at, memory_ids: ids });
+    return ids;
+  }
+
   /** That person says yes or no. Only then does it reach the next substitute, and Meko's shared memory. */
   async review(who, id, yes) {
     const lesson = (await this.read(who)).lessons.find((l) => l.id === id && !l.closed);
     if (!lesson) return null;
     const conv = await this.#conv(who, lesson.date);
     const cards = lesson.cards.filter((c) => c.action && !c.unread);
+    let shared = [];
     if (yes) {
       for (const c of cards) await this.#save(who, conv, "CARD", c.action, c);
-      const mine = await this.#conv("substitute", lesson.date);
-      const kept = await Promise.all(cards.map((c) => this.meko.tool("memory_add", { datapack_id: this.packs.substitute, agent_id: "substitute", conversation_id: mine, text: c.action })));
-      const ids = kept.flatMap((k) => (k.results || []).map((r) => r.id)).filter(Boolean);
-      if (ids.length) await this.meko.tool("memory_promote", { datapack_id: this.packs.substitute, agent_id: "substitute", conversation_id: mine, memory_ids: ids });
+      shared = await this.#share(lesson.date, cards.map((c) => c.action));
     }
-    await this.#save(who, conv, "CLOSED", yes ? "approved" : "not kept", { of: id, yes });
+    await this.#save(who, conv, "CLOSED", yes ? "approved" : "not kept", { of: id, yes, shared });
     return { id, yes, cards: yes ? cards.length : 0 };
   }
 
@@ -277,8 +336,10 @@ export class School {
     const { said, kept, left } = decide(h.cards, date, this.klass.activities[dayOf(date)] || []);
     const state = new Map([...said.map((c) => [c.id, "said"]), ...kept.map((c) => [c.id, "kept"]), ...left.map((c) => [c.id, c.why])]);
     const notes = h.notes.filter((n) => !n.date || n.date === date).reverse().map((n) => ({ id: n.id, text: n.text, date: n.date,
-      cards: h.cards.filter((c) => c.note === n.id).map((c) => ({ text: c.action, kind: c.kind, state: state.get(c.id) || (c.kind === "absent" ? `${c.child} is absent` : "") })) }));
-    return { who, name: this.klass.desks[who].name, notes, asked: h.asked.filter((q) => !q.closed).map(({ id, text, date }) => ({ id, text, date })),
+      unread: h.cards.some((c) => c.note === n.id && c.unread),
+      cards: h.cards.filter((c) => c.note === n.id).map((c) => ({ text: c.action, kind: c.kind, state: state.get(c.id) || (c.kind === "absent" ? `${c.child} is away` : c.kind === "back" ? `${c.child} is here` : "") })) }));
+    const passed = h.lessons.filter((l) => l.closed?.yes && !h.gone.has(l.id)).map((l) => ({ id: l.id, text: l.text, by: l.by, date: l.date, cards: l.cards.filter((c) => c.action && !c.unread).map((c) => c.action) }));
+    return { who, name: this.klass.desks[who].name, notes, passed, asked: h.asked.filter((q) => !q.closed).map(({ id, text, date }) => ({ id, text, date })),
       lessons: h.lessons.filter((l) => !l.closed).map((l) => ({ id: l.id, text: l.text, by: l.by, date: l.date, cards: l.cards.filter((c) => c.action && !c.unread).map((c) => c.action) })) };
   }
 }

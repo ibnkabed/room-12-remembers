@@ -23,3 +23,10 @@ test("the sheet arrives even when its trace cannot be saved", async (t) => {
   const s = await new School({ meko, ask: async () => ({}), packs: { nurse: "n", teacher: "t", office: "o", substitute: "s" }, klass }).sheet("2027-01-11");
   assert.deepEqual([s.traced, s.first[0].text], [false, "Ring 114."]);
 });
+test("a dropped line is tried again, and a record written twice is read once", async (t) => {
+  let calls = 0;
+  const row = { id: "1", data: 'NOTE hello || {"space":"main","id":"N1","at":"1"}' };
+  t.mock.method(globalThis, "fetch", async () => { if (++calls === 1) throw new TypeError("fetch failed"); return new Response(JSON.stringify({ data: { memories: [row, { ...row, id: "2" }] } })); });
+  assert.equal((await new Meko({ key: "k" }).records("p", "main")).length, 1);
+  assert.equal(calls, 2);
+});
