@@ -199,6 +199,12 @@ export const writer = (action, called) => action.replace(/\bmy\b/gi, `${called}'
 /** "He" helps nobody who has not met him. */
 export const named = (action, child) => child && !action.includes(child.split(" ")[0]) ? `${child}: ${action}` : action;
 
+/** A card says each sentence once, however many hands put it together. */
+export const once = (action) => {
+  const seen = new Set();
+  return action.split(/(?<=[.!?])\s+/).filter((p) => !seen.has(plain(p)) && seen.add(plain(p))).join(" ");
+};
+
 export const unread = (note, from, date, called) => ({
   note, from, date, kind: "safety", child: "", days: [], activity: "", replaces: [], learnedBy: "", unread: true,
   action: `${called[0].toUpperCase()}${called.slice(1)} left a message that could not be read safely. Ring before the bell.`,

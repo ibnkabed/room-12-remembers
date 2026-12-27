@@ -4,10 +4,10 @@ import { DESKS, School } from "./school.js";
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const bad = (error, status = 400) => json({ error }, status);
 
-export function openApp({ meko, ask, packs, klass, version, fresh }) {
+export function openApp({ meko, ask, packs, klass, version, fresh, picks }) {
   const schools = new Map();
   const schoolOf = (space) => {
-    const school = schools.get(space) || new School({ meko, ask, packs, klass, space, fresh });
+    const school = schools.get(space) || new School({ meko, ask, packs, klass, space, fresh, picks });
     schools.delete(space); schools.set(space, school); // the last to be used stands last
     if (schools.size > 200) schools.delete(schools.keys().next().value); // forgotten here, still in Meko
     return school;

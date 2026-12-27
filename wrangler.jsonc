@@ -1,0 +1,16 @@
+{
+  // The public site. node host/publish.mjs numbers it and publishes it.
+  "name": "room-12-remembers",
+  "main": "host/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "GATE", "class_name": "Gate" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Gate"] }],
+  "ratelimits": [
+    { "name": "WRITING", "namespace_id": "1201", "simple": { "limit": 20, "period": 60 } },
+    { "name": "READING", "namespace_id": "1202", "simple": { "limit": 120, "period": 60 } }
+  ]
+}

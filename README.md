@@ -8,6 +8,8 @@ Four agents share what they know through [Meko](https://mekodata.ai). The nurse,
 
 <img src="art/sheet.png" width="560" alt="The morning sheet: five things to know before the 8:05 bell, each with who said it and a Why link, and a line saying that two things were kept">
 
+**[Try it: room-12-remembers.abdullashammary.workers.dev](https://room-12-remembers.abdullashammary.workers.dev)**. No account. You get your own copy of the class and can sit at every desk.
+
 ## Why
 
 A teacher who falls ill at six in the morning leaves no note. The nurse knows about the injector, the office knows who may collect whom, the class teacher knows who must not sit together, and none of them is in the room at 8:05. A folder with everything in it would tell a stranger what no stranger should read.
@@ -68,7 +70,16 @@ npm run measure:check   # the frozen mornings and their key, see measure/README.
 npm run measure:report  # the first result, added up from measure/results
 ```
 
+`npm run publish-site` puts the public site on Cloudflare: `host/worker.js`, with the model `glm-4.7-flash` on Workers AI. `node scripts/ready.js` writes the invented class to your Meko first, and `npx wrangler secret put MEKO_API_KEY` gives the site its key. `npm run visit -- <address>` is the simulation on the published copy.
+
 `npm run stamp` writes the build number from committed code.
+
+## The public site
+
+- The class it opens with was written to Meko once, by `scripts/ready.js`, and every record and trace in `seed/ready.json` carries the id Meko gave it. All visitors share it, so looking costs nothing.
+- What a visitor writes is in their own copy and in our Meko datapacks. The copy is erased a week after its last change. The words in Meko are not.
+- A lesson approved on the public site is not promoted to Meko's shared memory: strangers would be teaching each other's substitutes.
+- When Meko does not answer or its free allowance is used up, the visitor's copy carries on alone, and "Why?" says that the trace is not live. When the model's free allowance for the day is used up, a new note becomes "Ring before the bell".
 
 ## Honest limits
 

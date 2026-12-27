@@ -2,3 +2,5 @@ node_modules/
 .env
 public/version.json
 measure/results/try-*
+.wrangler/
+.dev.vars

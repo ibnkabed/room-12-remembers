@@ -1,6 +1,6 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { Meko } from "./meko.js";
-import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer } from "./rules.js";
+import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, once } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -25,8 +25,8 @@ const Cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 export class School {
   /** space keeps one visitor's class apart from another's inside the same four datapacks. */
-  constructor({ meko, ask, packs, klass, space = "main", fresh = 30000 }) {
-    Object.assign(this, { meko, ask, packs, klass, space, fresh });
+  constructor({ meko, ask, packs, klass, space = "main", fresh = 30000, picks = {} }) {
+    Object.assign(this, { meko, ask, packs, klass, space, fresh, picks }); // picks: what was chosen from the same cards before, so a second look costs nothing
     this.convs = new Map();
     this.shown = new Map();
     this.desks = new Map();
@@ -124,6 +124,7 @@ export class School {
       if (again && !REASONS.test(again)) c.action = again;
       else Object.assign(c, unread(c.note, who, date, this.called(who)));
     }
+    for (const c of out) if (c.action) c.action = once(c.action);
     return out;
   }
 
@@ -218,8 +219,9 @@ export class School {
     const useful = said.filter((c) => c.kind === "useful" && !c.learnedBy && !lines.includes(c));
     const room = 5 - lines.length;
     if (room > 0 && useful.length) {
-      let ids = [];
-      try { ids = (await this.ask(PICK, { day: dayOf(date), how_many: room, cards: useful.map((c) => ({ id: c.id, text: c.action })) })).ids || []; } catch { /* the first ones will do */ }
+      const key = `${date} ${room} ${useful.map((c) => c.id).join()}`;
+      let ids = this.picks[key] || [];
+      if (!ids.length) try { ids = this.picks[key] = (await this.ask(PICK, { day: dayOf(date), how_many: room, cards: useful.map((c) => ({ id: c.id, text: c.action })) })).ids || []; } catch { /* the first ones will do */ }
       const picked = [...new Set([...ids, ...useful.map((c) => c.id)])].map((i) => useful.find((c) => c.id === i)).filter(Boolean);
       lines.push(...picked.slice(0, room));
     }
@@ -273,7 +275,7 @@ export class School {
     const [, id, from, why, memory] = row.split(" | ");
     const source = (await this.read(from)).cards.find((c) => c.id === id);
     return { line: n, from, name: this.klass.desks[from].name, called: this.called(from), why, written: source?.at || "", learnedBy: source?.learnedBy || "",
-      replaced: source?.replaces.length || 0, trace: { datapack: pack, conversation, message: turn.message_id, memory, at: turn.started_at } };
+      replaced: source?.replaces.length || 0, trace: { datapack: pack, conversation: turn.conversation ?? conversation, message: turn.message_id, memory, at: turn.started_at, live: turn.live !== false } };
   }
 
   /** Maya's own question. What nobody has told her goes to the person who would know. */
@@ -315,7 +317,7 @@ export class School {
     const found = await Promise.all(DESKS.map(async (w) => {
       try {
         const r = (await this.meko.tool("context_search", { datapack_id: this.packs[w], agent_id: w, conversation_id: await this.#conv(w, date), query: text, limit: 20 })).results;
-        const cards = (r.memory?.results || r.memory || []).map((m) => Meko.read(m.memory)).filter((x) => x?.kind === "CARD" && x.fields.space === this.space).map((x) => said.find((c) => c.id === x.fields.id));
+        const cards = (r.memory?.results || r.memory || []).map((m) => Meko.read(m.memory)).filter((x) => x?.kind === "CARD").map((x) => said.find((c) => c.id === x.fields.id));
         const book = (r.knowledge_base?.results || r.knowledge_base || []).filter((k) => k.metadata_filters?.source !== "memory" && !k.chunk_text.includes(" || "));
         return { cards, book: book.map((k) => ({ id: `handbook-${String(k.id).slice(0, 8)}`, from: w, text: k.chunk_text })) };
       } catch { return { cards: [], book: [] }; }

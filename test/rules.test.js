@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { moved, putRight, settled, asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold } from "../src/rules.js";
+import { moved, putRight, settled, asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold, once } from "../src/rules.js";
 
 const children = ["Leo Marsh", "Noah Bennett", "Mia Dunn", "Ethan Cole", "Jack Reyes"];
 const about = (over) => ({ note: "N1", from: "nurse", date: "", text: "", children, called: "the nurse", ...over });
@@ -212,4 +212,9 @@ test("a thing that moved is in one place", () => {
   const ava = "Before PE, give Ava two puffs of the blue inhaler from the top drawer.", now = "Ava's inhaler is in the nurse's room now.";
   assert.equal(putRight(ava, now, { fresh: ["nurse's room"], stale: ["top drawer"] }), `Before PE, give Ava two puffs of the blue inhaler. ${now}`);
   assert.equal(moved("Leo sits in the front row today.", "Leo is in the front row today.", one, kids), null);
+});
+
+test("a card says each sentence once", () => {
+  assert.equal(once("No nuts on Leo's table. No nuts on Leo's table. The box goes along."), "No nuts on Leo's table. The box goes along.");
+  assert.equal(once("Ring 114."), "Ring 114.");
 });

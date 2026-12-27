@@ -1,5 +1,8 @@
 const $ = (id) => document.getElementById(id), main = $("main");
-const space = new URLSearchParams(location.search).get("space") || "main";
+let space = new URLSearchParams(location.search).get("space") || "main";
+/** On the public site every visitor has a copy of the class. Its name is a secret that stays on this device. */
+const newCopy = () => { const name = "v" + [...crypto.getRandomValues(new Uint8Array(14))].map((b) => b.toString(16).padStart(2, "0")).join(""); try { localStorage.setItem("room12-copy", name); } catch { /* this visit only */ } return name; };
+const myCopy = () => { try { return localStorage.getItem("room12-copy") || newCopy(); } catch { return newCopy(); } };
 let room, date, seat = "sub", turn = 0, fields = 0;
 
 /** Text only ever goes in as text. */
@@ -48,9 +51,9 @@ async function why({ n, id }) {
       w.replaced ? [el("dt", { textContent: "Changed" }), el("dd", { textContent: "It takes the place of an older instruction." })] : null,
       w.written ? [el("dt", { textContent: "Written" }), el("dd", { textContent: new Date(w.written).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) })] : null,
       el("dt", { textContent: "The reason" }), el("dd", { textContent: `If there is one, it stays with ${w.called}.` })),
-      el("h3", { textContent: "Where Meko keeps this" }), el("p", { className: "soft", textContent: "This answer was read from the decision trace just now, not from the page." }), el("dl", {},
-      el("dt", { textContent: "Conversation" }), el("dd", {}, el("code", { textContent: w.trace.conversation })),
-      el("dt", { textContent: "Turn" }), el("dd", {}, el("code", { textContent: w.trace.message })),
+      el("h3", { textContent: "Where Meko keeps this" }), el("p", { className: "soft", textContent: w.trace.live ? "This answer was read from the decision trace just now, not from the page." : "Meko is not answering at the moment, so this is the copy of the trace kept beside it." }), el("dl", {},
+      w.trace.conversation ? [el("dt", { textContent: "Conversation" }), el("dd", {}, el("code", { textContent: w.trace.conversation }))] : null,
+      w.trace.message ? [el("dt", { textContent: "Turn" }), el("dd", {}, el("code", { textContent: w.trace.message }))] : null,
       w.trace.memory ? [el("dt", { textContent: "Memory" }), el("dd", {}, el("code", { textContent: w.trace.memory }))] : null), close);
   } catch (x) { box.replaceChildren(el("p", { className: "trouble", textContent: x.message }), close); }
 }
@@ -150,5 +153,12 @@ async function show() {
   catch (x) { if (mine === turn) main.replaceChildren(el("p", { className: "trouble", textContent: x.message }), el("button", { textContent: "Try again", onclick: show })); }
 }
 
-try { room = await api("room"); date = room.days[0].date; $("version").textContent = `Version ${room.version}`; await show(); }
+try {
+  room = await api("room"); date = room.days[0].date;
+  if (room.copies) {
+    if (!/^v[a-z0-9]{20,36}$/.test(space)) space = myCopy();
+    $("copy").replaceChildren("This is your own copy of the class. Change anything: no other visitor sees it, and it is erased after a week. What you write is also kept in our Meko account, so invent everybody. ",
+      el("button", { className: "quiet", textContent: "Start again", onclick: () => { newCopy(); location.assign(location.pathname); } }));
+  }
+  $("version").textContent = `Version ${room.version}`; await show(); }
 catch (x) { main.replaceChildren(el("p", { className: "trouble", textContent: x.message })); }

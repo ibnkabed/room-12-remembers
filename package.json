@@ -1,6 +1,6 @@
 {
   "name": "room-12-remembers",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "A substitute teacher walks into a class they have never met. By the first bell, they know the five things that matter today.",
   "type": "module",
   "private": true,
@@ -15,6 +15,8 @@
     "measure:check": "node measure/check.js",
     "measure": "node measure/run.js",
     "measure:report": "node measure/report.js",
+    "visit": "node scripts/visit.js",
+    "publish-site": "node host/publish.mjs",
     "stamp": "node scripts/stamp.js"
   }
 }
