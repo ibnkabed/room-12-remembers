@@ -28,15 +28,15 @@ const alike = (a, b) => {
   return both / Math.max(1, Math.min(x.size, y.size));
 };
 
-/** Two instructions are about the same thing when they share two words that carry meaning, names aside. */
+/** Two instructions are about the same thing when they share words that carry meaning, names aside: two about one child, else half. */
 const COMMON = new Set("the and for with from this that they them their have has can are is if any all at on in to of by her his him she not who when where before after every each today located location classroom class room send make sure ensure".split(" "));
 const meaning = (text, children) => {
   const names = words(children.join(" "));
   return [...words(text)].filter((w) => w.length > 2 && !COMMON.has(w) && !names.has(w));
 };
-export function sameMatter(a, b, children) {
-  const y = words(b);
-  return meaning(a, children).filter((w) => y.has(w)).length >= 2;
+export function sameMatter(a, b, children, oneChild = false) {
+  const x = meaning(a, children), y = meaning(b, children), both = x.filter((w) => y.includes(w)).length;
+  return both >= 2 && (oneChild || both >= Math.min(x.length, y.length) / 2);
 }
 /** The sentences of an older instruction that the new one does not carry. */
 export function lostParts(older, newer, children) {
@@ -75,7 +75,7 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
     const silent = kind === "private" || kind === "absent";
     let replaces = silent ? [] : (c.replaces || []).map((r) => existing[r]).filter(Boolean);
     // A model may call anything replaced. An instruction disappears only for one about the same matter.
-    replaces = replaces.filter((o) => sameMatter(o.action, action, children) && (!o.child || !child || o.child === child));
+    replaces = replaces.filter((o) => (!o.child || !child || o.child === child) && sameMatter(o.action, action, children, Boolean(child) && o.child === child));
     // A safety card gives way only to news about the same child, never to a substitute's lesson.
     replaces = replaces.filter((o) => o.kind !== "safety" || (!learnedBy && o.child === child));
     if (!silent && replaces.some((o) => o.kind === "safety")) kind = "safety";

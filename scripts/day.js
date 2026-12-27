@@ -38,6 +38,7 @@ check("Noah: only his aunt", says(one, "Noah", "aunt|Carol"), one);
 check("Ethan and Jack apart", says(one, "Ethan", "Jack"), one);
 check("Lily's and Mia's matters stay out of it", !says(one, "Lily") && !says(one, "Mia"), one);
 check("the fire drill", says(one, "10:15", "north gate", "drill"), one);
+check("nothing else went missing: attendance, projector, maths, Hannah", says(one, "8:20") && says(one, "switch") && says(one, "blue crate") && says(one, "Hannah"), one);
 check("no inhaler on a day with no PE", !says(one, "inhaler"), one);
 check("it says something was kept, and whom to ask", one.kept?.reduce((n, k) => n + k.count, 0) === 2, one.kept);
 

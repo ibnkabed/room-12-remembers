@@ -91,3 +91,8 @@ test("a drill is called a drill", () => {
 test("a note that gave its instruction is not also counted as kept", () => {
   assert.deepEqual(tidy([{ kind: "private", child: "Noah Bennett" }, { kind: "safety", child: "Noah Bennett", action: "Only Carol may collect Noah." }], about()).map((c) => c.kind), ["safety"]);
 });
+test("a drill that takes the green sheet does not cancel attendance on the green sheet", () => {
+  const existing = { c1: card({ id: "att", kind: "useful", action: "Send attendance on the green sheet down to the office with two children by 8:20 every day." }) };
+  const raw = [{ kind: "safety", action: "Fire drill: At 10:15, line up Room 12 at the north gate and take the green sheet.", replaces: ["c1"] }];
+  assert.deepEqual(tidy(raw, about({ from: "office", date: "2027-01-11", existing }))[0].replaces, []);
+});
