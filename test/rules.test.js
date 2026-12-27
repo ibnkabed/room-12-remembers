@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy } from "../src/rules.js";
+import { asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, newPlace, untold } from "../src/rules.js";
 
 const children = ["Leo Marsh", "Noah Bennett", "Mia Dunn", "Ethan Cole", "Jack Reyes"];
 const about = (over) => ({ note: "N1", from: "nurse", date: "", text: "", children, called: "the nurse", ...over });
@@ -126,4 +126,15 @@ test("a note about one child does not carry an old card about another", () => {
 test("three notes a desk could not have read ask for one call", () => {
   const lost = (id, from) => card({ id, from, unread: true, action: "Ring before the bell." });
   assert.deepEqual(decide([lost("a", "nurse"), lost("b", "nurse"), lost("c", "office")], "2027-01-11", []).said.map((c) => c.id), ["a", "c"]);
+});
+test("a thing that moved keeps one place", () => {
+  const before = "Leo's injector is in the red bag on the hook by the door.";
+  assert.equal(newPlace("Leo's injector is in the white box on the desk today, not in his red bag on the hook by the door.", before), "Leo's injector is in the white box on the desk today.");
+  assert.equal(newPlace("Leo's injector is in the white box, not in reach of the others.", before), "Leo's injector is in the white box, not in reach of the others.");
+});
+test("an order no card carries is found, one in other words is not", () => {
+  const kids = ["Tariq Nasser"], note = "Tariq has sickle cell. He needs a drink every hour and must not run about in the cold. If he says his legs hurt, ring me on 21 at once.";
+  assert.deepEqual(untold(note, "Give Tariq a drink every hour. If his legs hurt, call 21.", kids), ["must not run about in the cold."]);
+  assert.deepEqual(untold(note, "Give Tariq a drink every hour. No running in cold weather. If his legs hurt, call 21.", kids), []);
+  assert.deepEqual(untold("For my records only, do not discuss it. He must rest.", "", kids), []);
 });

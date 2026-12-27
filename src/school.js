@@ -1,6 +1,6 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { Meko } from "./meko.js";
-import { approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, silentDesk, asksSomething, staysHere, tidy, unread } from "./rules.js";
+import { approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, silentDesk, asksSomething, staysHere, tidy, unread, untold } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -88,6 +88,16 @@ export class School {
         const child = childrenIn(text, this.klass.children);
         if (String(again.action || "").trim()) out = tidy([{ kind: again.safety ? "safety" : "useful", child: child.length === 1 ? child[0] : "", action: again.action, days: out[0].days, activity: "" }], about);
         else if (asksSomething(text) && !learnedBy) out = tidy([], about);
+      }
+      // A note says three things and a model writes down two. The order nobody carries is read again, alone.
+      const lost = out.some((c) => c.action && !c.unread) ? untold(text, out.map((c) => c.action).join(" "), this.klass.children) : [];
+      if (lost.length) {
+        const child = childrenIn(text, this.klass.children), one = child.length === 1 ? child[0] : "";
+        const again = await this.ask(SECOND.replaceAll("{called}", who), { note: `${one ? `${one}: ` : ""}${lost.join(" ")}` });
+        if (String(again.action || "").trim()) {
+          const more = tidy([{ kind: again.safety ? "safety" : "useful", child: one, action: again.action }], about);
+          for (const c of more) if (c.action && !c.unread) out.push({ ...c, id: `${id}.${out.length}` });
+        }
       }
     } catch { out = tidy([], about); }
     for (const id of new Set(out.flatMap((c) => c.replaces))) { // what the newer word left out is still true, unless the newer word is against it
@@ -244,7 +254,10 @@ export class School {
       else if (DESKS.includes(a.ask)) target = a.ask;
     }
     if (!out) {
-      const same = held[target].asked.find((q) => q.date === date && plain(q.text) === plain(text));
+      // Asked before today, it waits where it went the first time, whatever a model thinks now.
+      const before = DESKS.map((w) => [w, held[w].asked.find((q) => q.date === date && plain(q.text) === plain(text))]).find(([, q]) => q);
+      const same = before?.[1];
+      if (before) target = before[0];
       const id = same?.id || newId("Q");
       if (!same) await this.#save(target, await this.#conv(target, date), "ASKED", text, { id, text, date });
       out = { kind: "unknown", id, from: target, cards: [], text: `Nobody has told me. I have asked ${this.called(target)}.` };

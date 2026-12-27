@@ -54,6 +54,16 @@ export function lostParts(older, newer, children) {
   });
 }
 
+/** Orders in a note that no card carries at all: none of their words arrived, whatever the ending. */
+export function untold(text, said, children) {
+  if (staysHere(text)) return [];
+  const root = (w) => w.slice(0, 4), y = new Set([...words(said)].map(root));
+  return text.split(/(?<=[.!?;])\s+|,?\s+and\s+(?=(?:he |she |they )?(?:must|never|always|should|do not|does not|don't|doesn't|needs?|has to|have to)\b)/i).filter((part) => {
+    const asked = ORDER.test(plain(part)) ? meaning(part, children).filter((w) => !ORDER.test(w) && w !== "about") : [];
+    return asked.length && !asked.some((w) => y.has(root(w)));
+  });
+}
+
 /** Names that are also words count only with a capital letter; a hurried hand writes the others small. */
 const ALSO_WORDS = new Set("will may mark grace rose hope art bill faith joy ivy frost hart cole pike brown green white black young long short day".split(" "));
 export const childrenIn = (text, children) => children.filter((c) =>
@@ -101,7 +111,7 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
       twin.replaces = [...new Set([...twin.replaces, ...replaces.map((o) => o.id)])];
       continue;
     }
-    cards.push({ note, from, date, kind, child, action: silent ? "" : named(action, child), days, activity, replaces: replaces.map((o) => o.id), learnedBy });
+    cards.push({ note, from, date, kind, child, action: silent ? "" : named(newPlace(action, replaces.map((o) => o.action).join(" ")), child), days, activity, replaces: replaces.map((o) => o.id), learnedBy });
   }
   // A drill with no name frightens a class. The event is no secret, so the line says it.
   const event = String(text || "").match(EVENT)?.[0], said = cards.filter((c) => c.action);
@@ -111,6 +121,10 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
   const told = cards.some((c) => c.action);
   return cards.filter((c) => c.kind !== "private" || !told).map((c, i) => ({ id: `${note}.${i}`, ...c }));
 }
+
+/** A thing that moved has one place on the sheet. Two places in one line are read wrong in a hurry. */
+export const newPlace = (action, before) => action.replace(/,?\s+(?:and |but )?(?:not|no longer|instead of|rather than) (?:in|on|at|from|inside) ([^.,;]+)(?=[.,;]|$)/gi,
+  (all, place) => (new RegExp(`\\b${place.trim().split(/\s+/).pop().replace(/\W/g, "")}\\b`, "i").test(before) ? "" : all));
 
 /** "He" helps nobody who has not met him. */
 export const named = (action, child) => child && !action.includes(child.split(" ")[0]) ? `${child}: ${action}` : action;

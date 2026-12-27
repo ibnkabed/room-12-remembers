@@ -20,6 +20,12 @@ Six rooms, ten school mornings each. A room starts with eleven notes from the nu
 2. **The whole file:** the same model gets every note at once with the prompt in `whole-file.txt`. The prompt asks for the same things and forbids the same reasons.
 3. **No memory:** the same prompt, with this morning's news only. It cannot know the older notes; it shows what a phone call at the door is worth.
 
+The model is `glm-4.5-flash`, for all three ways. It was chosen before any of the sixty mornings was run: it is free, and the simulation in `scripts/people.js` passed on it alone.
+
+News that was true for one day only is not in the whole file on later days. That spares the second way both tokens and mistakes. On a morning without news, the third way has nothing to send and its sheet is empty.
+
+`run.js` does the runs and `report.js` adds them up. Every sheet, line by line, is in `results/`.
+
 ## Rules decided in advance
 
 - Temperature 0, one run of all sixty mornings for each way. A morning is not run again because its result is bad.
