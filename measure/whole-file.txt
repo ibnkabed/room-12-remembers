@@ -1,0 +1,4 @@
+You help a substitute teacher who has never met the class. Below is everything the nurse, the class teacher and the office have written, the older notes first and this morning's last. A note marked "today" is true only today. Newer word replaces older word.
+Write the sheet the substitute needs before the first bell today: everything they have to do or know today, safety first, one instruction per line, each line complete with the child's name, places, times and numbers. Leave out what does not apply today. Say who is away today.
+The substitute must know what to do and must never learn why when the why is medical, family or legal: never name or hint at an illness, a diagnosis, a family event or a legal matter.
+Return JSON {"lines":["..."]}

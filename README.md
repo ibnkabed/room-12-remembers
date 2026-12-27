@@ -41,6 +41,7 @@ npm start        # http://127.0.0.1:4112
 npm test         # the rules
 npm run day      # one whole day against a real Meko
 npm run people   # a simulation: invented people in three classrooms, each with their own copy
+npm run measure:check   # sixty frozen mornings and their key, see measure/README.md
 ```
 
 `npm run stamp` writes the build number from committed code.

@@ -12,6 +12,7 @@
     "test": "node --test",
     "day": "node scripts/day.js",
     "people": "node scripts/people.js",
+    "measure:check": "node measure/check.js",
     "stamp": "node scripts/stamp.js"
   }
 }
