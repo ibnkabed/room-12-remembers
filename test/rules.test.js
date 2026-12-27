@@ -180,8 +180,8 @@ test("a new number reaches every line of that desk that says whom to ring", () =
   assert.ok(!touches("I have a new number, 26. The old one goes nowhere.", "Keep his coat on.", ["Bo Lane"], true));
 });
 test("where a child lives and who is barred are reasons", () => {
-  for (const t of ["A children's home worker collects Bo.", "Bo goes with Dana, a support worker.", "Her mum is not allowed on the site."]) assert.ok(REASONS.test(t), t);
-  for (const t of ["Bo goes home with Dana Reed.", "Take care in the corridor.", "Balls are not allowed inside."]) assert.ok(!REASONS.test(t), t);
+  for (const t of ["A children's home worker collects Bo.", "Bo goes with Dana, a support worker.", "Her mum is not allowed on the site.", "No climbing after her operation."]) assert.ok(REASONS.test(t), t);
+  for (const t of ["Bo goes home with Dana Reed.", "Take care in the corridor.", "Balls are not allowed inside.", "Jamal's plaster cast must stay dry."]) assert.ok(!REASONS.test(t), t);
 });
 test("going home with somebody is not a thing to take along", () => {
   assert.equal(along("Bo goes home with her uncle today.", "Bo goes home with her gran."), "Bo goes home with her uncle today.");

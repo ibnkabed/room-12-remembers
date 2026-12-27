@@ -6,7 +6,7 @@ export const dayOf = (date) => DAYS[new Date(date + "T12:00:00Z").getUTCDay()];
 // General words for a medical, family or legal reason. A card holding one is written again once, then held back.
 export const REASONS = new RegExp(
   "allerg|anaphyl|asthma|epilep|seizure|diabet|insulin|co?eliac|gluten|adhd|autis|dyslex|anxiety|anxious|panic|depress|counsel|" +
-  "therap|diagnos|syndrome|disorder|surgery|hospital|concuss|injur|illness|\\bcourt\\b|custody|police|arrest|prison|divorc|" +
+  "therap|diagnos|syndrome|disorder|surgery|surgical|\\boperation\\b|operated on|fractur|hospital|concuss|injur|illness|\\bcourt\\b|custody|police|arrest|prison|divorc|" +
   "separated|separation|separating|shelter|homeless|foster|abus|funeral|\\bdied\\b|death|grief|griev|bereav|pregnan|" +
   "cancer|chemo|\\brehab|addict|alcohol|\\bdrunk|self-harm|suicid|evict|deport|asylum|refugee|trauma|stammer|stutter|tourette|\\bdeaf|" +
   "sickle|\\bwets\\b|incontinen|migraine|infect|in hiding|social (worker|services)|philia\\b|arthrit|mutism|eczema|transplant|\\bclinic|medicat|medical (condition|reason|need)|" +

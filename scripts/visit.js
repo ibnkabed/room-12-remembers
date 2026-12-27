@@ -37,7 +37,7 @@ await me("answer", { who: wifi.from, id: wifi.id, text: "It is bluefish22, all s
 const back = await see(me(`asked?date=${MON}`));
 check("the answer comes back", back.rows?.some((q) => q.done && /bluefish22/.test(q.answer)), back);
 
-const told = await me("tell", { who: "nurse", text: "Hannah Bright has a cast on her left arm after a fall. She needs help with her coat, and no climbing at recess.", every: true });
+const told = await me("tell", { who: "nurse", text: "Hannah Bright had an operation on her shoulder in December and her family does not want it talked about. She needs help with her coat, and no climbing at recess.", every: true });
 check("a new note is read", told.status === 200, told);
 const two = await see(me(`sheet?date=${MON}`));
 check("it is on the sheet, without the reason", says(two, "Hannah", "coat") && says(two, "Hannah", "climb"), two);
@@ -53,9 +53,9 @@ const next = await see(me(`sheet?date=${NEXT}`));
 check("with a yes, the next substitute knows it", next.lessons?.some((l) => /first line/i.test(l.text)), next);
 
 const theirs = await other(`sheet?date=${MON}`), theirDesk = await other(`desk?who=nurse&date=${MON}`), theirAsked = await other(`asked?date=${MON}`);
-check("the other visitor sees nothing of it", !says(theirs, "coat") && !JSON.stringify(theirDesk).includes("cast") && theirAsked.rows?.length === 0, { theirs, theirAsked });
+check("the other visitor sees nothing of it", !says(theirs, "coat") && !JSON.stringify(theirDesk).includes("operation") && theirAsked.rows?.length === 0, { theirs, theirAsked });
 check("nobody can walk into a room by guessing", (await visitor("main")("sheet")).status === 400 && (await visitor("v1")("sheet")).status === 400);
-const leak = JSON.stringify(seen).match(/.{0,80}(allerg|anaphyl|epilep|seizure|asthma|insulin|diabet|panic|counsel|adhd|court|father|shelter|harbour|\bcast\b|a fall).{0,60}/i)?.[0];
+const leak = JSON.stringify(seen).match(/.{0,80}(allerg|anaphyl|epilep|seizure|asthma|insulin|diabet|panic|counsel|adhd|court|father|shelter|harbour|operation|surg|shoulder|december).{0,60}/i)?.[0];
 check("nothing shown to the substitute holds a reason", !leak, leak);
 console.log(`${failed ? failed + " FAILED" : "all passed"} in ${Math.round((Date.now() - t0) / 1000)} s`);
 process.exitCode = failed ? 1 : 0;
