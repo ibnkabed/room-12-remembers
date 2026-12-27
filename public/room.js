@@ -46,9 +46,12 @@ async function why({ n, id }) {
       el("dt", { textContent: "Who said it" }), el("dd", { textContent: w.learnedBy ? `${w.learnedBy}, approved by ${w.name}` : `${w.name}, ${w.called}` }),
       el("dt", { textContent: "The rule" }), el("dd", { textContent: w.why[0].toUpperCase() + w.why.slice(1) }),
       w.replaced ? [el("dt", { textContent: "Changed" }), el("dd", { textContent: "It takes the place of an older instruction." })] : null,
-      el("dt", { textContent: "The reason" }), el("dd", { textContent: `If there is one, it stays with ${w.called}.` }),
-      el("dt", { textContent: "Meko trace" }), el("dd", {}, el("code", { textContent: w.trace.message })),
-      el("dt", { textContent: "Meko memory" }), el("dd", {}, el("code", { textContent: w.trace.memory }))), close);
+      w.written ? [el("dt", { textContent: "Written" }), el("dd", { textContent: new Date(w.written).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) })] : null,
+      el("dt", { textContent: "The reason" }), el("dd", { textContent: `If there is one, it stays with ${w.called}.` })),
+      el("h3", { textContent: "Where Meko keeps this" }), el("p", { className: "soft", textContent: "This answer was read from the decision trace just now, not from the page." }), el("dl", {},
+      el("dt", { textContent: "Conversation" }), el("dd", {}, el("code", { textContent: w.trace.conversation })),
+      el("dt", { textContent: "Turn" }), el("dd", {}, el("code", { textContent: w.trace.message })),
+      w.trace.memory ? [el("dt", { textContent: "Memory" }), el("dd", {}, el("code", { textContent: w.trace.memory }))] : null), close);
   } catch (x) { box.replaceChildren(el("p", { className: "trouble", textContent: x.message }), close); }
 }
 
@@ -68,11 +71,11 @@ function paper(s, { known, old } = {}) {
     old ? el("p", { className: "trouble", textContent: `The school's memory is not answering. This is the sheet you had at ${clock(old)}. Ring the office for anything newer.` }) : null,
     el("h2", { textContent: `${count} to know before the ${s.bell} bell` }), lines(s.first, known),
     s.away.length ? el("p", { className: "away", textContent: `Away today: ${list(s.away)}. If that changes, look here again.` }) : null,
+    n ? el("p", { className: "kept", textContent: `${n === 1 ? "One thing was" : `${n} things were`} kept from you. If you need more, ask ${list(s.kept.map((k) => k.called)).replace(" and ", " or ")}.` }) : null,
     s.later.length ? [el("h3", { textContent: "Also today" }), lines(s.later, known)] : null,
     s.lessons.length ? [el("h3", { textContent: "Learned by the last substitute" }), lines(s.lessons, known)] : null,
     s.more.length ? el("details", { open: Boolean(known && s.more.some((l) => !known.has(l.id))) }, el("summary", { textContent: `Good to know (${s.more.length})` }), lines(s.more, known)) : null,
-    s.traced || old ? null : el("p", { className: "trouble", textContent: "The trace of this sheet is not saved yet. Open it again in a moment." }),
-    n ? el("p", { className: "kept", textContent: `${n === 1 ? "One thing was" : `${n} things were`} kept from you. If you need more, ask ${list(s.kept.map((k) => k.called)).replace(" and ", " or ")}.` }) : null);
+    s.traced || old ? null : el("p", { className: "trouble", textContent: "The trace of this sheet is not saved yet. Open it again in a moment." }));
 }
 const ids = (s) => [...s.first, ...s.later, ...s.lessons, ...s.more].map((l) => l.id);
 
@@ -138,10 +141,10 @@ async function desk(who, mine) {
 
 async function show() {
   const mine = ++turn, day = room.days.find((d) => d.date === date);
-  $("who").textContent = `${day.substitute} teaches today`;
+  $("who").textContent = `${day.substitute} has never met this class. The bell rings at ${room.bell}.`;
   $("days").replaceChildren(...room.days.map((d) => el("button", { textContent: pretty(d.date), ariaPressed: d.date === date, onclick: () => { date = d.date; show(); } })));
-  const seats = [["sub", day.substitute], ...Object.entries(room.desks).map(([k, v]) => [k, v.name])];
-  $("seats").replaceChildren(...seats.map(([k, name]) => el("button", { textContent: name, ariaPressed: k === seat, onclick: () => { seat = k; show(); } })));
+  const seats = [["sub", day.substitute, "substitute today"], ...Object.entries(room.desks).map(([k, v]) => [k, v.name, v.called.replace("the ", "")])];
+  $("seats").replaceChildren(...seats.map(([k, name, role]) => el("button", { ariaPressed: k === seat, onclick: () => { seat = k; show(); } }, name, el("small", { textContent: role }))));
   main.replaceChildren(el("p", { className: "wait", textContent: seat === "sub" ? "Asking the nurse, the teacher and the office" : "Opening the desk" }));
   try { await (seat === "sub" ? sheet(turn) : desk(seat, turn)); }
   catch (x) { if (mine === turn) main.replaceChildren(el("p", { className: "trouble", textContent: x.message }), el("button", { textContent: "Try again", onclick: show })); }

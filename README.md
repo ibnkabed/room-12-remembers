@@ -1,8 +1,16 @@
+<img src="art/icon.png" width="120" alt="A green classroom door with the number 12, opening onto morning light and a sheet of paper">
+
 # Room 12 Remembers
 
 A substitute teacher walks into a class they have never met. By the first bell, they know the five things that matter today.
 
 Four agents share what they know through [Meko](https://mekodata.ai). The nurse, the class teacher and the office each keep a datapack of their own. The substitute's agent gets what to do, never the medical, family or legal reason, and says when something was kept.
+
+## Why
+
+A teacher who falls ill at six in the morning leaves no note. The nurse knows about the injector, the office knows who may collect whom, the class teacher knows who must not sit together, and none of them is in the room at 8:05. A folder with everything in it would tell a stranger what no stranger should read.
+
+The United States alone had about 444,530 short-term substitute teachers in May 2023 ([Bureau of Labor Statistics](https://www.bls.gov/oes/2023/may/oes253031.htm)). A review of 29 studies reports that some of them get no written word on how the school runs, and plans that are not clear ([Education Week](https://www.edweek.org/teaching-learning/substitute-teachers-would-like-you-to-stop-treating-them-like-babysitters/2023/11)).
 
 ## What works
 

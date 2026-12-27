@@ -7,8 +7,10 @@ const bad = (error, status = 400) => json({ error }, status);
 export function openApp({ meko, ask, packs, klass, version, fresh }) {
   const schools = new Map();
   const schoolOf = (space) => {
-    if (!schools.has(space)) schools.set(space, new School({ meko, ask, packs, klass, space, fresh }));
-    return schools.get(space);
+    const school = schools.get(space) || new School({ meko, ask, packs, klass, space, fresh });
+    schools.delete(space); schools.set(space, school); // the last to be used stands last
+    if (schools.size > 200) schools.delete(schools.keys().next().value); // forgotten here, still in Meko
+    return school;
   };
   return async function handle(request) {
     const url = new URL(request.url), q = url.searchParams, act = `${request.method} ${url.pathname}`;
@@ -18,6 +20,7 @@ export function openApp({ meko, ask, packs, klass, version, fresh }) {
     if (request.method === "POST") {
       if (!(request.headers.get("content-type") || "").includes("application/json")) return bad("Send JSON.", 415);
       try { body = await request.json(); } catch { return bad("Send JSON."); }
+      if (!body || typeof body !== "object" || ["text", "who", "date", "id"].some((k) => body[k] !== undefined && typeof body[k] !== "string")) return bad("Send words as text.");
     }
     const date = String(body.date || q.get("date") || klass.days[0].date);
     if (!klass.days.some((d) => d.date === date)) return bad("Room 12 has no morning on that date.");
