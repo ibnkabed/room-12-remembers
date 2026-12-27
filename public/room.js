@@ -80,6 +80,31 @@ function paper(s, { known, old } = {}) {
     s.more.length ? el("details", { open: Boolean(known && s.more.some((l) => !known.has(l.id))) }, el("summary", { textContent: `Good to know (${s.more.length})` }), lines(s.more, known)) : null,
     s.traced || old ? null : el("p", { className: "trouble", textContent: "The trace of this sheet is not saved yet. Open it again in a moment." }));
 }
+/** The morning's audit report. It says who decided what and by which rule; what was kept is counted, never told. */
+async function report() {
+  const mine = ++turn, day = date, back = el("button", { textContent: "Back to the sheet", onclick: show });
+  main.replaceChildren(el("p", { className: "wait", textContent: "Reading the traces of the four agents" }));
+  try {
+    const a = await api("audit"), who = (w) => w === "substitute" ? a.substitute : room.desks[w].name, role = (w) => w === "substitute" ? "the substitute's agent" : `${room.desks[w].called}'s agent`;
+    if (mine !== turn) return;
+    const cap = (s) => s[0].toUpperCase() + s.slice(1), count = (n, one, many) => `${n} ${n === 1 ? one : many}`, code = (t) => t ? el("code", { textContent: t }) : null;
+    const KIND = { known: "Answered from what the desks had said.", withheld: "Private, so it was sent to the person who holds the answer.", unknown: "Nobody had said, so a person was asked." };
+    main.replaceChildren(el("section", { className: "sheet report", id: "paper" },
+      el("h2", { textContent: `How the sheet for ${pretty(day)} was decided` }),
+      el("p", { textContent: `${a.room}. ${count(a.decisions, "decision", "decisions")} by four agents: ${count(a.lines.length, "line", "lines")} told to ${a.substitute}, ${count(a.kept.length, "thing", "things")} kept, ${count(a.asked.length, "question", "questions")} asked. Made at ${clock(a.read)} from the decision traces${a.turns.every((t) => t.live) ? " in Meko" : ", part of them from the copy kept beside Meko"}, not from the page.` }),
+      a.ready ? null : el("p", { className: "trouble", textContent: "Meko does not show the newest trace yet. Open this report again in a moment." }),
+      el("h3", { textContent: "Checked" }), el("ul", { className: "checks" }, a.checks.map((c) => el("li", { className: c.ok ? "" : "trouble" }, el("b", { textContent: `${c.n} of ${c.total}` }), ` ${c.words}.`))),
+      el("h3", { textContent: "What was told, by whom, and by which rule" }), el("ol", {}, a.lines.map((l) => el("li", {}, el("b", { textContent: l.n }), el("div", {}, l.text, el("small", { textContent: `${who(l.from)}, ${room.desks[l.from].called}. ${cap(l.why)}.` }), code(l.memory))))),
+      el("h3", { textContent: "What was kept" }), a.kept.length ? el("ul", {}, a.kept.map((k) => el("li", {}, `${who(k.from)}, ${room.desks[k.from].called}. ${cap(k.why)}.`, " ", code(k.id)))) : el("p", { textContent: "Nothing." }),
+      el("p", { className: "soft", textContent: "This report does not say what it was. The person named can." }),
+      a.asked.length ? [el("h3", { textContent: "What was asked" }), el("ul", {}, a.asked.map((q) => el("li", {}, q.text, el("small", { textContent: `${clock(q.at)}. ${KIND[q.kind]} ${q.answer}` }))))] : null,
+      el("h3", { textContent: "How the sheet changed" }), el("ul", {}, a.versions.map((v, i) => el("li", { textContent: `${new Date(v.at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}: ${i ? `${count(v.more, "line", "lines")} new or reworded, ${v.less} gone` : "written"}, ${count(v.lines, "line", "lines")} in all.` }))),
+      el("h3", { textContent: "Where Meko keeps this" }), el("ul", {}, a.turns.map((t) => el("li", {}, `${cap(role(t.who))}${t.live ? "" : " (the copy kept beside Meko)"}`, el("small", {}, "Conversation ", code(t.conversation || "not in Meko")), el("small", {}, "Turn ", code(t.message || "not in Meko"))))),
+      el("div", { className: "row acts" }, el("button", { className: "go", textContent: "Print this report", onclick: () => print() }), back)));
+    scrollTo(0, 0);
+  } catch (x) { if (mine === turn) main.replaceChildren(el("p", { className: "trouble", textContent: x.message }), el("button", { textContent: "Try again", onclick: report }), back); }
+}
+
 const ids = (s) => [...s.first, ...s.later, ...s.lessons, ...s.more].map((l) => l.id);
 
 async function sheet(mine) {
@@ -106,6 +131,7 @@ async function sheet(mine) {
   };
   const again = setInterval(look, 45000);
   main.replaceChildren(paper(s, { known, old }),
+    el("p", { className: "check", hidden: Boolean(old) }, "Somebody has to check this morning? ", el("button", { className: "quiet", textContent: "See how it was decided", onclick: report })),
     el("section", { className: "sheet" }, box({ label: "Ask Room 12", hint: "Where is the hall pass?", button: "Ask",
       send: async (text) => { const a = await api("ask", { text }); showAsked(await api("asked")); return a.kind === "unknown" ? "" : el("div", { className: "said" }, el("small", { textContent: text }), a.text); } }), answers),
     el("section", { className: "sheet" }, box({ label: "What did you learn today?", hint: "Something that would help the next substitute", button: "Send for approval",

@@ -1,4 +1,5 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
+import { audit } from "./audit.js";
 import { Meko } from "./meko.js";
 import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce } from "./rules.js";
 
@@ -277,6 +278,19 @@ export class School {
     const source = (await this.read(from)).cards.find((c) => c.id === id);
     return { line: n, from, name: this.klass.desks[from].name, called: this.called(from), why, written: source?.at || "", learnedBy: source?.learnedBy || "",
       replaced: source?.replaces.length || 0, trace: { datapack: pack, conversation: turn.conversation ?? conversation, message: turn.message_id, memory, at: turn.started_at, live: turn.live !== false } };
+  }
+
+  /** The whole morning, for somebody who has to check it: read from the four traces, not from the page. */
+  async audit(date) {
+    const s = await this.sheet(date), now = [...s.first, ...s.later, ...s.lessons, ...s.more], all = ["substitute", ...DESKS];
+    const at = Object.fromEntries(await Promise.all(all.map(async (w) => [w, await this.#conv(w, date)])));
+    let out;
+    for (let tries = 0; tries < 8 && !out?.ready; tries++) { // Meko Cloud shows a new turn a moment after it takes it
+      if (tries) await new Promise((r) => setTimeout(r, 1000));
+      const read = await Promise.all(all.map(async (w) => [w, (await this.meko.thread(this.packs[w], at[w])).map((t) => ({ conversation: at[w], ...t }))]));
+      out = audit(Object.fromEntries(read), now, DESKS);
+    }
+    return { date, day: s.day, room: s.room, substitute: s.substitute, read: new Date().toISOString(), ...out };
   }
 
   /** Maya's own question. What nobody has told her goes to the person who would know. */

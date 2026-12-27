@@ -53,6 +53,11 @@ dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margi
 dialog dt { color: var(--soft); } dialog dd { margin: 0; overflow-wrap: anywhere; }
 .soft { color: var(--soft); margin: 0 0 10px; }
 dialog code { font-size: 13px; }
+.check { margin: 0; padding: 0 26px; color: var(--soft); }
+.report ul { margin: 0; padding-left: 20px; } .report ul li { padding: 5px 0; } .report small { display: block; color: var(--soft); } .report code { font-size: 12px; color: var(--soft); overflow-wrap: anywhere; } .report ol li > div { padding: 12px 0; min-width: 0; }
+.report ul + .soft { margin-top: 6px; }
+@media print { .report li { break-inside: avoid; } .report h3 { break-after: avoid; } }
+.checks b { color: var(--board); } .checks .trouble b { color: inherit; } .acts { margin-top: 22px; }
 footer { color: var(--soft); font-size: 14px; padding: 10px 20px 40px; }
 @media (max-width: 520px) { header { gap: 12px; } header > div:not(#days) { flex: 1; min-width: 0; } header h1 { font-size: 22px; } .door { width: 52px; height: 52px; } .sheet { padding: 20px 16px 16px; } nav { gap: 0; justify-content: space-between; } nav button { padding: 9px 4px; font-size: 14px; } #days { margin-left: 0; width: 100%; } #days button { flex: 1; } }
-@media print { ol li button i { display: none; } body { background: #fff; font-size: 13pt; } nav, #days, footer, main > section:not(#paper), summary { display: none; } details { border: 0; } .sheet { border: 0; box-shadow: none; padding: 0; } }
+@media print { ol li button i { display: none; } body { background: #fff; font-size: 13pt; } nav, #days, footer, main > section:not(#paper), summary, .check, .acts { display: none; } details { border: 0; } .sheet { border: 0; box-shadow: none; padding: 0; } }

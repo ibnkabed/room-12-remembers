@@ -56,6 +56,8 @@ const theirs = await other(`sheet?date=${MON}`), theirDesk = await other(`desk?w
 check("the other visitor sees nothing of it", !says(theirs, "coat") && !JSON.stringify(theirDesk).includes("operation") && theirAsked.rows?.length === 0, { theirs, theirAsked });
 check("nobody can walk into a room by guessing", (await visitor("main")("sheet")).status === 400 && (await visitor("v1")("sheet")).status === 400);
 const leak = JSON.stringify(seen).match(/.{0,80}(allerg|anaphyl|epilep|seizure|asthma|insulin|diabet|panic|counsel|adhd|court|father|shelter|harbour|operation|surg|shoulder|december).{0,60}/i)?.[0];
+const day = await see(me(`audit?date=${MON}`));
+check(`the audit report: ${day.decisions} decisions, ${day.turns?.filter((t) => t.live).length} of ${day.turns?.length} traces read live`, day.ready && day.decisions >= 10 && day.checks[0].ok && day.checks[1].ok && day.kept.length >= 2 && day.kept.every((k) => /^private/.test(k.why)) && day.asked.some((q) => q.kind === "withheld") && day.versions.length > 1, day);
 check("nothing shown to the substitute holds a reason", !leak, leak);
 console.log(`${failed ? failed + " FAILED" : "all passed"} in ${Math.round((Date.now() - t0) / 1000)} s`);
 process.exitCode = failed ? 1 : 0;

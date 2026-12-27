@@ -22,7 +22,8 @@ The United States alone had about 444,530 short-term substitute teachers in May 
 2. The morning sheet: safety first, then what changed today, then what is due. Five things at the top.
 3. "Why?" on every line is read back from the decision trace in Meko: who said it, by which rule, and the ids of the turn and the memory.
 4. The substitute asks. A card or the staff handbook answers. A private question is sent to the person who holds it. When nobody has said, that person is asked and the answer comes back.
-5. At the end of the day the substitute writes what they learned. It reaches the next substitute only after a yes: from the class teacher, or from the desk whose safety instruction it touches.
+5. "See how it was decided", under the sheet, is the morning's audit report: every line with who said it and by which rule, what was asked, how the sheet changed, and how many things were kept, never what they were. It is made from the traces of all four agents, checks them against each other, and prints.
+6. At the end of the day the substitute writes what they learned. It reaches the next substitute only after a yes: from the class teacher, or from the desk whose safety instruction it touches.
 
 ## Does it help?
 

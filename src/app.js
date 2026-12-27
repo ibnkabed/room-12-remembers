@@ -37,6 +37,7 @@ export function openApp({ meko, ask, packs, klass, version, fresh, picks }) {
           const why = await school.why(date, Number(q.get("line")), /^[\w.-]{1,60}$/.test(q.get("card") || "") ? `${q.get("card")} | ` : "");
           return why ? json(why) : bad("Meko has no trace for that line.", 404);
         }
+        case "GET /api/audit": return json(await school.audit(date));
         case "GET /api/asked": return json(await school.asked(date));
         case "GET /api/desk": desk(); return json(await school.desk(who, date));
         case "POST /api/ask": written(); return json(await school.question(date, text));
