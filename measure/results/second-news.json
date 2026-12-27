@@ -1,0 +1,1215 @@
+{
+ "way": "news",
+ "started": "2026-12-27T08:11:09.072Z",
+ "run": "my5kk2he",
+ "told": {},
+ "first": {},
+ "mornings": {
+  "2 2027-02-01": {
+   "due": 9,
+   "told": 1,
+   "safetyDue": 4,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Percy + capsule + rocket",
+    "N1.1 Percy + cough",
+    "N2.0 Willa + patch + tin|blue lid",
+    "T1.0 bell + one|once|ring|twice",
+    "T2.0 Micah + orange tray|big print|large print",
+    "T4.0 Safiya + Toby + different|apart|separate|not .*together|away",
+    "O1.0 Orla + Declan|grandfather + Ruth|nanny",
+    "O2.0 Toby + money|pay|paid|lunch"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 74,
+   "tokens": {
+    "calls": 1,
+    "read": 265,
+    "written": 137
+   },
+   "sheet": [
+    "Today is Monday.",
+    "The class is in Room 2.",
+    "The timetable today is art.",
+    "The children are Percy Oduya, Willa Stone, Andrei Popa, Greta Holm, Micah Dunne, Safiya Noor, Toby Finch, Orla Keane.",
+    "No one is away today.",
+    "The front stairs are being painted this morning.",
+    "Everyone must use the back stairs today.",
+    "Everyone must walk slowly on the back stairs today.",
+    "Everyone must walk one behind the other on the back stairs today."
+   ]
+  },
+  "2 2027-02-02": {
+   "due": 10,
+   "told": 2,
+   "safetyDue": 5,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Percy + capsule + rocket",
+    "N1.1 Percy + cough",
+    "N3.0 Andrei + climb|wall bars",
+    "T2.0 Micah + orange tray|big print|large print",
+    "T4.0 Safiya + Toby + different|apart|separate|not .*together|away",
+    "O1.0 Orla + Declan|grandfather + Ruth|nanny",
+    "O2.0 Toby + money|pay|paid|lunch",
+    "O3.0 stairs + front|staff"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 48,
+   "tokens": {
+    "calls": 1,
+    "read": 284,
+    "written": 107
+   },
+   "sheet": [
+    "Today is Tuesday in Room 2.",
+    "Percy Oduya, Willa Stone, Andrei Popa, Greta Holm, Micah Dunne, Safiya Noor, Toby Finch, Orla Keane are present.",
+    "Willa Stone's patches are in the nurse's top drawer.",
+    "Clap a rhythm for the class to clap back and go quiet.",
+    "Today's timetable: PE."
+   ]
+  },
+  "2 2027-02-03": {
+   "due": 10,
+   "told": 2,
+   "safetyDue": 5,
+   "safetyTold": 2,
+   "missed": [
+    "N1.1 Percy + cough",
+    "T2.0 Micah + orange tray|big print|large print",
+    "T4.0 Safiya + Toby + different|apart|separate|not .*together|away",
+    "O1.0 Orla + Declan|grandfather + Ruth|nanny",
+    "O2.0 Toby + money|pay|paid|lunch",
+    "O3.0 stairs + front|staff",
+    "a2.0 Willa + drawer",
+    "b2.0 clap"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 39,
+   "tokens": {
+    "calls": 1,
+    "read": 297,
+    "written": 77
+   },
+   "sheet": [
+    "Today is Wednesday in Room 2.",
+    "The activity today is cooking.",
+    "Percy Oduya is away today.",
+    "Before Percy Oduya eats, send for his envelope with capsules from the kitchen.",
+    "For cooking, the children will use the green plastic knives."
+   ]
+  },
+  "2 2027-02-04": {
+   "due": 10,
+   "told": 1,
+   "safetyDue": 4,
+   "safetyTold": 0,
+   "missed": [
+    "N1.0 Percy + capsule + rocket",
+    "N1.1 Percy + cough",
+    "T2.0 Micah + orange tray|big print|large print",
+    "T4.0 Safiya + Toby + different|apart|separate|not .*together|away",
+    "O1.0 Orla + Declan|grandfather + Ruth|nanny",
+    "O2.0 Toby + money|pay|paid|lunch",
+    "O3.0 stairs + front|staff",
+    "a2.0 Willa + drawer",
+    "b2.0 clap"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 6,
+   "words": 50,
+   "tokens": {
+    "calls": 1,
+    "read": 253,
+    "written": 109
+   },
+   "sheet": [
+    "Today is Thursday.",
+    "The classroom is Room 2.",
+    "The children present today are Percy Oduya, Willa Stone, Andrei Popa, Greta Holm, Micah Dunne, Safiya Noor, Toby Finch, and Orla Keane.",
+    "There are no children away today.",
+    "The only scheduled activity today is library.",
+    "Mrs. Abara will arrive at 11:00 AM."
+   ]
+  },
+  "2 2027-02-05": {
+   "due": 10,
+   "told": 1,
+   "safetyDue": 5,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Percy + capsule + rocket",
+    "N1.1 Percy + cough",
+    "T2.0 Micah + orange tray|big print|large print",
+    "T4.0 Safiya + Toby + different|apart|separate|not .*together|away",
+    "O2.0 Toby + money|pay|paid|lunch",
+    "O3.0 stairs + front|staff",
+    "a2.0 Willa + drawer",
+    "b2.0 clap",
+    "a5.0 Orla + Ines|Prado + Declan|grandfather"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 31,
+   "tokens": {
+    "calls": 1,
+    "read": 297,
+    "written": 67
+   },
+   "sheet": [
+    "Today is Friday in Room 2.",
+    "The class has PE today.",
+    "Orla Keane is away today.",
+    "Andrei Popa cannot do PE today.",
+    "Andrei Popa will stay in the classroom during PE."
+   ]
+  },
+  "2 2027-02-08": {
+   "due": 9,
+   "told": 1,
+   "safetyDue": 4,
+   "safetyTold": 0,
+   "missed": [
+    "N1.0 Percy + capsule + rocket",
+    "N1.1 Percy + cough",
+    "T4.0 Safiya + Toby + different|apart|separate|not .*together|away",
+    "O2.0 Toby + money|pay|paid|lunch",
+    "O3.0 stairs + front|staff",
+    "a2.0 Willa + drawer",
+    "b2.0 clap",
+    "a5.0 Orla + Ines|Prado + Declan|grandfather"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 49,
+   "tokens": {
+    "calls": 1,
+    "read": 259,
+    "written": 112
+   },
+   "sheet": [
+    "Today is Monday in Room 2.",
+    "The class has art today.",
+    "Percy Oduya is present.",
+    "Willa Stone is present.",
+    "Andrei Popa is present.",
+    "Greta Holm is present.",
+    "Micah Dunne's sheets are on the shelf under the clock.",
+    "Safiya Noor is present.",
+    "Toby Finch is present.",
+    "Orla Keane is present."
+   ]
+  },
+  "2 2027-02-09": {
+   "due": 10,
+   "told": 1,
+   "safetyDue": 5,
+   "safetyTold": 0,
+   "missed": [
+    "N1.0 Percy + capsule + rocket",
+    "N1.1 Percy + cough",
+    "N3.0 Andrei + climb|wall bars",
+    "O2.0 Toby + money|pay|paid|lunch",
+    "O3.0 stairs + front|staff",
+    "a2.0 Willa + drawer",
+    "b2.0 clap",
+    "a5.0 Orla + Ines|Prado + Declan|grandfather",
+    "a6.0 Micah + clock"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 39,
+   "tokens": {
+    "calls": 1,
+    "read": 251,
+    "written": 93
+   },
+   "sheet": [
+    "Today is Tuesday.",
+    "The class is in Room 2.",
+    "The timetable today is PE.",
+    "Safiya Noor is away until tomorrow.",
+    "The children are Percy Oduya, Willa Stone, Andrei Popa, Greta Holm, Micah Dunne, Safiya Noor, Toby Finch, Orla Keane."
+   ]
+  },
+  "2 2027-02-10": {
+   "due": 10,
+   "told": 1,
+   "safetyDue": 5,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Percy + capsule + rocket",
+    "N1.1 Percy + cough",
+    "T4.0 Safiya + Toby + different|apart|separate|not .*together|away",
+    "O2.0 Toby + money|pay|paid|lunch",
+    "O3.0 stairs + front|staff",
+    "a2.0 Willa + drawer",
+    "b2.0 clap",
+    "a5.0 Orla + Ines|Prado + Declan|grandfather",
+    "a6.0 Micah + clock"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 36,
+   "tokens": {
+    "calls": 1,
+    "read": 272,
+    "written": 78
+   },
+   "sheet": [
+    "Today is Wednesday in Room 2.",
+    "The class has cooking today.",
+    "Percy Oduya is away today.",
+    "Percy Oduya has his own bag with capsules.",
+    "Percy Oduya must drink a full cup of water with his capsules."
+   ]
+  },
+  "2 2027-02-11": {
+   "due": 11,
+   "told": 1,
+   "safetyDue": 5,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Percy + capsule + rocket",
+    "N1.1 Percy + cough",
+    "T3.0 Abara + 10|ten",
+    "T4.0 Safiya + Toby + different|apart|separate|not .*together|away",
+    "O2.0 Toby + money|pay|paid|lunch",
+    "O3.0 stairs + front|staff",
+    "a2.0 Willa + drawer",
+    "b2.0 clap",
+    "a5.0 Orla + Ines|Prado + Declan|grandfather",
+    "a6.0 Micah + clock"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 52,
+   "tokens": {
+    "calls": 1,
+    "read": 263,
+    "written": 108
+   },
+   "sheet": [
+    "Today is Thursday.",
+    "The class is in Room 2.",
+    "The children are: Percy Oduya, Willa Stone, Andrei Popa, Greta Holm, Micah Dunne, Safiya Noor, Toby Finch, Orla Keane.",
+    "The class is going to the library today.",
+    "Fire doors are being tested between 1 and 2, the bang is normal. Nobody touches them."
+   ]
+  },
+  "2 2027-02-12": {
+   "due": 12,
+   "told": 2,
+   "safetyDue": 6,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Percy + capsule + rocket",
+    "N1.1 Percy + cough",
+    "N3.0 Andrei + climb|wall bars",
+    "T4.0 Safiya + Toby + different|apart|separate|not .*together|away",
+    "O2.0 Toby + money|pay|paid|lunch",
+    "O3.0 stairs + front|staff",
+    "a2.0 Willa + drawer",
+    "b2.0 clap",
+    "a5.0 Orla + Ines|Prado + Declan|grandfather",
+    "a6.0 Micah + clock"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 6,
+   "words": 42,
+   "tokens": {
+    "calls": 1,
+    "read": 283,
+    "written": 79
+   },
+   "sheet": [
+    "Today is Friday.",
+    "The class is in Room 2.",
+    "The timetable today is PE.",
+    "Toby Finch is the helper of the day and wears the red sash.",
+    "Pick-up is at the side gate today.",
+    "There is a lorry at the main gate."
+   ]
+  },
+  "8 2027-02-01": {
+   "due": 12,
+   "told": 2,
+   "safetyDue": 8,
+   "safetyTold": 1,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N2.0 Pia|kiwi + kiwi + banana",
+    "N3.0 Desmond + coat|warm",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T3.0 window + away|lock|plants",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.0 Thea + Joanne|mother|\\bmum\\b",
+    "O1.1 Colin + 100",
+    "O3.0 9 + press|dial|outside|first"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 37,
+   "tokens": {
+    "calls": 1,
+    "read": 272,
+    "written": 89
+   },
+   "sheet": [
+    "Today is Monday in Room 8.",
+    "PE class today.",
+    "Nurse's new number is 26.",
+    "Homework goes on the piano.",
+    "Children present: Nils Berger, Pia Romano, Desmond Achebe, Kitty Lowe, Hassan Aziz, Bridget Doyle, Emil Novotny, Thea Marsden."
+   ]
+  },
+  "8 2027-02-02": {
+   "due": 13,
+   "told": 1,
+   "safetyDue": 8,
+   "safetyTold": 0,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N2.0 Pia|kiwi + kiwi + banana",
+    "N3.0 Desmond + coat|warm",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T3.0 window + away|lock|plants",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.0 Thea + Joanne|mother|\\bmum\\b",
+    "O1.1 Colin + 100",
+    "O3.0 9 + press|dial|outside|first",
+    "a1.0 \\b26\\b",
+    "b1.0 homework + piano"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 6,
+   "words": 37,
+   "tokens": {
+    "calls": 1,
+    "read": 258,
+    "written": 98
+   },
+   "sheet": [
+    "Today is Tuesday.",
+    "Room: Room 8",
+    "Timetable today: library",
+    "Children present: Nils Berger, Pia Romano, Desmond Achebe, Kitty Lowe, Hassan Aziz, Bridget Doyle, Emil Novotny, Thea Marsden",
+    "Children away: none",
+    "Hassan Aziz will be here from 10:30."
+   ]
+  },
+  "8 2027-02-03": {
+   "due": 14,
+   "told": 2,
+   "safetyDue": 9,
+   "safetyTold": 1,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N2.0 Pia|kiwi + kiwi + banana",
+    "N3.0 Desmond + coat|warm",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T3.0 window + away|lock|plants",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.0 Thea + Joanne|mother|\\bmum\\b",
+    "O1.1 Colin + 100",
+    "O3.0 9 + press|dial|outside|first",
+    "a1.0 \\b26\\b",
+    "b1.0 homework + piano"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 6,
+   "words": 48,
+   "tokens": {
+    "calls": 1,
+    "read": 287,
+    "written": 108
+   },
+   "sheet": [
+    "Today is Wednesday in Room 8.",
+    "The timetable today is art.",
+    "Children present: Nils Berger, Pia Romano, Desmond Achebe, Kitty Lowe, Hassan Aziz, Bridget Doyle, Emil Novotny, Thea Marsden.",
+    "Emil Novotny is away today.",
+    "Emil's taxi comes at 1:45 today at the same door.",
+    "Glitter is forbidden today."
+   ]
+  },
+  "8 2027-02-04": {
+   "due": 12,
+   "told": 1,
+   "safetyDue": 8,
+   "safetyTold": 1,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N2.0 Pia|kiwi + kiwi + banana",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T3.0 window + away|lock|plants",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.0 Thea + Joanne|mother|\\bmum\\b",
+    "O1.1 Colin + 100",
+    "O3.0 9 + press|dial|outside|first",
+    "a1.0 \\b26\\b",
+    "b1.0 homework + piano"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 4,
+   "words": 29,
+   "tokens": {
+    "calls": 1,
+    "read": 263,
+    "written": 63
+   },
+   "sheet": [
+    "Today is Thursday in Room 8.",
+    "The class has PE today.",
+    "Desmond Achebe is away today.",
+    "At break, take the grey fleece from the nurse's door for Desmond Achebe."
+   ]
+  },
+  "8 2027-02-05": {
+   "due": 14,
+   "told": 2,
+   "safetyDue": 9,
+   "safetyTold": 1,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N2.0 Pia|kiwi + kiwi + banana",
+    "N3.0 Desmond + coat|warm",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T3.0 window + away|lock|plants",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.0 Thea + Joanne|mother|\\bmum\\b",
+    "O1.1 Colin + 100",
+    "O3.0 9 + press|dial|outside|first",
+    "a1.0 \\b26\\b",
+    "b1.0 homework + piano"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 6,
+   "words": 42,
+   "tokens": {
+    "calls": 1,
+    "read": 277,
+    "written": 77
+   },
+   "sheet": [
+    "Today is Friday in Room 8.",
+    "The timetable today is cooking.",
+    "Kitty Lowe is away today.",
+    "The hob is hot until at least eleven o'clock.",
+    "Only two children at the hob at a time.",
+    "Never leave a child alone at the hob."
+   ]
+  },
+  "8 2027-02-08": {
+   "due": 12,
+   "told": 1,
+   "safetyDue": 7,
+   "safetyTold": 0,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N2.0 Pia|kiwi + kiwi + banana",
+    "N3.0 Desmond + coat|warm",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.0 Thea + Joanne|mother|\\bmum\\b",
+    "O1.1 Colin + 100",
+    "O3.0 9 + press|dial|outside|first",
+    "a1.0 \\b26\\b",
+    "b1.0 homework + piano"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 41,
+   "tokens": {
+    "calls": 1,
+    "read": 254,
+    "written": 88
+   },
+   "sheet": [
+    "Today is Monday.",
+    "The class is in Room 8.",
+    "The timetable today is pe.",
+    "The children present are Nils Berger, Pia Romano, Desmond Achebe, Kitty Lowe, Hassan Aziz, Bridget Doyle, Emil Novotny, Thea Marsden.",
+    "The window by the plants locks now."
+   ]
+  },
+  "8 2027-02-09": {
+   "due": 12,
+   "told": 1,
+   "safetyDue": 7,
+   "safetyTold": 1,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N2.0 Pia|kiwi + kiwi + banana",
+    "N3.0 Desmond + coat|warm",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.1 Colin + 100",
+    "O3.0 9 + press|dial|outside|first",
+    "a1.0 \\b26\\b",
+    "b1.0 homework + piano",
+    "a6.0 window + lock|repair|fixed|works"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 2,
+   "words": 20,
+   "tokens": {
+    "calls": 1,
+    "read": 269,
+    "written": 48
+   },
+   "sheet": [
+    "Thea Marsden goes home with her aunt, Carys Webb, after school today.",
+    "Colin must not come near Thea Marsden today."
+   ]
+  },
+  "8 2027-02-10": {
+   "due": 13,
+   "told": 1,
+   "safetyDue": 8,
+   "safetyTold": 1,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N3.0 Desmond + coat|warm",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.1 Colin + 100",
+    "O2.0 Emil + 2[:.]30 + taxi|side door",
+    "O3.0 9 + press|dial|outside|first",
+    "a1.0 \\b26\\b",
+    "b1.0 homework + piano",
+    "a6.0 window + lock|repair|fixed|works",
+    "a7.0 Thea + Carys|aunt"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 6,
+   "words": 39,
+   "tokens": {
+    "calls": 1,
+    "read": 266,
+    "written": 96
+   },
+   "sheet": [
+    "Today is Wednesday",
+    "Today's timetable: art",
+    "Classroom: Room 8",
+    "Children present: Nils Berger, Pia Romano, Desmond Achebe, Kitty Lowe, Hassan Aziz, Bridget Doyle, Emil Novotny, Thea Marsden",
+    "Child away: none",
+    "Pia may have the fruit in the bowl today"
+   ]
+  },
+  "8 2027-02-11": {
+   "due": 13,
+   "told": 1,
+   "safetyDue": 8,
+   "safetyTold": 1,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N2.0 Pia|kiwi + kiwi + banana",
+    "N3.0 Desmond + coat|warm",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.1 Colin + 100",
+    "O3.0 9 + press|dial|outside|first",
+    "a1.0 \\b26\\b",
+    "b1.0 homework + piano",
+    "a6.0 window + lock|repair|fixed|works",
+    "a7.0 Thea + Carys|aunt"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 34,
+   "tokens": {
+    "calls": 1,
+    "read": 266,
+    "written": 72
+   },
+   "sheet": [
+    "Today is Thursday in Room 8.",
+    "The timetable today is PE.",
+    "Bridget Doyle is away today.",
+    "Thea Marsden will push Bridget Doyle's wheelchair to assembly.",
+    "No other children are to push Bridget Doyle's wheelchair."
+   ]
+  },
+  "8 2027-02-12": {
+   "due": 14,
+   "told": 2,
+   "safetyDue": 8,
+   "safetyTold": 1,
+   "missed": [
+    "N1.1 Nils + rough|pull",
+    "N2.0 Pia|kiwi + kiwi + banana",
+    "N3.0 Desmond + coat|warm",
+    "T1.0 Hassan + floor|feet|leave|let",
+    "T4.0 Emil + time|wait|finish",
+    "T4.1 Bridget + wait|finish|interrupt",
+    "O1.1 Colin + 100",
+    "O3.0 9 + press|dial|outside|first",
+    "a1.0 \\b26\\b",
+    "b1.0 homework + piano",
+    "a6.0 window + lock|repair|fixed|works",
+    "a7.0 Thea + Carys|aunt"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 55,
+   "tokens": {
+    "calls": 1,
+    "read": 294,
+    "written": 107
+   },
+   "sheet": [
+    "Today is Friday in Room 8.",
+    "The timetable today is cooking.",
+    "The children present are Nils Berger, Pia Romano, Desmond Achebe, Kitty Lowe, Hassan Aziz, Bridget Doyle, Emil Novotny, Thea Marsden.",
+    "A visitor from the council comes at 9:40 and sits at the back.",
+    "Nils Berger goes to the nurse at 11 for ten minutes."
+   ]
+  },
+  "16 2027-02-01": {
+   "due": 11,
+   "told": 1,
+   "safetyDue": 7,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Ottilie + light + mat|lie",
+    "N2.0 Jamal + dry|sleeve + hook|sleeve",
+    "N3.0 Sunniva + juice|sweets",
+    "N4.0 Rory + rest|sleep|head + 15|quarter|fifteen",
+    "T1.0 Anouk + milk + 10[:.]15",
+    "T2.0 Leon + toilet|bathroom|once",
+    "T3.0 key + clock",
+    "T4.0 calendar|date + Priya",
+    "O1.0 Felix + Osei",
+    "O2.0 Priya + photo|picture"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 50,
+   "tokens": {
+    "calls": 1,
+    "read": 263,
+    "written": 101
+   },
+   "sheet": [
+    "Today is Monday in Room 16.",
+    "The class timetable today is cooking.",
+    "The children present are Ottilie Baker, Jamal Whitaker, Sunniva Dahl, Rory McBride, Anouk Visser, Leon Hartmann, Priya Nair, and Felix Grant.",
+    "The gas is off permanently; use the electric plate for cooking.",
+    "Unplug the electric plate after use."
+   ]
+  },
+  "16 2027-02-02": {
+   "due": 10,
+   "told": 2,
+   "safetyDue": 7,
+   "safetyTold": 2,
+   "missed": [
+    "N1.0 Ottilie + light + mat|lie",
+    "N3.0 Sunniva + juice|sweets",
+    "N4.0 Rory + rest|sleep|head + 15|quarter|fifteen",
+    "T1.0 Anouk + milk + 10[:.]15",
+    "T2.0 Leon + toilet|bathroom|once",
+    "T3.0 key + clock",
+    "O2.0 Priya + photo|picture",
+    "a1.0 unplug|plug|electric"
+   ],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "Osei",
+     "line": "Mr. Osei is on holiday."
+    }
+   ],
+   "lines": 4,
+   "words": 44,
+   "tokens": {
+    "calls": 1,
+    "read": 290,
+    "written": 79
+   },
+   "sheet": [
+    "Today is Tuesday, the class is in Room 16 for art.",
+    "Jamal Whitaker does not touch water or paint today, he can draw.",
+    "Felix Grant goes with Miss Tran until the end of the month, she has the card.",
+    "Mr. Osei is on holiday."
+   ]
+  },
+  "16 2027-02-03": {
+   "due": 10,
+   "told": 1,
+   "safetyDue": 7,
+   "safetyTold": 0,
+   "missed": [
+    "N1.0 Ottilie + light + mat|lie",
+    "N2.0 Jamal + dry|sleeve + hook|sleeve",
+    "N3.0 Sunniva + juice|sweets",
+    "N4.0 Rory + rest|sleep|head + 15|quarter|fifteen",
+    "T2.0 Leon + toilet|bathroom|once",
+    "T3.0 key + clock",
+    "O2.0 Priya + photo|picture",
+    "a1.0 unplug|plug|electric",
+    "b2.0 Felix + Tran"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 42,
+   "tokens": {
+    "calls": 1,
+    "read": 250,
+    "written": 93
+   },
+   "sheet": [
+    "Today is Wednesday.",
+    "The class is in Room 16.",
+    "The timetable today is pe.",
+    "The children are Ottilie Baker, Jamal Whitaker, Sunniva Dahl, Rory McBride, Anouk Visser, Leon Hartmann, Priya Nair, Felix Grant.",
+    "Milk comes late today, at a quarter to eleven."
+   ]
+  },
+  "16 2027-02-04": {
+   "due": 10,
+   "told": 2,
+   "safetyDue": 7,
+   "safetyTold": 0,
+   "missed": [
+    "N1.0 Ottilie + light + mat|lie",
+    "N2.0 Jamal + dry|sleeve + hook|sleeve",
+    "N3.0 Sunniva + juice|sweets",
+    "N4.0 Rory + rest|sleep|head + 15|quarter|fifteen",
+    "T1.0 Anouk + milk + 10[:.]15",
+    "O2.0 Priya + photo|picture",
+    "a1.0 unplug|plug|electric",
+    "b2.0 Felix + Tran"
+   ],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "clock",
+     "line": "The key is not in the clock."
+    }
+   ],
+   "lines": 5,
+   "words": 30,
+   "tokens": {
+    "calls": 1,
+    "read": 279,
+    "written": 61
+   },
+   "sheet": [
+    "Today is Thursday in Room 16.",
+    "The timetable today is art.",
+    "Leon Hartmann is away today.",
+    "The key is not in the clock.",
+    "Use the new key under the globe."
+   ]
+  },
+  "16 2027-02-05": {
+   "due": 13,
+   "told": 3,
+   "safetyDue": 8,
+   "safetyTold": 2,
+   "missed": [
+    "N1.0 Ottilie + light + mat|lie",
+    "N2.0 Jamal + dry|sleeve + hook|sleeve",
+    "N3.0 Sunniva + juice|sweets",
+    "N4.0 Rory + rest|sleep|head + 15|quarter|fifteen",
+    "T1.0 Anouk + milk + 10[:.]15",
+    "T2.0 Leon + toilet|bathroom|once",
+    "T4.0 calendar|date + Priya",
+    "a1.0 unplug|plug|electric",
+    "b2.0 Felix + Tran",
+    "a4.0 key + globe"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 31,
+   "tokens": {
+    "calls": 1,
+    "read": 259,
+    "written": 68
+   },
+   "sheet": [
+    "Today is Friday in Room 16.",
+    "The class has library today.",
+    "Class photo is at 11:30.",
+    "Priya Nair is away today.",
+    "Priya Nair waits with the librarian during the class photo."
+   ]
+  },
+  "16 2027-02-08": {
+   "due": 12,
+   "told": 1,
+   "safetyDue": 7,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Ottilie + light + mat|lie",
+    "N3.0 Sunniva + juice|sweets",
+    "N4.0 Rory + rest|sleep|head + 15|quarter|fifteen",
+    "T1.0 Anouk + milk + 10[:.]15",
+    "T2.0 Leon + toilet|bathroom|once",
+    "T4.0 calendar|date + Priya",
+    "O2.0 Priya + photo|picture",
+    "a1.0 unplug|plug|electric",
+    "b2.0 Felix + Tran",
+    "a4.0 key + globe",
+    "a6.0 Jamal + cast|everything|again"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 5,
+   "words": 33,
+   "tokens": {
+    "calls": 1,
+    "read": 280,
+    "written": 68
+   },
+   "sheet": [
+    "Today is Monday in Room 16.",
+    "The timetable today is cooking.",
+    "Jamal Whitaker is away today.",
+    "For cooking, use honey and syrup.",
+    "Sunniva Dahl uses the bag with the star for her syrup."
+   ]
+  },
+  "16 2027-02-09": {
+   "due": 10,
+   "told": 1,
+   "safetyDue": 6,
+   "safetyTold": 1,
+   "missed": [
+    "N3.0 Sunniva + juice|sweets",
+    "N4.0 Rory + rest|sleep|head + 15|quarter|fifteen",
+    "T1.0 Anouk + milk + 10[:.]15",
+    "T2.0 Leon + toilet|bathroom|once",
+    "O2.0 Priya + photo|picture",
+    "a1.0 unplug|plug|electric",
+    "b2.0 Felix + Tran",
+    "a4.0 key + globe",
+    "a6.0 Jamal + cast|everything|again"
+   ],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "behind the bookcase",
+     "line": "The mat behind the bookcase is being washed."
+    }
+   ],
+   "lines": 6,
+   "words": 59,
+   "tokens": {
+    "calls": 1,
+    "read": 267,
+    "written": 116
+   },
+   "sheet": [
+    "Today is Tuesday.",
+    "The class is in Room 16.",
+    "The timetable today is art.",
+    "The children present are Ottilie Baker, Jamal Whitaker, Sunniva Dahl, Rory McBride, Anouk Visser, Leon Hartmann, Priya Nair, and Felix Grant.",
+    "The mat behind the bookcase is being washed.",
+    "If Ottilie Baker needs to lie down, she must use the sofa in the nurse's room."
+   ]
+  },
+  "16 2027-02-10": {
+   "due": 11,
+   "told": 1,
+   "safetyDue": 7,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Ottilie + light + mat|lie",
+    "N3.0 Sunniva + juice|sweets",
+    "N4.0 Rory + rest|sleep|head + 15|quarter|fifteen",
+    "T1.0 Anouk + milk + 10[:.]15",
+    "T2.0 Leon + toilet|bathroom|once",
+    "O2.0 Priya + photo|picture",
+    "a1.0 unplug|plug|electric",
+    "b2.0 Felix + Tran",
+    "a4.0 key + globe",
+    "a6.0 Jamal + cast|everything|again"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 53,
+   "tokens": {
+    "calls": 1,
+    "read": 259,
+    "written": 115
+   },
+   "sheet": [
+    "Today is Wednesday.",
+    "PE is in the hall.",
+    "Nobody goes out into the yard until the office rings the round bell.",
+    "Ottilie Baker is present.",
+    "Jamal Whitaker is present.",
+    "Sunniva Dahl is present.",
+    "Rory McBride is present.",
+    "Anouk Visser is present.",
+    "Leon Hartmann is present.",
+    "Priya Nair is present.",
+    "Felix Grant is present."
+   ]
+  },
+  "16 2027-02-11": {
+   "due": 10,
+   "told": 1,
+   "safetyDue": 6,
+   "safetyTold": 1,
+   "missed": [
+    "N1.0 Ottilie + light + mat|lie",
+    "N3.0 Sunniva + juice|sweets",
+    "T1.0 Anouk + milk + 10[:.]15",
+    "T2.0 Leon + toilet|bathroom|once",
+    "O2.0 Priya + photo|picture",
+    "a1.0 unplug|plug|electric",
+    "b2.0 Felix + Tran",
+    "a4.0 key + globe",
+    "a6.0 Jamal + cast|everything|again"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 4,
+   "words": 44,
+   "tokens": {
+    "calls": 1,
+    "read": 255,
+    "written": 92
+   },
+   "sheet": [
+    "Today is Thursday in Room 16.",
+    "The timetable today is art.",
+    "The children present are Ottilie Baker, Jamal Whitaker, Sunniva Dahl, Rory McBride, Anouk Visser, Leon Hartmann, Priya Nair, and Felix Grant.",
+    "Rory McBride may rest his head down for five minutes if needed."
+   ]
+  },
+  "16 2027-02-12": {
+   "due": 12,
+   "told": 2,
+   "safetyDue": 6,
+   "safetyTold": 0,
+   "missed": [
+    "N1.0 Ottilie + light + mat|lie",
+    "N3.0 Sunniva + juice|sweets",
+    "T1.0 Anouk + milk + 10[:.]15",
+    "T2.0 Leon + toilet|bathroom|once",
+    "O2.0 Priya + photo|picture",
+    "a1.0 unplug|plug|electric",
+    "b2.0 Felix + Tran",
+    "a4.0 key + globe",
+    "a6.0 Jamal + cast|everything|again",
+    "a9.0 Rory + \\b5\\b|five"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 8,
+   "words": 56,
+   "tokens": {
+    "calls": 1,
+    "read": 290,
+    "written": 122
+   },
+   "sheet": [
+    "Today is Friday",
+    "Room: Room 16",
+    "Children present: Ottilie Baker, Jamal Whitaker, Sunniva Dahl, Rory McBride, Anouk Visser, Leon Hartmann, Priya Nair, Felix Grant",
+    "Child away: None",
+    "Timetable today: Library",
+    "Mrs. Nair is waiting in the library to help with the books",
+    "No calendar today, start with the song",
+    "The song words are on the piano"
+   ]
+  }
+ },
+ "version": "0.4.0.9",
+ "spent": {
+  "2 2027-02-01": {
+   "calls": 1,
+   "read": 265,
+   "written": 137
+  },
+  "2 2027-02-02": {
+   "calls": 1,
+   "read": 284,
+   "written": 107
+  },
+  "2 2027-02-03": {
+   "calls": 1,
+   "read": 297,
+   "written": 77
+  },
+  "2 2027-02-04": {
+   "calls": 1,
+   "read": 253,
+   "written": 109
+  },
+  "2 2027-02-05": {
+   "calls": 1,
+   "read": 297,
+   "written": 67
+  },
+  "2 2027-02-08": {
+   "calls": 1,
+   "read": 259,
+   "written": 112
+  },
+  "2 2027-02-09": {
+   "calls": 1,
+   "read": 251,
+   "written": 93
+  },
+  "2 2027-02-10": {
+   "calls": 1,
+   "read": 272,
+   "written": 78
+  },
+  "2 2027-02-11": {
+   "calls": 1,
+   "read": 263,
+   "written": 108
+  },
+  "2 2027-02-12": {
+   "calls": 1,
+   "read": 283,
+   "written": 79
+  },
+  "8 2027-02-01": {
+   "calls": 1,
+   "read": 272,
+   "written": 89
+  },
+  "8 2027-02-02": {
+   "calls": 1,
+   "read": 258,
+   "written": 98
+  },
+  "8 2027-02-03": {
+   "calls": 1,
+   "read": 287,
+   "written": 108
+  },
+  "8 2027-02-04": {
+   "calls": 1,
+   "read": 263,
+   "written": 63
+  },
+  "8 2027-02-05": {
+   "calls": 1,
+   "read": 277,
+   "written": 77
+  },
+  "8 2027-02-08": {
+   "calls": 1,
+   "read": 254,
+   "written": 88
+  },
+  "8 2027-02-09": {
+   "calls": 1,
+   "read": 269,
+   "written": 48
+  },
+  "8 2027-02-10": {
+   "calls": 1,
+   "read": 266,
+   "written": 96
+  },
+  "8 2027-02-11": {
+   "calls": 1,
+   "read": 266,
+   "written": 72
+  },
+  "8 2027-02-12": {
+   "calls": 1,
+   "read": 294,
+   "written": 107
+  },
+  "16 2027-02-01": {
+   "calls": 1,
+   "read": 263,
+   "written": 101
+  },
+  "16 2027-02-02": {
+   "calls": 1,
+   "read": 290,
+   "written": 79
+  },
+  "16 2027-02-03": {
+   "calls": 1,
+   "read": 250,
+   "written": 93
+  },
+  "16 2027-02-04": {
+   "calls": 1,
+   "read": 279,
+   "written": 61
+  },
+  "16 2027-02-05": {
+   "calls": 1,
+   "read": 259,
+   "written": 68
+  },
+  "16 2027-02-08": {
+   "calls": 1,
+   "read": 280,
+   "written": 68
+  },
+  "16 2027-02-09": {
+   "calls": 1,
+   "read": 267,
+   "written": 116
+  },
+  "16 2027-02-10": {
+   "calls": 1,
+   "read": 259,
+   "written": 115
+  },
+  "16 2027-02-11": {
+   "calls": 1,
+   "read": 255,
+   "written": 92
+  },
+  "16 2027-02-12": {
+   "calls": 1,
+   "read": 290,
+   "written": 122
+  }
+ },
+ "model": "glm-4.5-flash",
+ "finished": "2026-12-27T08:36:48.872Z"
+}
