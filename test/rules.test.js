@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold } from "../src/rules.js";
+import { moved, putRight, settled, asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold } from "../src/rules.js";
 
 const children = ["Leo Marsh", "Noah Bennett", "Mia Dunn", "Ethan Cole", "Jack Reyes"];
 const about = (over) => ({ note: "N1", from: "nurse", date: "", text: "", children, called: "the nurse", ...over });
@@ -195,4 +195,21 @@ test("who takes a child home is never left out", () => {
   assert.equal(untold(note, "If Karl comes, ring 100 and lock the door.", kids).length, 1);
   assert.deepEqual(untold(note, "Una goes with Joan. If Karl comes, ring 100.", kids), []);
   assert.deepEqual(untold("Una must not go home with Karl.", "Only Joan takes Una home. If anybody else comes, keep Una with you.", kids), []); // the barred name is not asked for
+});
+test("a thing that moved is in one place", () => {
+  const kids = ["Leo Marsh", "Ava Reed"], note = "Leo's red bag had a broken strap. Today his injector is in the white box on the teacher's desk instead.";
+  const fresh = "Leo's injector is in the white box on the teacher's desk today.";
+  const one = "Ensure no nuts are on Leo's table. Keep his red bag with adrenaline injector on the hook by the door at all times.", two = "The red bag with Leo Marsh's adrenaline injector goes wherever the class goes.";
+  for (const old of [one, two]) {
+    const m = moved(note, fresh, old, kids);
+    assert.ok(m, old);
+    assert.ok(!settled(old, m));
+    assert.ok(!settled("Keep his red bag with adrenaline injector on the teacher's desk.", m));
+    assert.ok(settled(putRight(old, fresh, m), m), putRight(old, fresh, m));
+  }
+  assert.equal(putRight(one, fresh, moved(note, fresh, one, kids)), `Ensure no nuts are on Leo's table. ${fresh}`);
+  assert.equal(putRight(two, fresh, moved(note, fresh, two, kids)), `${fresh} Take it along wherever the class goes.`);
+  const ava = "Before PE, give Ava two puffs of the blue inhaler from the top drawer.", now = "Ava's inhaler is in the nurse's room now.";
+  assert.equal(putRight(ava, now, { fresh: ["nurse's room"], stale: ["top drawer"] }), `Before PE, give Ava two puffs of the blue inhaler. ${now}`);
+  assert.equal(moved("Leo sits in the front row today.", "Leo is in the front row today.", one, kids), null);
 });

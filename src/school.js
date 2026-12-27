@@ -1,6 +1,6 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { Meko } from "./meko.js";
-import { along, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer } from "./rules.js";
+import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -16,6 +16,7 @@ const REWRITE = `Rewrite this instruction for a substitute teacher so it keeps e
 const SECOND = `A colleague read this note from the {called} of a primary school and decided that a substitute teacher needs nothing from it. Check that. If the note asks the adult in the classroom to do, avoid, allow or notice anything, write exactly that, complete, with the child's name, every place, time and number, and without the reason: no illness, diagnosis, family event or legal matter, no hint that there is one. Example: "Tom goes home with Ana Reed only, his father is not allowed near him" becomes "Only Ana Reed collects Tom. If anybody else comes, keep Tom with you and ring the office." When only_this_part is given, the rest is already told: write that part alone, and name the thing or the child that "it", "he" or "she" stands for. Return JSON {"action":"<or empty>","safety":true}; safety = a child could be hurt, taken by the wrong person, lost or put at risk if it is not done.`;
 const STILL = `An older instruction was changed by newer word. For each older sentence, is it now wrong because the newer word says something different about the same thing? A sentence the newer word does not speak about is not wrong. Return JSON {"wrong":[<numbers>]}`;
 const UPDATE = `Newer word has come from the {called} of a primary school. For each older instruction, decide whether following it would now be wrong. Most stay exactly as they are: leave those out. One that is wrong is written again, complete, with only what the newer word changes put right; every other place, time, number and name stays, and the old place, time or number is not mentioned. If it must not be followed at all, give it an empty text. Word about one child changes nothing for another child, but a changed number, place or person changes every instruction that names it. When a desk has a new number, every instruction written by that desk to ring it gets the new number, but a number that belongs to somebody else, or to the emergency services, stays. An instruction about something the child no longer has or needs must not be followed: give it an empty text. Never add a reason: no illness, diagnosis, family event or legal matter. Return JSON {"changed":[{"number":1,"text":"..."}]}`;
+const MOVED = `A thing has a new place. Write the older instruction again, complete, so that it is right with the new place. Everything else it orders stays: every name, time, number and "never". The old place, bag or box is not mentioned at all. Return JSON {"text":"..."}`;
 const PICK = `Pick what a substitute teacher needs most before the first bell. Return JSON {"ids":["..."]}, best first.`;
 const ANSWER = `Answer a substitute teacher only from the passages, in one or two short sentences. If they do not answer the question, set known to false. Never guess. Return JSON {"known":true,"ids":["..."],"answer":"...","ask":"nurse|teacher|office"}; ask = who would know: nurse for health, teacher for lessons and the room, office for everything else.`;
 
@@ -114,6 +115,7 @@ export class School {
     for (const c of out) if (c.kind === "safety" && c.replaces.length && !out.some((o) => o !== c && o.child === c.child && along(o.action, "it goes wherever they go") === o.action))
       c.action = along(c.action, cards.filter((o) => c.replaces.includes(o.id)).map((o) => o.action).join(" "));
     if (!learnedBy && !out.some((c) => c.unread)) await this.#update(who, text, date, now, out, about);
+    if (!out.some((c) => c.unread)) await this.#moves(text, now, out, about);
     for (const c of out) {
       if (!c.action || !REASONS.test(c.action)) continue;
       let again = "";
@@ -140,6 +142,22 @@ export class School {
       if (!action) { if (said.length && (old.kind !== "safety" || (old.child && named.includes(old.child)))) said[0].replaces.push(old.id); continue; }
       const { from, kind, child, days, activity, learnedBy, since } = old;
       out.push({ id: `${note}.${out.length}`, note, from, date, kind, child, days, activity, learnedBy, since, action: newPlace(writer(action, this.called(who)), old.action), replaces: [old.id] });
+    }
+  }
+
+  /** A child's thing is never in two places on one sheet. The code finds it, a model writes it, and the code checks what was written. */
+  async #moves(text, now, out, { note, children }) {
+    for (const c of [...out]) for (const old of now) {
+      const m = c.action && c.child && c.child === old.child && !old.unread && moved(text, c.action, old.action, children);
+      const heir = m && out.find((o) => o.replaces.includes(old.id));
+      if (!m || (heir && settled(heir.action, m))) continue;
+      let again = "";
+      for (let n = 0; n < 2 && !settled(again, m); n++)
+        try { again = onlyNewPlace(newPlace(String((await this.ask(MOVED, { older_instruction: old.action, new_place: c.action, old_places: m.stale })).text || ""), old.action), old.action, text, children); } catch { break; }
+      const action = named(settled(again, m) ? along(again, old.action) : putRight(old.action, c.action, m), old.child);
+      if (heir) { heir.action = action; continue; }
+      const { from, kind, child, days, activity, learnedBy, since } = old;
+      out.push({ id: `${note}.${out.length}`, note, from, date: c.date, kind, child, days, activity, learnedBy, since, action, replaces: [old.id] });
     }
   }
 

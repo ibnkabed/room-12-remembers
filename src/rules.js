@@ -169,6 +169,30 @@ export function touches(text, action, children, sameDesk = false) {
 /** It moved, and it still goes along with the class. */
 export const along = (action, before) => ALONG.test(plain(before)) && !ALONG.test(plain(action)) ? `${action} Take it along wherever the class goes.` : action;
 
+/** The new line says where a thing is, and an older line about the same child keeps that thing somewhere else. */
+export function moved(note, action, older, children) {
+  if (!/\b(instead|now|moved|moves|no longer|changed|today|from now on)\b/i.test(note) || !/\b(is|are|lives?|kept|keep|stays?)\b[^.!?]*\b(in|on|inside|behind|under)\b/i.test(action)) return null;
+  const fresh = places(action), placeWords = new Set([...fresh, ...places(older)].flatMap((p) => p.split(" "))), y = words(older);
+  const things = meaning(action, children).filter((w) => y.has(w) && !placeWords.has(w) && !DESK_WORDS.has(w));
+  if (!fresh.length || !things.length) return null;
+  // "The red bag with his injector": the bag is an old place as well.
+  const holders = things.flatMap((w) => [...plain(older).matchAll(new RegExp(`\\b((?:[\\w']+ )?[\\w']+) with (?:[\\w']+ ){0,4}?${w}\\b`, "g"))].map((m) => m[1].replace(/^(the|his|her|their|a) /, "")));
+  const stale = [...new Set([...older.split(/(?<=[.!?])\s+/).filter((p) => things.some((w) => words(p).has(w))).flatMap(places), ...holders])].filter((p) => !fresh.some((f) => f.includes(p) || p.includes(f)));
+  return stale.length ? { fresh, stale } : null;
+}
+const has = (text, place) => plain(text).includes(place);
+export const settled = (action, { fresh, stale }) => has(action, fresh[0]) && !stale.some((p) => has(action, p));
+/** No model wrote it right: what does not name the old place stays, and the new line says where the thing is. */
+export function putRight(older, action, { stale }) {
+  const kept = older.split(/(?<=[.!?])\s+/).map((p) => {
+    if (!stale.some((s) => has(p, s))) return p;
+    if (!/\b(give|use|puffs?|spray|inject|before|after|every|if)\b/i.test(p)) return "";
+    const rest = p.replace(/\s+(?:from|in|on|inside|behind|under) (?:the|his|her|their|a) [^.,;]+/gi, "");
+    return stale.some((s) => has(rest, s)) ? "" : rest;
+  }).filter(Boolean);
+  return along([...kept, action].join(" "), older);
+}
+
 /** "Me" is nobody to the reader. */
 export const writer = (action, called) => action.replace(/\bmy\b/gi, `${called}'s`).replace(/\bme\b/gi, called);
 
