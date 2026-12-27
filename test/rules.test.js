@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, newPlace, untold } from "../src/rules.js";
+import { asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold } from "../src/rules.js";
 
 const children = ["Leo Marsh", "Noah Bennett", "Mia Dunn", "Ethan Cole", "Jack Reyes"];
 const about = (over) => ({ note: "N1", from: "nurse", date: "", text: "", children, called: "the nurse", ...over });
@@ -137,4 +137,39 @@ test("an order no card carries is found, one in other words is not", () => {
   assert.deepEqual(untold(note, "Give Tariq a drink every hour. If his legs hurt, call 21.", kids), ["must not run about in the cold."]);
   assert.deepEqual(untold(note, "Give Tariq a drink every hour. No running in cold weather. If his legs hurt, call 21.", kids), []);
   assert.deepEqual(untold("For my records only, do not discuss it. He must rest.", "", kids), []);
+});
+test("the second child of a pair is not lost", () => {
+  const kids = ["Una Price", "Bo Lane", "Kit Moss"];
+  assert.equal(bothNames("Una arrives at 8:40. Do not mark her late.", "Una and Bo come with Mr. Hay at 8:40.", kids), "Una and Bo arrives at 8:40. Do not mark her late.");
+  assert.equal(bothNames("Una sits by the door.", "Una sits by the door and Bo by the window.", kids), "Una sits by the door.");
+});
+test("a word that names a thing is no timetable", () => {
+  const about = { note: "n", from: "teacher", date: "", children: ["Bo Lane"], called: "the class teacher" };
+  const of = (text, activity) => tidy([{ kind: "safety", child: "Bo Lane", action: text, activity }], { ...about, text })[0].activity;
+  assert.equal(of("Keep the art tray away from Bo.", "art"), "");
+  assert.equal(of("Bo needs an apron before art.", "art"), "art");
+  assert.equal(of("Bo does not climb in PE.", "pe"), "pe");
+});
+test("news reaches the older line it may change, and only that", () => {
+  const kids = ["Bo Lane"];
+  assert.ok(touches("My number is 31 now, 6 is the kitchen.", "If Bo falls, ring the nurse on 6.", kids));
+  assert.ok(touches("The lift is broken.", "Bo takes the lift with a friend.", kids));
+  assert.ok(!touches("The lift is broken.", "Lunch numbers go down by 9:15.", kids));
+  assert.equal(newPlace("Bo comes at 12:40, not 11:15.", "Bo comes at 11:15."), "Bo comes at 12:40.");
+  assert.equal(newPlace("If Bo shakes, do not hold him, and call 131.", "Do not hold him and call 114."), "If Bo shakes, do not hold him, and call 131.");
+  assert.equal(newPlace("The keys are in the pot, they were moved from the tin.", "The keys are in the tin."), "The keys are in the pot.");
+});
+test("a sentence about the place it left is dropped", () => {
+  const before = "Leo's injector is in the red bag on the hook by the door. No nuts on his table.", note = "Leo's red bag had a broken strap. Today his injector is in the white box on the teacher's desk instead.";
+  assert.equal(onlyNewPlace("No nuts on Leo's table. His injector is in the white box on the teacher's desk. His red bag stays in the classroom.", before, note, ["Leo Marsh"]), "No nuts on Leo's table. His injector is in the white box on the teacher's desk.");
+  assert.equal(onlyNewPlace("No nuts on Leo's table.", before, note, ["Leo Marsh"]), "No nuts on Leo's table.");
+});
+test("what goes with the class is not left behind", () => {
+  const kids = ["Leo Marsh"], note = "Nothing with nuts on Leo's table. His injector lives in the red bag on the hook, and it goes wherever the class goes.";
+  assert.deepEqual(untold(note, "No nuts on Leo's table. His injector is in the red bag on the hook.", kids), ["it goes wherever the class goes."]);
+  assert.deepEqual(untold(note, "No nuts on Leo's table. His injector is in the red bag, take it with the class.", kids), []);
+});
+test("a thing that moved still goes along", () => {
+  assert.equal(along("The injector is in the white box.", "The injector in the red bag goes wherever the class goes."), "The injector is in the white box. Take it along wherever the class goes.");
+  assert.equal(along("The injector is in the white box.", "The injector is in the red bag."), "The injector is in the white box.");
 });

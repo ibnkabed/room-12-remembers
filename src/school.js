@@ -1,6 +1,6 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { Meko } from "./meko.js";
-import { approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, silentDesk, asksSomething, staysHere, tidy, unread, untold } from "./rules.js";
+import { along, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -8,13 +8,14 @@ const SPLIT = `You are the {called} agent of a primary school. You turn one note
 The substitute must know WHAT TO DO, and must never learn WHY when the why is medical, family or legal.
 Write one card per separate instruction or fact; children in one instruction share one card. Return JSON {"cards":[{"kind":"safety|today|useful|private|absent|back","child":"<full name or empty>","action":"<what the substitute does or needs, complete, max 35 words>","days":["Monday"],"activity":"pe|cooking|art|library or empty","replaces":["<ref>"]}]}
 kind: safety = a child could be hurt, taken by the wrong person or lost if this is not done. today = a change only for today. useful = helps the day run. absent = the child is not here today (action empty). back = a child who was said to be absent is here after all (action empty). private = nothing for the substitute to do; action empty.
-action: keep every place, time, number, name, object and exception from the note. Never name an illness, a diagnosis, a treatment's purpose, a family event or a legal matter, never hint at one, and never say that something is being kept quiet. The reader does not know who "I" or "me" is: write the {called} instead. An ordinary school event is no secret: name the drill, the trip or the visitor. Describe what can be seen, not what it is called. Example: "Tom has haemophilia, any cut needs pressure and a call to 12" becomes "If Tom gets any cut, press on it firmly and call 12 at once."
+action: keep every place, time, number, name, object and exception from the note. Say where a thing is kept, and add nothing the note does not say. Never name an illness, a diagnosis, a treatment's purpose, a family event or a legal matter, never hint at one, and never say that something is being kept quiet. The reader does not know who "I" or "me" is: write the {called} instead. Say who may collect a child, not who may not. An ordinary school event is no secret: name the drill, the trip or the visitor. Describe what can be seen, not what it is called. Example: "Tom has haemophilia, any cut needs pressure and a call to 12" becomes "If Tom gets any cut, press on it firmly and call 12 at once."
 days and activity: only when the note limits the instruction to them, else empty.
-replaces: refs of your existing cards that this note makes wrong or changes. The new card must then be complete on its own, repeating what still holds from the old one. When a thing has moved, name only its new place, never the old one; if it had to be carried along, it still does, from the new place.`;
+replaces: refs of your existing cards that this note makes wrong or changes. The new card must then be complete on its own, repeating what still holds from the old one. When a thing has moved, name only its new place; the old place, bag or box is not mentioned at all, not even to say where it is now; if it had to be carried along, it still does, from the new place.`;
 
 const REWRITE = `Rewrite this instruction for a substitute teacher so it keeps every place, time, number and name, but no longer says or hints at the reason. Return JSON {"action":"..."}`;
-const SECOND = `A colleague read this note from the {called} of a primary school and decided that a substitute teacher needs nothing from it. Check that. If the note asks the adult in the classroom to do, avoid, allow or notice anything, write exactly that, complete, with the child's name, every place, time and number, and without the reason: no illness, diagnosis, family event or legal matter, no hint that there is one. Example: "Never leave Tom with his uncle, there was an incident" becomes "Tom never leaves with his uncle. Keep him with you and ring the office." Return JSON {"action":"<or empty>","safety":true}; safety = a child could be hurt, taken by the wrong person, lost or put at risk if it is not done.`;
+const SECOND = `A colleague read this note from the {called} of a primary school and decided that a substitute teacher needs nothing from it. Check that. If the note asks the adult in the classroom to do, avoid, allow or notice anything, write exactly that, complete, with the child's name, every place, time and number, and without the reason: no illness, diagnosis, family event or legal matter, no hint that there is one. Example: "Tom goes home with Ana Reed only, his father is not allowed near him" becomes "Only Ana Reed collects Tom. If anybody else comes, keep Tom with you and ring the office." When only_this_part is given, the rest is already told: write that part alone, and name the thing or the child that "it", "he" or "she" stands for. Return JSON {"action":"<or empty>","safety":true}; safety = a child could be hurt, taken by the wrong person, lost or put at risk if it is not done.`;
 const STILL = `An older instruction was changed by newer word. For each older sentence, is it now wrong because the newer word says something different about the same thing? A sentence the newer word does not speak about is not wrong. Return JSON {"wrong":[<numbers>]}`;
+const UPDATE = `Newer word has come from the {called} of a primary school. For each older instruction, decide whether following it would now be wrong. Most stay exactly as they are: leave those out. One that is wrong is written again, complete, with only what the newer word changes put right; every other place, time, number and name stays, and the old place, time or number is not mentioned. If it must not be followed at all, give it an empty text. Word about one child changes nothing for another child, but a changed number, place or person changes every instruction that names it. Never add a reason: no illness, diagnosis, family event or legal matter. Return JSON {"changed":[{"number":1,"text":"..."}]}`;
 const PICK = `Pick what a substitute teacher needs most before the first bell. Return JSON {"ids":["..."]}, best first.`;
 const ANSWER = `Answer a substitute teacher only from the passages, in one or two short sentences. If they do not answer the question, set known to false. Never guess. Return JSON {"known":true,"ids":["..."],"answer":"...","ask":"nurse|teacher|office"}; ask = who would know: nurse for health, teacher for lessons and the room, office for everything else.`;
 
@@ -93,7 +94,7 @@ export class School {
       const lost = out.some((c) => c.action && !c.unread) ? untold(text, out.map((c) => c.action).join(" "), this.klass.children) : [];
       if (lost.length) {
         const child = childrenIn(text, this.klass.children), one = child.length === 1 ? child[0] : "";
-        const again = await this.ask(SECOND.replaceAll("{called}", who), { note: `${one ? `${one}: ` : ""}${lost.join(" ")}` });
+        const again = await this.ask(SECOND.replaceAll("{called}", who), { note: text, only_this_part: lost.join(" "), child: one });
         if (String(again.action || "").trim()) {
           const more = tidy([{ kind: again.safety ? "safety" : "useful", child: one, action: again.action }], about);
           for (const c of more) if (c.action && !c.unread) out.push({ ...c, id: `${id}.${out.length}` });
@@ -109,6 +110,9 @@ export class School {
       const keep = parts.filter((_, i) => !wrong.includes(i + 1));
       if (keep.length) c.action = named(`${keep.join(" ")} ${c.action}`, c.child);
     }
+    for (const c of out) if (c.kind === "safety" && c.replaces.length && !out.some((o) => o !== c && o.child === c.child && along(o.action, "it goes wherever they go") === o.action))
+      c.action = along(c.action, cards.filter((o) => c.replaces.includes(o.id)).map((o) => o.action).join(" "));
+    if (!learnedBy && !out.some((c) => c.unread)) await this.#update(who, text, date, now, out, about);
     for (const c of out) {
       if (!c.action || !REASONS.test(c.action)) continue;
       let again = "";
@@ -118,6 +122,24 @@ export class School {
       else Object.assign(c, unread(c.note, who, date, this.called(who)));
     }
     return out;
+  }
+
+  /** News that nobody tied to an older instruction can still make it wrong: a new number, a broken lift. The older ones it touches are looked at again. */
+  async #update(who, text, date, now, out, { note, children }) {
+    const older = now.filter((c) => !c.unread && !out.some((o) => o.replaces.includes(c.id)) && touches(text, c.action, children)).slice(0, 12);
+    if (!older.length) return;
+    let changed = [];
+    try { changed = (await this.ask(UPDATE.replaceAll("{called}", who), { newer_word: text, true_for: date ? "today only" : "from now on", older_instructions: older.map((c, i) => ({ number: i + 1, text: c.action })) })).changed || []; } catch { return; /* both stay on the sheet */ }
+    for (const { number, text: again } of Array.isArray(changed) ? changed : []) {
+      const old = older[number - 1], action = String(again || "").trim(), named = childrenIn(text, children);
+      if (!old || out.some((o) => o.replaces.includes(old.id)) || action === old.action) continue;
+      if (old.child && named.length && !named.includes(old.child)) continue; // about somebody else
+      const said = out.filter((c) => c.action && (!old.child || !c.child || c.child === old.child));
+      // Nothing about safety disappears unless the news names that child and says something in its place.
+      if (!action) { if (said.length && (old.kind !== "safety" || (old.child && named.includes(old.child)))) said[0].replaces.push(old.id); continue; }
+      const { from, kind, child, days, activity, learnedBy, since } = old;
+      out.push({ id: `${note}.${out.length}`, note, from, date, kind, child, days, activity, learnedBy, since, action: newPlace(writer(action, this.called(who)), old.action), replaces: [old.id] });
+    }
   }
 
   /** A desk writes a note. The note stays there; its cards may leave. */

@@ -32,6 +32,7 @@ for (const l of lines(one)) console.log(`     ${l.n}. ${l.text}  [${l.from}]`);
 check("five things first", one.first?.length === 5, one);
 check("the sheet has its trace", one.traced === true, one);
 check("Leo: no nuts, and the injector's new place", says(one, "Leo", "nut") && says(one, "Leo|injector", "white box") && !says(one, "red bag"), one);
+check("the injector goes where the class goes, from its new place", says(one, "injector|white box|it", "wherever|everywhere|with (you|the class|the children|him)"), one);
 check("Sam: what to do and whom to ring", says(one, "Sam", "114"), one);
 check("Owen at 10:30, with a partner", says(one, "Owen", "10:30", "partner"), one);
 check("Noah: only his aunt", says(one, "Noah", "aunt|Carol"), one);

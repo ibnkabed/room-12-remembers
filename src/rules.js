@@ -9,13 +9,14 @@ export const REASONS = new RegExp(
   "therap|diagnos|syndrome|disorder|surgery|hospital|concuss|injur|illness|\\bcourt\\b|custody|police|arrest|prison|divorc|" +
   "separated|separation|separating|shelter|homeless|foster|abus|funeral|\\bdied\\b|death|grief|griev|bereav|pregnan|" +
   "cancer|chemo|\\brehab|addict|alcohol|\\bdrunk|self-harm|suicid|evict|deport|asylum|refugee|trauma|stammer|stutter|tourette|\\bdeaf|" +
-  "sickle|\\bwets\\b|incontinen|migraine|infect|in hiding|social worker|\\bbull(y|ied)", "i");
+  "sickle|\\bwets\\b|incontinen|migraine|infect|in hiding|social (worker|services)|philia\\b|arthrit|mutism|eczema|transplant|\\bclinic|medicat|medical (condition|reason|need)|" +
+  "probation|injunction|restraining|food (bank|parcel)|free (lunch|meal)|birth (mother|father|parent)|\\bbull(y|ied)", "i");
 
 // The writer says it is not for the classroom. Only a safety card may still leave such a note.
-const STAYS = /\b(do|does|don't|doesn't) (not )?need (this|to know|to do anything)|\bfor my records\b|\b(do not|don't) (discuss|share|repeat)|\bnobody (in class )?needs\b|\bconfidential\b|\bno action\b/i;
+const STAYS = /\b(do|does|don't|doesn't) (not )?need (this|to know|to do anything)|\bfor my records\b|\b(do not|don't) (discuss|share|repeat)|\bnobody (in class )?needs\b|\bconfidential\b|\bno action\b|\bnothing (for|to do for|to do in) (the )?class|\b(do not|don't) (raise|mention) (it|this)\b|\bleave the subject\b/i;
 
 /** A note that tells somebody to do or avoid something, and was not marked as staying. It may not vanish as private. */
-const ORDER = /\b(please|never|always|must|only|don't|do not|no|not|keep|let|ring|send|give|make sure|ask|sit|watch|avoid|needs? to|has to|have to)\b/i;
+const ORDER = /\b(please|never|always|must|only|don't|do not|no|not|keep|let|ring|send|give|make sure|ask|sit|watch|avoid|needs? to|has to|have to|none|nothing|nobody|allerg\w*)\b/i;
 export const staysHere = (text) => STAYS.test(plain(text));
 export const asksSomething = (text) => !staysHere(text) && ORDER.test(plain(text));
 
@@ -24,6 +25,9 @@ const EVENT = /\b((fire|evacuation|lockdown) drill|(field|school|class) trip|ass
 const ACTIVITY_WORDS = {
   pe: /\bP\.?E\b|\bgym\b|\bsports?\b/i, cooking: /cook|bak(e|ing)|kitchen/i, art: /\bart\b|paint|clay/i, library: /librar/i,
 };
+
+/** "Before PE" limits an instruction to PE. "The art tray" limits nothing. */
+const limits = (text, act) => new RegExp(`(?:^|\\b(?:in|for|during|before|after|at|on|when|if|every|while|doing|has|have)\\b)[^.!?]{0,18}?(?:${act.source})(?! (?:tray|table|corner|box|bag|kit|room|books?|cupboard|shelf|shelves))`, "i").test(text);
 
 /** Small letters and ordinary punctuation, to compare what models write. */
 export const plain = (text) => String(text || "")
@@ -54,11 +58,13 @@ export function lostParts(older, newer, children) {
   });
 }
 
+const ALONG = /\bwherever\b|\beverywhere\b|\b(?:goes?|comes?|take|takes|bring|brings|along) (?:\S+ ){0,3}?with (?:you|the class|the children|them|him|her)\b/;
 /** Orders in a note that no card carries at all: none of their words arrived, whatever the ending. */
 export function untold(text, said, children) {
   if (staysHere(text)) return [];
   const root = (w) => w.slice(0, 4), y = new Set([...words(said)].map(root));
-  return text.split(/(?<=[.!?;])\s+|,?\s+and\s+(?=(?:he |she |they )?(?:must|never|always|should|do not|does not|don't|doesn't|needs?|has to|have to)\b)/i).filter((part) => {
+  return text.split(/(?<=[.!?;])\s+|,?\s+and\s+(?=(?:it|they)\s+(?:goes?|comes?|stays?)\b)|,?\s+and\s+(?=(?:he |she |they )?(?:must|never|always|should|do not|does not|don't|doesn't|needs?|has to|have to)\b)/i).filter((part) => {
+    if (ALONG.test(plain(part))) return !ALONG.test(plain(said)); // what must go with the class is worth nothing left behind
     const asked = ORDER.test(plain(part)) ? meaning(part, children).filter((w) => !ORDER.test(w) && w !== "about") : [];
     return asked.length && !asked.some((w) => y.has(root(w)));
   });
@@ -104,14 +110,15 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
     if (!date && kind === "today") kind = "useful";
     // A limit counts only when the note itself speaks of it. Today's news is true today.
     const days = date ? [] : (c.days || []).filter((d) => DAYS.includes(d) && plain(text).includes(plain(d)));
-    const activity = !date && ACTIVITY_WORDS[c.activity]?.test(text) ? c.activity : "";
+    const activity = !date && ACTIVITY_WORDS[c.activity] && limits(text, ACTIVITY_WORDS[c.activity]) ? c.activity : "";
     const twin = action && cards.find((o) => o.action && alike(o.action, action) > 0.7);
     if (twin) { // said once, under the stronger kind
       if (kind === "safety") twin.kind = "safety";
       twin.replaces = [...new Set([...twin.replaces, ...replaces.map((o) => o.id)])];
       continue;
     }
-    cards.push({ note, from, date, kind, child, action: silent ? "" : named(newPlace(action, replaces.map((o) => o.action).join(" ")), child), days, activity, replaces: replaces.map((o) => o.id), learnedBy });
+    const before = replaces.map((o) => o.action).join(" ");
+    cards.push({ note, from, date, kind, child, action: silent ? "" : named(bothNames(onlyNewPlace(newPlace(writer(action, called), before), before, text, children), text, children), child), days, activity, replaces: replaces.map((o) => o.id), learnedBy });
   }
   // A drill with no name frightens a class. The event is no secret, so the line says it.
   const event = String(text || "").match(EVENT)?.[0], said = cards.filter((c) => c.action);
@@ -123,8 +130,41 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
 }
 
 /** A thing that moved has one place on the sheet. Two places in one line are read wrong in a hurry. */
-export const newPlace = (action, before) => action.replace(/,?\s+(?:and |but )?(?:not|no longer|instead of|rather than) (?:in|on|at|from|inside) ([^.,;]+)(?=[.,;]|$)/gi,
-  (all, place) => (new RegExp(`\\b${place.trim().split(/\s+/).pop().replace(/\W/g, "")}\\b`, "i").test(before) ? "" : all));
+export const newPlace = (action, before) => action.replace(/,?\s+(?:and |but )?(?:not|no longer|instead of|rather than) (?:(?:in|on|at|from|inside) ([^.,;]+)|(\d+(?:[:.]\d+)?))(?=[.,;]|$)|,?\s+(?:they |it |which )?(?:was |were |has been |have been )?moved from ([^.,;]+)(?=[.,;]|$)/gi,
+  (all, one, number, two, at, whole, place = one || number || two) => (new RegExp(`\\b${place.trim().split(/\s+/).pop().replace(/[^\w:.-]/g, "").replace(/[.]/g, "\\.")}\\b`, "i").test(before) ? "" : all));
+
+/** A whole sentence about the place a thing has left goes too, once the line names the new one. A sentence that orders something is never dropped. */
+const places = (t) => [...plain(t).matchAll(/\b(?:in|on|inside|behind|under|from) (?:the |his |her |their |a |an )?((?:[\w']+ )?[\w']+)/g)].map((m) => m[1]);
+export function onlyNewPlace(action, before, note, children) {
+  if (!before || !/\b(instead|now|moved|moves|no longer|changed|gone)\b/i.test(note)) return action;
+  const fresh = places(note), moved = before.split(/(?<=[.!?])\s+/).filter((p) => meaning(p, children).some((w) => words(note).has(w))).join(" "), stale = places(moved).filter((p) => !fresh.includes(p)), parts = action.split(/(?<=[.!?])\s+/);
+  const names = (part, list) => list.some((p) => plain(part).includes(p));
+  if (!parts.some((p) => names(p, fresh))) return action;
+  return parts.filter((p) => names(p, fresh) || !names(p, stale) || /\b(no|not|never|must|only|if|don't|keep|always)\b/i.test(plain(p))).join(" ");
+}
+
+/** "Eli and Gus" is two children. A line that keeps only the first gives the second one back. */
+export function bothNames(action, text, children) {
+  for (const a of children) for (const b of children) {
+    const [x, y] = [a.split(" ")[0], b.split(" ")[0]];
+    if (a !== b && action.includes(x) && !action.includes(y) && new RegExp(`\\b${x}(?: ${a.split(" ")[1]})? and ${y}\\b`, "i").test(text)) action = action.replace(new RegExp(`\\b(?:${a}|${x})\\b`), `${x} and ${y}`);
+  }
+  return action;
+}
+
+/** Might this note change that older instruction? They share a word that carries meaning, or a number. A model says whether it does. */
+const DESK_WORDS = new Set("nurse teacher office ring call them does did will not off our out new now".split(" "));
+export function touches(text, action, children) {
+  const root = (w) => w.slice(0, 5), of = (t) => [...meaning(t, children).filter((w) => !DESK_WORDS.has(w)), ...(plain(t).match(/\b\d+([:.]\d+)?\b/g) || []), ...childrenIn(t, children)].map(root);
+  const y = new Set(of(action));
+  return of(text).some((w) => y.has(w));
+}
+
+/** It moved, and it still goes along with the class. */
+export const along = (action, before) => ALONG.test(plain(before)) && !ALONG.test(plain(action)) ? `${action} Take it along wherever the class goes.` : action;
+
+/** "Me" is nobody to the reader. */
+export const writer = (action, called) => action.replace(/\bmy\b/gi, `${called}'s`).replace(/\bme\b/gi, called);
 
 /** "He" helps nobody who has not met him. */
 export const named = (action, child) => child && !action.includes(child.split(" ")[0]) ? `${child}: ${action}` : action;
