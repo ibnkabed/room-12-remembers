@@ -1,6 +1,6 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { Meko } from "./meko.js";
-import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, once } from "./rules.js";
+import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, once, notPinned, sayOnce } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -124,7 +124,7 @@ export class School {
       if (again && !REASONS.test(again)) c.action = again;
       else Object.assign(c, unread(c.note, who, date, this.called(who)));
     }
-    for (const c of out) if (c.action) c.action = once(c.action);
+    for (const c of out) if (c.action) c.action = once(notPinned(c.action, text));
     return out;
   }
 
@@ -213,7 +213,8 @@ export class School {
 
   /** The substitute's agent asks the three desks and writes one sheet. */
   async sheet(date) {
-    const { said, kept, away } = await this.#today(date);
+    const { said: told, kept, away } = await this.#today(date), top = inOrder(told);
+    const said = sayOnce([...top, ...told.filter((c) => !top.includes(c))], this.klass.children);
     const lines = inOrder(said);
     const lessons = said.filter((c) => c.kind === "useful" && c.learnedBy).slice(-3);
     const useful = said.filter((c) => c.kind === "useful" && !c.learnedBy && !lines.includes(c));

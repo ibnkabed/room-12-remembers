@@ -41,6 +41,8 @@ It tells more and leaks far less. It costs about twice the tokens, and old instr
 
 - A note no model can read becomes "Ring before the bell", and the desk can have it read again.
 - What a model calls private is read a second time, so a reason never hides its instruction.
+- A thing that goes along with the class is not said to stay in its place "at all times".
+- The sheet says each thing once, however many notes or cards say it.
 - A desk that does not answer is named on the sheet. If Meko is away, the page shows the last sheet and its time.
 - A writer can take back a note or an approved lesson. What it had replaced is true again.
 

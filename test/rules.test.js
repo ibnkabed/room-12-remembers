@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { moved, putRight, settled, asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold, once } from "../src/rules.js";
+import { moved, putRight, settled, asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold, once, notPinned, sayOnce } from "../src/rules.js";
 
 const children = ["Leo Marsh", "Noah Bennett", "Mia Dunn", "Ethan Cole", "Jack Reyes"];
 const about = (over) => ({ note: "N1", from: "nurse", date: "", text: "", children, called: "the nurse", ...over });
@@ -217,4 +217,26 @@ test("a thing that moved is in one place", () => {
 test("a card says each sentence once", () => {
   assert.equal(once("No nuts on Leo's table. No nuts on Leo's table. The box goes along."), "No nuts on Leo's table. The box goes along.");
   assert.equal(once("Ring 114."), "Ring 114.");
+});
+
+test("a thing that goes along is not said to stay in its place at all times", () => {
+  const note = "His adrenaline injector lives in the red bag on the hook by the door, and it goes wherever the class goes.";
+  assert.equal(notPinned("Keep his red bag on the hook by the door at all times. It goes wherever the class goes.", note), "Keep his red bag on the hook by the door. It goes wherever the class goes.");
+  assert.equal(notPinned("Keep the red bag with you at all times.", note), "Keep the red bag with you at all times.");
+  assert.equal(notPinned("Keep the gate key on the hook at all times.", "The gate key stays on the hook."), "Keep the gate key on the hook at all times.");
+});
+
+test("the sheet says each thing once, and loses nothing else", () => {
+  const kids = ["Leo Marsh", "Ethan Cole", "Jack Reyes", "Sam Ortega"], card = (id, child, action, more) => ({ id, note: "T1", child, action, ...more });
+  const out = sayOnce([
+    card("a", "Leo Marsh", "No nuts on Leo's table. His injector is in the white box."),
+    card("b", "Leo Marsh", "The white box goes wherever the class goes. No nuts on Leo's table."),
+    card("c", "", "Ethan Cole and Jack Reyes do not sit together."),
+    card("d", "Ethan Cole", "Do not let Ethan Cole sit next to Jack Reyes."),
+    card("e", "Ethan Cole", "Ethan Cole must not sit next to Jack Reyes on the bus."),
+    card("f", "Sam Ortega", "Ring 114."), card("g", "Leo Marsh", "Ring 114."),
+    card("h", "", "Ring before the bell.", { unread: true }), card("i", "", "Ring before the bell.", { unread: true }),
+  ], kids);
+  assert.deepEqual(out.map((c) => c.id), ["a", "b", "c", "e", "f", "g", "h", "i"]);
+  assert.equal(out[1].action, "The white box goes wherever the class goes.");
 });

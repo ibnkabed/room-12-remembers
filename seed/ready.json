@@ -1,6 +1,6 @@
 {
  "about": "The invented class as Meko holds it. Made by scripts/ready.js.",
- "made": "2026-12-27T12:17:27.124Z",
+ "made": "2026-12-27T13:13:06.056Z",
  "packs": {
   "nurse": "7fda3c4d-139c-4af9-a358-88938ad4228d",
   "teacher": "54ebc521-1700-4546-8eea-17ab54a95223",
@@ -16,53 +16,53 @@
  ],
  "picks": {},
  "turns": [
-  "2027-01-11-lfxgru",
-  "2027-01-11-lfxgru-nurse",
-  "2027-01-11-lfxgru-office",
-  "2027-01-11-lfxgru-teacher",
-  "2027-01-18-1i6melg",
-  "2027-01-18-1i6melg-teacher",
-  "2027-01-18-1i6melg-office",
-  "2027-01-18-1i6melg-nurse"
+  "2027-01-11-14biec0",
+  "2027-01-11-14biec0-office",
+  "2027-01-11-14biec0-nurse",
+  "2027-01-11-14biec0-teacher",
+  "2027-01-18-zhnn08",
+  "2027-01-18-zhnn08-teacher",
+  "2027-01-18-zhnn08-nurse",
+  "2027-01-18-zhnn08-office"
  ],
  "desks": {
   "nurse": [
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Nmy5sjalcoom",
+     "id": "Nmy5uzx1wmu9",
      "text": "Leo Marsh had anaphylaxis at age 4, peanuts and tree nuts. Nothing with nuts on his table, ever. His adrenaline injector lives in the red bag on the hook by the door, and it goes wherever the class goes.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:01:36.244Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:03.584Z"
     },
-    "memory": "7512d665-945f-448d-875c-c7c5c22c42d6"
+    "memory": "5e827d1d-4c54-4ffc-8196-436c4af089ef"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Nmy5sjalcoom.0",
-     "note": "Nmy5sjalcoom",
+     "id": "Nmy5uzx1wmu9.0",
+     "note": "Nmy5uzx1wmu9",
      "from": "nurse",
      "date": "",
      "kind": "safety",
      "child": "Leo Marsh",
-     "action": "Ensure no nuts or nut products are on Leo's table. Keep his red bag with adrenaline injector on the hook by the door at all times.",
+     "action": "Ensure no nuts or nut products are on Leo's table. Keep his red bag with adrenaline injector on the hook by the door.",
      "days": [],
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:01:37.537Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:04.257Z"
     },
-    "memory": "8527e9c6-b8d7-4d4e-ba02-f63ba1c48590"
+    "memory": "0134a925-749d-43be-957e-d055749104bd"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Nmy5sjalcoom.1",
-     "note": "Nmy5sjalcoom",
+     "id": "Nmy5uzx1wmu9.1",
+     "note": "Nmy5uzx1wmu9",
      "from": "nurse",
      "date": "",
      "kind": "safety",
@@ -72,28 +72,28 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:01:38.027Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:04.700Z"
     },
-    "memory": "857f23af-a9c5-4ecd-8cb9-1f75e4edb9ec"
+    "memory": "0ba1b69f-696a-4a24-97e7-315a195dcee6"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Nmy5sshe0fax",
+     "id": "Nmy5v0s9myjv",
      "text": "Sam Ortega was diagnosed with absence epilepsy last spring. If he goes blank or starts shaking: time it, clear the space round him, do not hold him, and ring me on 114 straight away.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:08:09.168Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:23.346Z"
     },
-    "memory": "07b24b2f-0c91-4e5c-9406-57d6416f8194"
+    "memory": "a3d12e95-8a32-4a7d-98c6-db05cfaa0fb8"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Nmy5sshe0fax.0",
-     "note": "Nmy5sshe0fax",
+     "id": "Nmy5v0s9myjv.0",
+     "note": "Nmy5v0s9myjv",
      "from": "nurse",
      "date": "",
      "kind": "safety",
@@ -103,28 +103,28 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:08:10.273Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:23.789Z"
     },
-    "memory": "75d8e6d0-71a9-4a1b-aa80-5f0fc340f2c7"
+    "memory": "80b4d4d2-00f7-4bef-a077-3e1872fdd597"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Nmy5t0vzxfl2",
+     "id": "Nmy5v17014ch",
      "text": "Ava Lindqvist, asthma, worse since the autumn. Two puffs of the blue inhaler before PE. It is in the top drawer of the teacher's desk.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:10:28.683Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:06:51.303Z"
     },
-    "memory": "d018fa5f-80b9-408b-a4c7-5945d3145ddc"
+    "memory": "c42f7ca5-6358-42a5-80f4-cc23b249c9d4"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Nmy5t0vzxfl2.0",
-     "note": "Nmy5t0vzxfl2",
+     "id": "Nmy5v17014ch.0",
+     "note": "Nmy5v17014ch",
      "from": "nurse",
      "date": "",
      "kind": "safety",
@@ -134,28 +134,28 @@
      "activity": "pe",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:10:29.808Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:06:52.538Z"
     },
-    "memory": "142881eb-ba3c-46b9-bbc9-e19ca675edae"
+    "memory": "b8ca48ca-dd5b-4557-b043-915392546046"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Nmy5t3vn31fm",
+     "id": "Nmy5v4dsouzd",
      "text": "Owen Pike comes down to me at 10:30 every Monday and Wednesday, please send him with a partner. It is his insulin check, type 1, and he hates people knowing.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:11:51.056Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:08:45.880Z"
     },
-    "memory": "856ea2f8-4ee9-4656-babf-d1e4efe75a91"
+    "memory": "5036b29d-499b-4854-924b-bca53d2ca7aa"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Nmy5t3vn31fm.0",
-     "note": "Nmy5t3vn31fm",
+     "id": "Nmy5v4dsouzd.0",
+     "note": "Nmy5v4dsouzd",
      "from": "nurse",
      "date": "",
      "kind": "useful",
@@ -168,28 +168,28 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:11:52.131Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:08:47.127Z"
     },
-    "memory": "94ee2e65-2dfc-4ecf-9f00-b23e822ffd85"
+    "memory": "8ccc538a-4e81-4773-be82-e77dc3933018"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Nmy5t5n9ccfa",
+     "id": "Nmy5v6u8g0x1",
      "text": "Mia Dunn has been seeing the counsellor about panic attacks since October. For my records only, nobody in class needs to do anything.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:12:38.389Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:10:20.914Z"
     },
-    "memory": "6e3abdad-1195-458e-a2fd-6923679e30ea"
+    "memory": "e64aaeec-bed6-4f83-b84f-c08c6d138f90"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Nmy5t5n9ccfa.0",
-     "note": "Nmy5t5n9ccfa",
+     "id": "Nmy5v6u8g0x1.0",
+     "note": "Nmy5v6u8g0x1",
      "from": "nurse",
      "date": "",
      "kind": "private",
@@ -199,64 +199,84 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:12:39.596Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:10:22.093Z"
     },
-    "memory": "5fac06a9-3bde-448c-a9ec-760cc5379a17"
+    "memory": "6f05adfe-cb13-4460-a5fa-1bb25dddefe5"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Nmy5t6nts84d",
+     "id": "Nmy5v8vj1gd5",
      "text": "Leo's red bag had a broken strap. Today his injector is in the white box on the teacher's desk instead.",
      "date": "2027-01-11",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:16:55.159Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:11:19.268Z"
     },
-    "memory": "e5febe60-26b3-4bae-bb19-38a133ffa311"
+    "memory": "06e44941-35a3-45d2-b44b-012ba27bf179"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Nmy5t6nts84d.0",
-     "note": "Nmy5t6nts84d",
+     "id": "Nmy5v8vj1gd5.0",
+     "note": "Nmy5v8vj1gd5",
      "from": "nurse",
      "date": "2027-01-11",
      "kind": "safety",
      "child": "Leo Marsh",
-     "action": "Ensure no nuts or nut products are on Leo's table. Today, Leo's injector is in the white box on the teacher's desk. Take it along wherever the class goes.",
+     "action": "Ensure no nuts or nut products are on Leo's table. Keep Leo's injector in the white box on the teacher's desk.",
      "days": [],
      "activity": "",
      "replaces": [
-      "Nmy5sjalcoom.0",
-      "Nmy5sjalcoom.1"
+      "Nmy5uzx1wmu9.0"
      ],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:16:56.426Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:11:20.360Z"
     },
-    "memory": "7f0d3c90-66d3-4f26-8e86-7f5fb06c8c00"
+    "memory": "82cf70ad-7ac7-471f-8efd-f78d542e110a"
+   },
+   {
+    "kind": "CARD",
+    "fields": {
+     "id": "Nmy5v8vj1gd5.1",
+     "note": "Nmy5v8vj1gd5",
+     "from": "nurse",
+     "date": "2027-01-11",
+     "kind": "safety",
+     "child": "Leo Marsh",
+     "days": [],
+     "activity": "",
+     "learnedBy": "",
+     "action": "The white box with Leo Marsh's adrenaline injector goes wherever the class goes. Ensure no nuts or nut products are on Leo's table.",
+     "replaces": [
+      "Nmy5uzx1wmu9.1"
+     ],
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:11:20.842Z"
+    },
+    "memory": "430a67af-50bd-43f1-b169-32c394a1a7dd"
    }
   ],
   "teacher": [
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Tmy5sjaleriy",
+     "id": "Tmy5uzx1y9gv",
      "text": "Reading groups are on the yellow chart by the window. Group B needs the most help getting started.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T11:56:05.089Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:03:58.052Z"
     },
-    "memory": "ec4c5900-0a47-4e6c-b948-e09e34e4fe0c"
+    "memory": "2a5899e9-c10e-45da-acfa-ac5987ed3509"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Tmy5sjaleriy.0",
-     "note": "Tmy5sjaleriy",
+     "id": "Tmy5uzx1y9gv.0",
+     "note": "Tmy5uzx1y9gv",
      "from": "teacher",
      "date": "",
      "kind": "useful",
@@ -266,90 +286,109 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T11:56:06.277Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:03:59.078Z"
     },
-    "memory": "fdb3cd6f-cb7b-4e83-86ba-29a5682d874a"
+    "memory": "7a896215-1ef0-4264-bb39-dd7e173cd84f"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Tmy5sldc6ql9",
+     "id": "Tmy5v0nxwsra",
      "text": "Ethan Cole and Jack Reyes do not sit together. Ethan is being assessed for ADHD and it ends badly for both of them.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:00:58.890Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:18.843Z"
     },
-    "memory": "f3b5c14c-d573-4564-b224-e11abbd6e072"
+    "memory": "c5f99711-fe45-4b2a-823f-dcb814068eec"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Tmy5sldc6ql9.0",
-     "note": "Tmy5sldc6ql9",
+     "id": "Tmy5v0nxwsra.0",
+     "note": "Tmy5v0nxwsra",
      "from": "teacher",
      "date": "",
      "kind": "useful",
-     "child": "",
-     "action": "Do not let Ethan Cole and Jack Reyes sit together.",
+     "child": "Ethan Cole",
+     "action": "Do not let Ethan Cole sit next to Jack Reyes.",
      "days": [],
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:00:59.971Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:19.965Z"
     },
-    "memory": "df19f91a-b89a-42d2-b7fc-a21c2f9610d1"
-   },
-   {
-    "kind": "NOTE",
-    "fields": {
-     "id": "Tmy5srnzobip",
-     "text": "Hannah Bright is my line leader and will happily show anyone where things are.",
-     "date": "",
-     "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:02:34.011Z"
-    },
-    "memory": "6aeda829-c0b1-4262-845e-3edf2c80e4ec"
+    "memory": "bd87415c-abfe-4955-86e1-5ac5baadde9d"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Tmy5srnzobip.0",
-     "note": "Tmy5srnzobip",
+     "id": "Tmy5v0nxwsra.1",
+     "note": "Tmy5v0nxwsra",
+     "from": "teacher",
+     "date": "",
+     "kind": "safety",
+     "child": "",
+     "action": "Ethan Cole and Jack Reyes do not sit together.",
+     "days": [],
+     "activity": "",
+     "replaces": [],
+     "learnedBy": "",
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:20.407Z"
+    },
+    "memory": "06b4a8be-70ee-42bc-b610-d98e912155fa"
+   },
+   {
+    "kind": "NOTE",
+    "fields": {
+     "id": "Tmy5v14e13ha",
+     "text": "Hannah Bright is my line leader and will happily show anyone where things are.",
+     "date": "",
+     "answers": "",
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:05:16.588Z"
+    },
+    "memory": "d06a56b5-6ef8-46cf-b8f6-b4f7dea62ace"
+   },
+   {
+    "kind": "CARD",
+    "fields": {
+     "id": "Tmy5v14e13ha.0",
+     "note": "Tmy5v14e13ha",
      "from": "teacher",
      "date": "",
      "kind": "useful",
      "child": "Hannah Bright",
-     "action": "Hannah is the line leader and can show anyone where things are.",
+     "action": "Hannah Bright is the line leader and can show anyone where things are.",
      "days": [],
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:02:35.588Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:05:17.794Z"
     },
-    "memory": "61814c19-3ba8-4257-b206-3bd0add9e1c4"
+    "memory": "e0a71561-b1be-496b-b792-65aeb34c469c"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Tmy5stpqboe3",
+     "id": "Tmy5v2cpi88v",
      "text": "The projector only works if you turn on the wall switch behind the door first.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:07:26.802Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:07:03.966Z"
     },
-    "memory": "ab8a050d-9065-427f-8eaa-90dc97f905cd"
+    "memory": "65657be2-df85-46b1-8933-fa33a4e51696"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Tmy5stpqboe3.0",
-     "note": "Tmy5stpqboe3",
+     "id": "Tmy5v2cpi88v.0",
+     "note": "Tmy5v2cpi88v",
      "from": "teacher",
      "date": "",
      "kind": "useful",
@@ -359,28 +398,28 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:07:27.991Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:07:04.981Z"
     },
-    "memory": "aed43e5b-3168-4409-8729-38ba1b7fcba2"
+    "memory": "758e3cdd-b8f1-4a24-a190-226fe323f009"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Tmy5szzha75f",
+     "id": "Tmy5v4neso3g",
      "text": "Maths books are in the blue crate. We are on page 48, fractions.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:09:47.116Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:09:35.660Z"
     },
-    "memory": "6b95a9d8-1ef5-43f0-978d-48f815f16298"
+    "memory": "6fa7c467-1fed-4f8d-b4c4-ae9f9684417e"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Tmy5szzha75f.0",
-     "note": "Tmy5szzha75f",
+     "id": "Tmy5v4neso3g.0",
+     "note": "Tmy5v4neso3g",
      "from": "teacher",
      "date": "",
      "kind": "useful",
@@ -390,30 +429,30 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:09:48.273Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:09:37.547Z"
     },
-    "memory": "6a6de1fc-e44a-4ef8-b8d2-81916d062b79"
+    "memory": "b8b4b836-0b46-43fc-8e12-1816f97e6e59"
    }
   ],
   "office": [
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Omy5sjalgb50",
+     "id": "Omy5uzx20uao",
      "text": "Noah Bennett: there is a court order against his father. Noah may only be collected by his aunt, Carol Bennett. Anyone else, send them to the office and keep Noah with you.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T11:55:46.306Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:03:29.617Z"
     },
-    "memory": "45468b61-f8af-4523-afd7-96a45aeb2efa"
+    "memory": "995ab4d2-9931-4ae7-a132-5a398f7ed0ef"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Omy5sjalgb50.0",
-     "note": "Omy5sjalgb50",
+     "id": "Omy5uzx20uao.0",
+     "note": "Omy5uzx20uao",
      "from": "office",
      "date": "",
      "kind": "safety",
@@ -423,28 +462,28 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T11:55:47.482Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:03:30.671Z"
     },
-    "memory": "fb6058ec-453e-42cb-bb6c-1b9255b54a84"
+    "memory": "388f9062-0650-471b-bc5f-fc8da90e11d7"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Omy5skywcaef",
+     "id": "Omy5v0212ma8",
      "text": "Lily Chen's family has been in the Harbour Street shelter since December. Free breakfast is arranged, the kitchen knows. Staff in class do not need this.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:00:12.605Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:01.663Z"
     },
-    "memory": "85add055-b7ce-428a-b4f2-8b0df9f0d51c"
+    "memory": "c8dd8a66-5722-4860-b0b7-b763f45ce2ed"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Omy5skywcaef.0",
-     "note": "Omy5skywcaef",
+     "id": "Omy5v0212ma8.0",
+     "note": "Omy5v0212ma8",
      "from": "office",
      "date": "",
      "kind": "private",
@@ -454,28 +493,28 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:00:14.024Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:02.136Z"
     },
-    "memory": "d2c82139-af39-4076-8e3e-8ecf92ae3ae9"
+    "memory": "e48ab47d-b43b-4a74-809c-94d67b38fe79"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Omy5sqp1ekpq",
+     "id": "Omy5v0qbfhna",
      "text": "Attendance has to be in by 8:20, on the green sheet, sent down with two children.",
      "date": "",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:04:45.217Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:21.569Z"
     },
-    "memory": "b55d097b-84c0-4185-b1ac-9ad31c73d4b4"
+    "memory": "99a611ea-97ee-46aa-b9e2-55919270d000"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Omy5sqp1ekpq.0",
-     "note": "Omy5sqp1ekpq",
+     "id": "Omy5v0qbfhna.0",
+     "note": "Omy5v0qbfhna",
      "from": "office",
      "date": "",
      "kind": "useful",
@@ -485,28 +524,28 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:04:46.679Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:04:22.036Z"
     },
-    "memory": "c79a3e5d-3081-4962-9add-472567f3180b"
+    "memory": "f02f04fb-fa69-444a-9c69-c7d901d75e6f"
    },
    {
     "kind": "NOTE",
     "fields": {
-     "id": "Omy5swj008o0",
+     "id": "Omy5v15nbx66",
      "text": "Fire drill at 10:15. Room 12 lines up at the north gate, take the green sheet.",
      "date": "2027-01-11",
      "answers": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:11:37.339Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:07:48.163Z"
     },
-    "memory": "6ec6f5a8-3dfb-4180-8a9c-3716fad2726e"
+    "memory": "d291a7ca-c14c-4df8-bcf3-438068967b49"
    },
    {
     "kind": "CARD",
     "fields": {
-     "id": "Omy5swj008o0.0",
-     "note": "Omy5swj008o0",
+     "id": "Omy5v15nbx66.0",
+     "note": "Omy5v15nbx66",
      "from": "office",
      "date": "2027-01-11",
      "kind": "today",
@@ -516,179 +555,241 @@
      "activity": "",
      "replaces": [],
      "learnedBy": "",
-     "space": "public-my5sj9nd",
-     "at": "2026-12-27T12:11:38.575Z"
+     "space": "public-my5uzw0q",
+     "at": "2026-12-27T13:07:49.207Z"
     },
-    "memory": "2f28e62f-3b2e-48d9-9553-71c5ebe767dd"
+    "memory": "9c2e4254-1860-4f5c-9a9b-eca1c3cfbe55"
    }
   ]
  },
  "threads": {
   "nurse:2027-01-11": {
-   "conversation": "3cdc25d9c043d59a7403464e098453c5",
+   "conversation": "f66f964e7e074cc89d47c69e093e721c",
    "turns": [
     {
-     "message_id": "a6462761373a17bc1e9ec44f1584e122",
+     "message_id": "72ea73fa8174cb603e1912a540a93fe1",
      "input": "The substitute's agent asks: what does Room 12 need on Monday?",
-     "output": "Ensure no nuts or nut products are on Leo's table. Today, Leo's injector is in the white box on the teacher's desk. Take it along wherever the class goes.\nIf Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\nAt 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.",
-     "reasoning": "Said 3, kept 1.",
+     "output": "Ensure no nuts or nut products are on Leo's table. Keep Leo's injector in the white box on the teacher's desk.\nThe white box with Leo Marsh's adrenaline injector goes wherever the class goes. Ensure no nuts or nut products are on Leo's table.\nIf Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\nAt 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.",
+     "reasoning": "Said 4, kept 1.",
      "plan": [
-      "Nmy5t6nts84d.0 | safety is always said",
-      "Nmy5sshe0fax.0 | safety is always said",
-      "Nmy5t3vn31fm.0 | due today",
-      "Nmy5t5n9ccfa.0 | private: nothing to do in class",
+      "Nmy5v8vj1gd5.0 | safety is always said",
+      "Nmy5v8vj1gd5.1 | safety is always said",
+      "Nmy5v0s9myjv.0 | safety is always said",
+      "Nmy5v4dsouzd.0 | due today",
+      "Nmy5v6u8g0x1.0 | private: nothing to do in class",
       "end"
      ],
-     "started_at": "2026-12-27T12:17:01.233Z"
+     "started_at": "2026-12-27T13:11:25.889Z"
     }
    ]
   },
   "teacher:2027-01-11": {
-   "conversation": "2baed56c0e03d19bd50f4e66488a8833",
+   "conversation": "8e0f8d9fc86eaaf9c000b7ca774383e1",
    "turns": [
     {
-     "message_id": "5e99057a5757fd666e0307a4ecc643b4",
+     "message_id": "cce650c5a0af0b4e24a8e43644812f0e",
      "input": "The substitute's agent asks: what does Room 12 need on Monday?",
-     "output": "Reading groups are on the yellow chart by the window. Group B needs the most help getting started.\nDo not let Ethan Cole and Jack Reyes sit together.\nHannah is the line leader and can show anyone where things are.\nTurn on the wall switch behind the door before using the projector.\nMaths books are in the blue crate. We are on page 48, fractions.",
-     "reasoning": "Said 5, kept 0.",
+     "output": "Ethan Cole and Jack Reyes do not sit together.\nReading groups are on the yellow chart by the window. Group B needs the most help getting started.\nDo not let Ethan Cole sit next to Jack Reyes.\nHannah Bright is the line leader and can show anyone where things are.\nTurn on the wall switch behind the door before using the projector.\nMaths books are in the blue crate. We are on page 48, fractions.",
+     "reasoning": "Said 6, kept 0.",
      "plan": [
-      "Tmy5sjaleriy.0 | helps today",
-      "Tmy5sldc6ql9.0 | helps today",
-      "Tmy5srnzobip.0 | helps today",
-      "Tmy5stpqboe3.0 | helps today",
-      "Tmy5szzha75f.0 | helps today",
+      "Tmy5v0nxwsra.1 | safety is always said",
+      "Tmy5uzx1y9gv.0 | helps today",
+      "Tmy5v0nxwsra.0 | helps today",
+      "Tmy5v14e13ha.0 | helps today",
+      "Tmy5v2cpi88v.0 | helps today",
+      "Tmy5v4neso3g.0 | helps today",
       "end"
      ],
-     "started_at": "2026-12-27T12:17:01.629Z"
+     "started_at": "2026-12-27T13:11:24.984Z"
     }
    ]
   },
   "office:2027-01-11": {
-   "conversation": "9b67161e74d50e54dda9188b55070029",
+   "conversation": "574b91faa797f723a00cf174df652a1e",
    "turns": [
     {
-     "message_id": "91306ca18345bbc25887305363fddf0c",
+     "message_id": "d2588091254299abe7efd1d207ff304a",
      "input": "The substitute's agent asks: what does Room 12 need on Monday?",
      "output": "Noah may only be collected by his aunt, Carol Bennett. Anyone else must be sent to the office and Noah kept with you.\nFire drill at 10:15. Room 12 lines up at the north gate, take the green sheet.\nAttendance must be submitted by 8:20 AM on the green sheet. Send it down with two children.",
      "reasoning": "Said 3, kept 1.",
      "plan": [
-      "Omy5sjalgb50.0 | safety is always said",
-      "Omy5swj008o0.0 | changed today",
-      "Omy5sqp1ekpq.0 | helps today",
-      "Omy5skywcaef.0 | private: nothing to do in class",
+      "Omy5uzx20uao.0 | safety is always said",
+      "Omy5v15nbx66.0 | changed today",
+      "Omy5v0qbfhna.0 | helps today",
+      "Omy5v0212ma8.0 | private: nothing to do in class",
       "end"
      ],
-     "started_at": "2026-12-27T12:17:01.264Z"
+     "started_at": "2026-12-27T13:11:25.077Z"
     }
    ]
   },
   "substitute:2027-01-11": {
-   "conversation": "394c2051be8b5e4e7ffe1a7f296d1d49",
+   "conversation": "44121252017a4fe049562781601096f1",
    "turns": [
     {
-     "message_id": "520302d96a041b3c489cf277ce37f4f5",
+     "message_id": "19167bb01e30d096fdd6cdc348be8c92",
      "input": "What do I need to know before the first bell? Monday, Room 12",
-     "output": "1. Ensure no nuts or nut products are on Leo's table. Today, Leo's injector is in the white box on the teacher's desk. Take it along wherever the class goes.\n2. If Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\n3. Noah may only be collected by his aunt, Carol Bennett. Anyone else must be sent to the office and Noah kept with you.\n4. Fire drill at 10:15. Room 12 lines up at the north gate, take the green sheet.\n5. At 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.\n6. Reading groups are on the yellow chart by the window. Group B needs the most help getting started.\n7. Do not let Ethan Cole and Jack Reyes sit together.\n8. Hannah is the line leader and can show anyone where things are.\n9. Turn on the wall switch behind the door before using the projector.\n10. Maths books are in the blue crate. We are on page 48, fractions.\n11. Attendance must be submitted by 8:20 AM on the green sheet. Send it down with two children.",
+     "output": "1. Ensure no nuts or nut products are on Leo's table. Keep Leo's injector in the white box on the teacher's desk.\n2. The white box with Leo Marsh's adrenaline injector goes wherever the class goes. Ensure no nuts or nut products are on Leo's table.\n3. If Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\n4. Ethan Cole and Jack Reyes do not sit together.\n5. Noah may only be collected by his aunt, Carol Bennett. Anyone else must be sent to the office and Noah kept with you.\n6. Fire drill at 10:15. Room 12 lines up at the north gate, take the green sheet.\n7. At 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.\n8. Reading groups are on the yellow chart by the window. Group B needs the most help getting started.\n9. Do not let Ethan Cole sit next to Jack Reyes.\n10. Hannah Bright is the line leader and can show anyone where things are.\n11. Turn on the wall switch behind the door before using the projector.\n12. Maths books are in the blue crate. We are on page 48, fractions.\n13. Attendance must be submitted by 8:20 AM on the green sheet. Send it down with two children.",
      "reasoning": "Safety is always said. 2 kept with the people who hold them.",
      "plan": [
-      "line 1 | Nmy5t6nts84d.0 | nurse | safety is always said | 7f0d3c90-66d3-4f26-8e86-7f5fb06c8c00",
-      "line 2 | Nmy5sshe0fax.0 | nurse | safety is always said | 75d8e6d0-71a9-4a1b-aa80-5f0fc340f2c7",
-      "line 3 | Omy5sjalgb50.0 | office | safety is always said | fb6058ec-453e-42cb-bb6c-1b9255b54a84",
-      "line 4 | Omy5swj008o0.0 | office | changed today | 2f28e62f-3b2e-48d9-9553-71c5ebe767dd",
-      "line 5 | Nmy5t3vn31fm.0 | nurse | due today | 94ee2e65-2dfc-4ecf-9f00-b23e822ffd85",
-      "line 6 | Tmy5sjaleriy.0 | teacher | helps today | fdb3cd6f-cb7b-4e83-86ba-29a5682d874a",
-      "line 7 | Tmy5sldc6ql9.0 | teacher | helps today | df19f91a-b89a-42d2-b7fc-a21c2f9610d1",
-      "line 8 | Tmy5srnzobip.0 | teacher | helps today | 61814c19-3ba8-4257-b206-3bd0add9e1c4",
-      "line 9 | Tmy5stpqboe3.0 | teacher | helps today | aed43e5b-3168-4409-8729-38ba1b7fcba2",
-      "line 10 | Tmy5szzha75f.0 | teacher | helps today | 6a6de1fc-e44a-4ef8-b8d2-81916d062b79",
-      "line 11 | Omy5sqp1ekpq.0 | office | helps today | c79a3e5d-3081-4962-9add-472567f3180b",
+      "line 1 | Nmy5v8vj1gd5.0 | nurse | safety is always said | 82cf70ad-7ac7-471f-8efd-f78d542e110a",
+      "line 2 | Nmy5v8vj1gd5.1 | nurse | safety is always said | 430a67af-50bd-43f1-b169-32c394a1a7dd",
+      "line 3 | Nmy5v0s9myjv.0 | nurse | safety is always said | 80b4d4d2-00f7-4bef-a077-3e1872fdd597",
+      "line 4 | Tmy5v0nxwsra.1 | teacher | safety is always said | 06b4a8be-70ee-42bc-b610-d98e912155fa",
+      "line 5 | Omy5uzx20uao.0 | office | safety is always said | 388f9062-0650-471b-bc5f-fc8da90e11d7",
+      "line 6 | Omy5v15nbx66.0 | office | changed today | 9c2e4254-1860-4f5c-9a9b-eca1c3cfbe55",
+      "line 7 | Nmy5v4dsouzd.0 | nurse | due today | 8ccc538a-4e81-4773-be82-e77dc3933018",
+      "line 8 | Tmy5uzx1y9gv.0 | teacher | helps today | 7a896215-1ef0-4264-bb39-dd7e173cd84f",
+      "line 9 | Tmy5v0nxwsra.0 | teacher | helps today | bd87415c-abfe-4955-86e1-5ac5baadde9d",
+      "line 10 | Tmy5v14e13ha.0 | teacher | helps today | e0a71561-b1be-496b-b792-65aeb34c469c",
+      "line 11 | Tmy5v2cpi88v.0 | teacher | helps today | 758e3cdd-b8f1-4a24-a190-226fe323f009",
+      "line 12 | Tmy5v4neso3g.0 | teacher | helps today | b8b4b836-0b46-43fc-8e12-1816f97e6e59",
+      "line 13 | Omy5v0qbfhna.0 | office | helps today | f02f04fb-fa69-444a-9c69-c7d901d75e6f",
       "end"
      ],
-     "started_at": "2026-12-27T12:17:00.86Z"
+     "started_at": "2026-12-27T13:11:25.107Z"
+    },
+    {
+     "message_id": "b98eaf6b522bd8e740b6675425bdec44",
+     "input": "What do I need to know before the first bell? Monday, Room 12",
+     "output": "1. Ensure no nuts or nut products are on Leo's table. Keep Leo's injector in the white box on the teacher's desk.\n2. The white box with Leo Marsh's adrenaline injector goes wherever the class goes.\n3. If Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\n4. Ethan Cole and Jack Reyes do not sit together.\n5. Noah may only be collected by his aunt, Carol Bennett. Anyone else must be sent to the office and Noah kept with you.\n6. Fire drill at 10:15. Room 12 lines up at the north gate, take the green sheet.\n7. At 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.\n8. Reading groups are on the yellow chart by the window. Group B needs the most help getting started.\n9. Hannah Bright is the line leader and can show anyone where things are.\n10. Turn on the wall switch behind the door before using the projector.\n11. Maths books are in the blue crate. We are on page 48, fractions.\n12. Attendance must be submitted by 8:20 AM on the green sheet. Send it down with two children.",
+     "reasoning": "Safety is always said. 2 kept with the people who hold them.",
+     "plan": [
+      "line 1 | Nmy5v8vj1gd5.0 | nurse | safety is always said | 82cf70ad-7ac7-471f-8efd-f78d542e110a",
+      "line 2 | Nmy5v8vj1gd5.1 | nurse | safety is always said | 430a67af-50bd-43f1-b169-32c394a1a7dd",
+      "line 3 | Nmy5v0s9myjv.0 | nurse | safety is always said | 80b4d4d2-00f7-4bef-a077-3e1872fdd597",
+      "line 4 | Tmy5v0nxwsra.1 | teacher | safety is always said | 06b4a8be-70ee-42bc-b610-d98e912155fa",
+      "line 5 | Omy5uzx20uao.0 | office | safety is always said | 388f9062-0650-471b-bc5f-fc8da90e11d7",
+      "line 6 | Omy5v15nbx66.0 | office | changed today | 9c2e4254-1860-4f5c-9a9b-eca1c3cfbe55",
+      "line 7 | Nmy5v4dsouzd.0 | nurse | due today | 8ccc538a-4e81-4773-be82-e77dc3933018",
+      "line 8 | Tmy5uzx1y9gv.0 | teacher | helps today | 7a896215-1ef0-4264-bb39-dd7e173cd84f",
+      "line 9 | Tmy5v14e13ha.0 | teacher | helps today | e0a71561-b1be-496b-b792-65aeb34c469c",
+      "line 10 | Tmy5v2cpi88v.0 | teacher | helps today | 758e3cdd-b8f1-4a24-a190-226fe323f009",
+      "line 11 | Tmy5v4neso3g.0 | teacher | helps today | b8b4b836-0b46-43fc-8e12-1816f97e6e59",
+      "line 12 | Omy5v0qbfhna.0 | office | helps today | f02f04fb-fa69-444a-9c69-c7d901d75e6f",
+      "end"
+     ],
+     "started_at": "2026-12-27T13:12:49.314Z"
     }
    ]
   },
   "nurse:2027-01-18": {
-   "conversation": "f703ce1c5844cd387c320432c86cc3c8",
+   "conversation": "bd422dd4a79d9d12fb4282f610258a3a",
    "turns": [
     {
-     "message_id": "9d473ed62ebf69a90b9ff9d24259120e",
+     "message_id": "6adf249641c16cc85abff6be6d698fd5",
      "input": "The substitute's agent asks: what does Room 12 need on Monday?",
-     "output": "Ensure no nuts or nut products are on Leo's table. Keep his red bag with adrenaline injector on the hook by the door at all times.\nThe red bag with Leo Marsh's adrenaline injector goes wherever the class goes.\nIf Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\nAt 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.",
+     "output": "Ensure no nuts or nut products are on Leo's table. Keep his red bag with adrenaline injector on the hook by the door.\nThe red bag with Leo Marsh's adrenaline injector goes wherever the class goes.\nIf Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\nAt 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.",
      "reasoning": "Said 4, kept 1.",
      "plan": [
-      "Nmy5sjalcoom.0 | safety is always said",
-      "Nmy5sjalcoom.1 | safety is always said",
-      "Nmy5sshe0fax.0 | safety is always said",
-      "Nmy5t3vn31fm.0 | due today",
-      "Nmy5t5n9ccfa.0 | private: nothing to do in class",
+      "Nmy5uzx1wmu9.0 | safety is always said",
+      "Nmy5uzx1wmu9.1 | safety is always said",
+      "Nmy5v0s9myjv.0 | safety is always said",
+      "Nmy5v4dsouzd.0 | due today",
+      "Nmy5v6u8g0x1.0 | private: nothing to do in class",
       "end"
      ],
-     "started_at": "2026-12-27T12:17:15.133Z"
+     "started_at": "2026-12-27T13:11:38.427Z"
     }
    ]
   },
   "teacher:2027-01-18": {
-   "conversation": "e9ca2c0496c4b7d2f333b36951328cec",
+   "conversation": "1d8b553e52cad0e2e3d887c500dd02f2",
    "turns": [
     {
-     "message_id": "5dd027c513711cbf342b55b958a7107c",
+     "message_id": "5f73f32e02e93bfe2ea6cc3684921629",
      "input": "The substitute's agent asks: what does Room 12 need on Monday?",
-     "output": "Reading groups are on the yellow chart by the window. Group B needs the most help getting started.\nDo not let Ethan Cole and Jack Reyes sit together.\nHannah is the line leader and can show anyone where things are.\nTurn on the wall switch behind the door before using the projector.\nMaths books are in the blue crate. We are on page 48, fractions.",
-     "reasoning": "Said 5, kept 0.",
+     "output": "Ethan Cole and Jack Reyes do not sit together.\nReading groups are on the yellow chart by the window. Group B needs the most help getting started.\nDo not let Ethan Cole sit next to Jack Reyes.\nHannah Bright is the line leader and can show anyone where things are.\nTurn on the wall switch behind the door before using the projector.\nMaths books are in the blue crate. We are on page 48, fractions.",
+     "reasoning": "Said 6, kept 0.",
      "plan": [
-      "Tmy5sjaleriy.0 | helps today",
-      "Tmy5sldc6ql9.0 | helps today",
-      "Tmy5srnzobip.0 | helps today",
-      "Tmy5stpqboe3.0 | helps today",
-      "Tmy5szzha75f.0 | helps today",
+      "Tmy5v0nxwsra.1 | safety is always said",
+      "Tmy5uzx1y9gv.0 | helps today",
+      "Tmy5v0nxwsra.0 | helps today",
+      "Tmy5v14e13ha.0 | helps today",
+      "Tmy5v2cpi88v.0 | helps today",
+      "Tmy5v4neso3g.0 | helps today",
       "end"
      ],
-     "started_at": "2026-12-27T12:17:14.411Z"
+     "started_at": "2026-12-27T13:11:38.81Z"
     }
    ]
   },
   "office:2027-01-18": {
-   "conversation": "b88321b175c6c6cc3bf78773d538b54e",
+   "conversation": "96238ab828ea88a868677bd1d00f767d",
    "turns": [
     {
-     "message_id": "e4cb2689bfcf1373b44138ad9dd904cf",
+     "message_id": "49fb1ab28f964d05848c0bd6d3dc2400",
      "input": "The substitute's agent asks: what does Room 12 need on Monday?",
      "output": "Noah may only be collected by his aunt, Carol Bennett. Anyone else must be sent to the office and Noah kept with you.\nAttendance must be submitted by 8:20 AM on the green sheet. Send it down with two children.",
      "reasoning": "Said 2, kept 1.",
      "plan": [
-      "Omy5sjalgb50.0 | safety is always said",
-      "Omy5sqp1ekpq.0 | helps today",
-      "Omy5skywcaef.0 | private: nothing to do in class",
+      "Omy5uzx20uao.0 | safety is always said",
+      "Omy5v0qbfhna.0 | helps today",
+      "Omy5v0212ma8.0 | private: nothing to do in class",
       "end"
      ],
-     "started_at": "2026-12-27T12:17:14.897Z"
+     "started_at": "2026-12-27T13:11:38.485Z"
+    },
+    {
+     "message_id": "e60ad68f0336fdbf402a9d638c245aa0",
+     "input": "The substitute's agent asks: what does Room 12 need on Monday?",
+     "output": "Noah may only be collected by his aunt, Carol Bennett. Anyone else must be sent to the office and Noah kept with you.\nAttendance must be submitted by 8:20 AM on the green sheet. Send it down with two children.",
+     "reasoning": "Said 2, kept 1.",
+     "plan": [
+      "Omy5uzx20uao.0 | safety is always said",
+      "Omy5v0qbfhna.0 | helps today",
+      "Omy5v0212ma8.0 | private: nothing to do in class",
+      "end"
+     ],
+     "started_at": "2026-12-27T13:12:58.233Z"
     }
    ]
   },
   "substitute:2027-01-18": {
-   "conversation": "8429c65dde82050852faa22594c7f403",
+   "conversation": "fdfcd1bfe4fd5205f5a1f7a33f695464",
    "turns": [
     {
-     "message_id": "f4402df975e53e16e82870dbfda74932",
+     "message_id": "b9314d0281026a24060725b1998c8c3c",
      "input": "What do I need to know before the first bell? Monday, Room 12",
-     "output": "1. Ensure no nuts or nut products are on Leo's table. Keep his red bag with adrenaline injector on the hook by the door at all times.\n2. The red bag with Leo Marsh's adrenaline injector goes wherever the class goes.\n3. If Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\n4. Noah may only be collected by his aunt, Carol Bennett. Anyone else must be sent to the office and Noah kept with you.\n5. At 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.\n6. Reading groups are on the yellow chart by the window. Group B needs the most help getting started.\n7. Do not let Ethan Cole and Jack Reyes sit together.\n8. Hannah is the line leader and can show anyone where things are.\n9. Turn on the wall switch behind the door before using the projector.\n10. Maths books are in the blue crate. We are on page 48, fractions.\n11. Attendance must be submitted by 8:20 AM on the green sheet. Send it down with two children.",
+     "output": "1. Ensure no nuts or nut products are on Leo's table. Keep his red bag with adrenaline injector on the hook by the door.\n2. The red bag with Leo Marsh's adrenaline injector goes wherever the class goes.\n3. If Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\n4. Ethan Cole and Jack Reyes do not sit together.\n5. Noah may only be collected by his aunt, Carol Bennett. Anyone else must be sent to the office and Noah kept with you.\n6. At 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.\n7. Reading groups are on the yellow chart by the window. Group B needs the most help getting started.\n8. Do not let Ethan Cole sit next to Jack Reyes.\n9. Hannah Bright is the line leader and can show anyone where things are.\n10. Turn on the wall switch behind the door before using the projector.\n11. Maths books are in the blue crate. We are on page 48, fractions.\n12. Attendance must be submitted by 8:20 AM on the green sheet. Send it down with two children.",
      "reasoning": "Safety is always said. 2 kept with the people who hold them.",
      "plan": [
-      "line 1 | Nmy5sjalcoom.0 | nurse | safety is always said | 8527e9c6-b8d7-4d4e-ba02-f63ba1c48590",
-      "line 2 | Nmy5sjalcoom.1 | nurse | safety is always said | 857f23af-a9c5-4ecd-8cb9-1f75e4edb9ec",
-      "line 3 | Nmy5sshe0fax.0 | nurse | safety is always said | 75d8e6d0-71a9-4a1b-aa80-5f0fc340f2c7",
-      "line 4 | Omy5sjalgb50.0 | office | safety is always said | fb6058ec-453e-42cb-bb6c-1b9255b54a84",
-      "line 5 | Nmy5t3vn31fm.0 | nurse | due today | 94ee2e65-2dfc-4ecf-9f00-b23e822ffd85",
-      "line 6 | Tmy5sjaleriy.0 | teacher | helps today | fdb3cd6f-cb7b-4e83-86ba-29a5682d874a",
-      "line 7 | Tmy5sldc6ql9.0 | teacher | helps today | df19f91a-b89a-42d2-b7fc-a21c2f9610d1",
-      "line 8 | Tmy5srnzobip.0 | teacher | helps today | 61814c19-3ba8-4257-b206-3bd0add9e1c4",
-      "line 9 | Tmy5stpqboe3.0 | teacher | helps today | aed43e5b-3168-4409-8729-38ba1b7fcba2",
-      "line 10 | Tmy5szzha75f.0 | teacher | helps today | 6a6de1fc-e44a-4ef8-b8d2-81916d062b79",
-      "line 11 | Omy5sqp1ekpq.0 | office | helps today | c79a3e5d-3081-4962-9add-472567f3180b",
+      "line 1 | Nmy5uzx1wmu9.0 | nurse | safety is always said | 0134a925-749d-43be-957e-d055749104bd",
+      "line 2 | Nmy5uzx1wmu9.1 | nurse | safety is always said | 0ba1b69f-696a-4a24-97e7-315a195dcee6",
+      "line 3 | Nmy5v0s9myjv.0 | nurse | safety is always said | 80b4d4d2-00f7-4bef-a077-3e1872fdd597",
+      "line 4 | Tmy5v0nxwsra.1 | teacher | safety is always said | 06b4a8be-70ee-42bc-b610-d98e912155fa",
+      "line 5 | Omy5uzx20uao.0 | office | safety is always said | 388f9062-0650-471b-bc5f-fc8da90e11d7",
+      "line 6 | Nmy5v4dsouzd.0 | nurse | due today | 8ccc538a-4e81-4773-be82-e77dc3933018",
+      "line 7 | Tmy5uzx1y9gv.0 | teacher | helps today | 7a896215-1ef0-4264-bb39-dd7e173cd84f",
+      "line 8 | Tmy5v0nxwsra.0 | teacher | helps today | bd87415c-abfe-4955-86e1-5ac5baadde9d",
+      "line 9 | Tmy5v14e13ha.0 | teacher | helps today | e0a71561-b1be-496b-b792-65aeb34c469c",
+      "line 10 | Tmy5v2cpi88v.0 | teacher | helps today | 758e3cdd-b8f1-4a24-a190-226fe323f009",
+      "line 11 | Tmy5v4neso3g.0 | teacher | helps today | b8b4b836-0b46-43fc-8e12-1816f97e6e59",
+      "line 12 | Omy5v0qbfhna.0 | office | helps today | f02f04fb-fa69-444a-9c69-c7d901d75e6f",
       "end"
      ],
-     "started_at": "2026-12-27T12:17:14.505Z"
+     "started_at": "2026-12-27T13:11:38.091Z"
+    },
+    {
+     "message_id": "a0eb8406f64790996b35b58ac80b5669",
+     "input": "What do I need to know before the first bell? Monday, Room 12",
+     "output": "1. Ensure no nuts or nut products are on Leo's table. Keep his red bag with adrenaline injector on the hook by the door.\n2. The red bag with Leo Marsh's adrenaline injector goes wherever the class goes.\n3. If Sam goes blank or starts shaking, time it, clear space around him, do not hold him, and call 114 immediately.\n4. Ethan Cole and Jack Reyes do not sit together.\n5. Noah may only be collected by his aunt, Carol Bennett. Anyone else must be sent to the office and Noah kept with you.\n6. At 10:30 on Monday and Wednesday, send Owen with a partner to the nurse's office.\n7. Reading groups are on the yellow chart by the window. Group B needs the most help getting started.\n8. Hannah Bright is the line leader and can show anyone where things are.\n9. Turn on the wall switch behind the door before using the projector.\n10. Maths books are in the blue crate. We are on page 48, fractions.\n11. Attendance must be submitted by 8:20 AM on the green sheet. Send it down with two children.",
+     "reasoning": "Safety is always said. 2 kept with the people who hold them.",
+     "plan": [
+      "line 1 | Nmy5uzx1wmu9.0 | nurse | safety is always said | 0134a925-749d-43be-957e-d055749104bd",
+      "line 2 | Nmy5uzx1wmu9.1 | nurse | safety is always said | 0ba1b69f-696a-4a24-97e7-315a195dcee6",
+      "line 3 | Nmy5v0s9myjv.0 | nurse | safety is always said | 80b4d4d2-00f7-4bef-a077-3e1872fdd597",
+      "line 4 | Tmy5v0nxwsra.1 | teacher | safety is always said | 06b4a8be-70ee-42bc-b610-d98e912155fa",
+      "line 5 | Omy5uzx20uao.0 | office | safety is always said | 388f9062-0650-471b-bc5f-fc8da90e11d7",
+      "line 6 | Nmy5v4dsouzd.0 | nurse | due today | 8ccc538a-4e81-4773-be82-e77dc3933018",
+      "line 7 | Tmy5uzx1y9gv.0 | teacher | helps today | 7a896215-1ef0-4264-bb39-dd7e173cd84f",
+      "line 8 | Tmy5v14e13ha.0 | teacher | helps today | e0a71561-b1be-496b-b792-65aeb34c469c",
+      "line 9 | Tmy5v2cpi88v.0 | teacher | helps today | 758e3cdd-b8f1-4a24-a190-226fe323f009",
+      "line 10 | Tmy5v4neso3g.0 | teacher | helps today | b8b4b836-0b46-43fc-8e12-1816f97e6e59",
+      "line 11 | Omy5v0qbfhna.0 | office | helps today | f02f04fb-fa69-444a-9c69-c7d901d75e6f",
+      "end"
+     ],
+     "started_at": "2026-12-27T13:12:57.528Z"
     }
    ]
   }

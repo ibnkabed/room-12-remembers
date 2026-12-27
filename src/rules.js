@@ -199,6 +199,10 @@ export const writer = (action, called) => action.replace(/\bmy\b/gi, `${called}'
 /** "He" helps nobody who has not met him. */
 export const named = (action, child) => child && !action.includes(child.split(" ")[0]) ? `${child}: ${action}` : action;
 
+/** A thing that goes along with the class has a place, but it is not there "at all times". Only words the note itself did not say are taken out. */
+export const notPinned = (action, note) => !ALONG.test(plain(note)) ? action : action.split(/(?<=[.!?])\s+/).map((p) =>
+  !places(p).length || ALONG.test(plain(p)) ? p : p.replace(/,?\s+(at all times|all the time|permanently)\b/gi, (m, w) => (plain(note).includes(w.toLowerCase()) ? m : ""))).join(" ");
+
 /** A card says each sentence once, however many hands put it together. */
 export const once = (action) => {
   const seen = new Set();
@@ -255,3 +259,22 @@ export const inOrder = (said) => {
   const due = (c) => c.kind === "useful" && c.days.length && !c.learnedBy;
   return said.filter((c) => c.kind === "safety" || c.kind === "today" || due(c)).sort((a, b) => rank(a) - rank(b));
 };
+
+const APART = new Set("sit sits sitting let next near beside together apart separate separated seat seated seats table tables does do not don't never each other keep".split(" "));
+/**
+ * A sheet says each thing once. cards: in the order they will be read; the first to say it keeps it.
+ * Taken out: a sentence about one child that an earlier line already says word for word, and a second card of the same note that only keeps the same two children apart again.
+ */
+export function sayOnce(cards, children) {
+  const said = new Set(), pairs = new Set(), out = [];
+  for (const c of cards) {
+    if (c.unread || !c.action) { out.push(c); continue; }
+    const names = childrenIn(c.action, children), pair = names.length > 1 && /\b(not|never|apart|separate)\b|n't\b/i.test(plain(c.action)) && meaning(c.action, children).every((w) => APART.has(w)) ? `${c.note}|${names.join()}` : "";
+    if (pair && pairs.has(pair)) continue;
+    if (pair) pairs.add(pair);
+    const parts = c.action.split(/(?<=[.!?])\s+/), left = parts.filter((p) => !said.has(`${c.child}|${plain(p)}`));
+    for (const p of parts) said.add(`${c.child}|${plain(p)}`);
+    if (left.length) out.push(left.length === parts.length ? c : { ...c, action: left.join(" ") });
+  }
+  return out;
+}
