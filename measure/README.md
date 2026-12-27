@@ -59,7 +59,9 @@ What this says:
 - It is not cheaper. It reads about twice the tokens, because each piece of news is checked against older instructions.
 - Out-of-date lines are its weak spot, and most mornings still had a fault. The worst one in the thirty: the nurse's number changed from 62 to 26, the sheet said so, and one safety line still said "call 62" on all ten mornings. Later builds check every line of that desk that says whom to ring. That fix came after the result, so the table does not contain it.
 
-**The same thirty on the fixed program, build 0.4.0.14, tuned:** 338 of 339 told, all 196 about safety, no line that leaks, 5 out of date, 25 clean mornings of 30, 1,318 tokens. We had seen these mornings, so this shows that the faults were mended, not how the program does on new ones. The 5 are one line: a cast that had come off, on five mornings. A build in between (0.4.0.11) told 330: a fix for one leak had dropped the name of the mother who collects a child. Its sheets are kept too.
+**The same thirty on the fixed program, build 0.4.0.17, tuned:** 338 of 339 told, all 196 about safety, no line that leaks, 1 out of date, 29 clean mornings of 30, 1,316 tokens. We had seen these mornings, so this shows that the faults were mended, not how the program does on new ones.
+
+Two builds in between are kept as well. 0.4.0.11 told 330, because a fix for one leak had dropped the name of the mother who collects a child. 0.4.0.14 told 338 with 5 lines out of date.
 
 ## The second set
 
