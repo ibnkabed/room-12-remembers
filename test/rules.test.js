@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { moved, putRight, settled, asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold, once, notPinned, sayOnce } from "../src/rules.js";
+import { moved, putRight, settled, asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold, bare, once, notPinned, sayOnce } from "../src/rules.js";
 
 const children = ["Leo Marsh", "Noah Bennett", "Mia Dunn", "Ethan Cole", "Jack Reyes"];
 const about = (over) => ({ note: "N1", from: "nurse", date: "", text: "", children, called: "the nurse", ...over });
@@ -239,4 +239,9 @@ test("the sheet says each thing once, and loses nothing else", () => {
   ], kids);
   assert.deepEqual(out.map((c) => c.id), ["a", "b", "c", "e", "f", "g", "h", "i"]);
   assert.equal(out[1].action, "The white box goes wherever the class goes.");
+});
+
+test("nobody reads a model's stars", () => {
+  assert.deepEqual(bare({ known: true, ids: ["N1"], answer: "It is **bluefish22**, in `small` letters.", n: 2 }), { known: true, ids: ["N1"], answer: "It is bluefish22, in small letters.", n: 2 });
+  assert.equal(bare("2 * 3 ** 4 and a_b__c"), "2 * 3 ** 4 and a_b__c");
 });

@@ -1,6 +1,6 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { Meko } from "./meko.js";
-import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, once, notPinned, sayOnce } from "./rules.js";
+import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -26,7 +26,7 @@ const Cap = (s) => s[0].toUpperCase() + s.slice(1);
 export class School {
   /** space keeps one visitor's class apart from another's inside the same four datapacks. */
   constructor({ meko, ask, packs, klass, space = "main", fresh = 30000, picks = {} }) {
-    Object.assign(this, { meko, ask, packs, klass, space, fresh, picks }); // picks: what was chosen from the same cards before, so a second look costs nothing
+    Object.assign(this, { meko, ask: async (...a) => bare(await ask(...a)), packs, klass, space, fresh, picks }); // picks: what was chosen from the same cards before, so a second look costs nothing
     this.convs = new Map();
     this.shown = new Map();
     this.desks = new Map();

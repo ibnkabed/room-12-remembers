@@ -203,6 +203,9 @@ export const named = (action, child) => child && !action.includes(child.split(" 
 export const notPinned = (action, note) => !ALONG.test(plain(note)) ? action : action.split(/(?<=[.!?])\s+/).map((p) =>
   !places(p).length || ALONG.test(plain(p)) ? p : p.replace(/,?\s+(at all times|all the time|permanently)\b/gi, (m, w) => (plain(note).includes(w.toLowerCase()) ? m : ""))).join(" ");
 
+/** Models like to write in Markdown; a person would read the stars. Every text in an answer is made plain. */
+export const bare = (x) => typeof x === "string" ? x.replace(/(\*\*|__|`)(?=\S)([^*`]*?\S)\1/g, "$2") : Array.isArray(x) ? x.map(bare) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, bare(v)])) : x;
+
 /** A card says each sentence once, however many hands put it together. */
 export const once = (action) => {
   const seen = new Set();
