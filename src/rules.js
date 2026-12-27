@@ -143,7 +143,7 @@ export function onlyNewPlace(action, before, note, children) {
   const fresh = places(note), moved = before.split(/(?<=[.!?])\s+/).filter((p) => meaning(p, children).some((w) => words(note).has(w))).join(" "), stale = places(moved).filter((p) => !fresh.includes(p)), parts = action.split(/(?<=[.!?])\s+/);
   const names = (part, list) => list.some((p) => plain(part).includes(p));
   if (!parts.some((p) => names(p, fresh))) return action;
-  return parts.filter((p) => names(p, fresh) || !names(p, stale) || /\b(no|not|never|must|only|if|don't|keep|always)\b/i.test(plain(p))).join(" ");
+  return parts.filter((p) => !/\b(stays?|remains?|is left) behind\b/i.test(p) || names(p, fresh)).filter((p) => names(p, fresh) || !names(p, stale) || /\b(no|not|never|must|only|if|don't|keep|always)\b/i.test(plain(p))).join(" ");
 }
 
 /** "Eli and Gus" is two children. A line that keeps only the first gives the second one back. */

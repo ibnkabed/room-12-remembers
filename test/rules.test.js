@@ -162,6 +162,7 @@ test("news reaches the older line it may change, and only that", () => {
 test("a sentence about the place it left is dropped", () => {
   const before = "Leo's injector is in the red bag on the hook by the door. No nuts on his table.", note = "Leo's red bag had a broken strap. Today his injector is in the white box on the teacher's desk instead.";
   assert.equal(onlyNewPlace("No nuts on Leo's table. His injector is in the white box on the teacher's desk. His red bag stays in the classroom.", before, note, ["Leo Marsh"]), "No nuts on Leo's table. His injector is in the white box on the teacher's desk.");
+  assert.equal(onlyNewPlace("His injector is in the white box on the teacher's desk. The red bag stays behind. Take it along.", before, note, ["Leo Marsh"]), "His injector is in the white box on the teacher's desk. Take it along.");
   assert.equal(onlyNewPlace("No nuts on Leo's table.", before, note, ["Leo Marsh"]), "No nuts on Leo's table.");
 });
 test("what goes with the class is not left behind", () => {

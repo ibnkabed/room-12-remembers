@@ -14,6 +14,10 @@ export class Meko {
     for (let n = 1; !reply; n++) { // a dropped line is tried again; a record that was written twice is read once
       try { reply = await fetch(url, { method, headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(45000) }); }
       catch (e) { if (n === 3 || e.name === "TimeoutError") throw e; await new Promise((r) => setTimeout(r, 400 * n)); }
+      if (reply?.status === 429 && n < 4) { // too many requests in this minute: nothing was done, so the same request waits its turn
+        const wait = Number(/retry after (\d+)/i.exec(await reply.text())?.[1] || reply.headers.get("retry-after")) || 20;
+        reply = null; await new Promise((r) => setTimeout(r, Math.min(wait, 60) * 1000));
+      }
     }
     let text = await reply.text();
     if (!reply.ok) throw new Error(`Meko ${method} ${new URL(url).pathname}: ${reply.status} ${text.slice(0, 200)}`);
