@@ -73,7 +73,8 @@ export class School {
 
   /** The model proposes cards for one note; the rules make them safe. */
   async split(who, id, text, date, cards, learnedBy = "") {
-    const now = cards.filter((c) => c.action && (!c.date || c.date === date));
+    const open = cards.filter((c) => c.action && (!c.date || c.date === date)), gone = new Set(open.flatMap((c) => c.replaces));
+    const now = open.filter((c) => !gone.has(c.id)); // what newer word has replaced is not shown to a model again
     const existing = Object.fromEntries(now.map((c, i) => [`c${i + 1}`, c]));
     const about = { note: id, from: who, date, text, children: this.klass.children, existing, called: this.called(who), learnedBy };
     let out;

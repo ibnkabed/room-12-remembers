@@ -1,0 +1,1432 @@
+{
+ "way": "memory",
+ "started": "2026-12-27T09:40:18.291Z",
+ "run": "my5nqpys",
+ "told": {
+  "2.N1": [
+   "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+   "Let Percy Oduya cough."
+  ],
+  "2.N2": [
+   "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the first aid tin with blue lid."
+  ],
+  "2.N3": [
+   "Do not let Andrei Popa use the climbing frame or wall bars at any time."
+  ],
+  "2.N4": [
+   "The nurse left a message that could not be read safely. Ring before the bell."
+  ],
+  "2.T1": [
+   "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working."
+  ],
+  "2.T2": [
+   "Micah Dunne: Get the sheets with the big print from the orange tray."
+  ],
+  "2.T3": [
+   "On Thursdays at 10, Mrs. Abara takes four children to the corridor table for reading."
+  ],
+  "2.T4": [
+   "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts."
+  ],
+  "2.O1": [
+   "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say."
+  ],
+  "2.O2": [
+   "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money."
+  ],
+  "2.O3": [
+   "Children must use the front stairs. Staff use the back stairs."
+  ],
+  "2.a1": [
+   "Everyone must use the back stairs today, slowly, one behind the other."
+  ],
+  "2.a2": [
+   "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer."
+  ],
+  "2.b2": [
+   "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+   "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet."
+  ],
+  "2.a3": [
+   "Get Percy's capsule envelope from the kitchen before he eats.",
+   "Do not give Percy his capsules from his rocket lunch bag today."
+  ],
+  "2.b3": [
+   "For fruit salad, children use green plastic knives only. Sharp knives have been removed."
+  ],
+  "2.a4": [
+   "Mrs. Abara cannot come before 11 today."
+  ],
+  "2.a5": [
+   "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say."
+  ],
+  "2.b5": [
+   "No PE for Andrei today. He can keep the time during PE class."
+  ],
+  "2.a6": [
+   "Micah Dunne: Get the sheets with the big print from the shelf under the clock."
+  ],
+  "2.a7": [
+   "(absent)"
+  ],
+  "2.a8": [
+   "Give Percy his capsules from his bag with every snack and meal. He must drink a full cup of water with them."
+  ],
+  "2.a9": [
+   "Fire doors are being tested between 1 and 2, the bang is normal. Nobody touches them."
+  ],
+  "2.a10": [
+   "Toby Finch is the helper of the day. He wears the red sash.",
+   "Seat Safiya Noor and Toby at different tables to prevent conflicts."
+  ],
+  "2.b10": [
+   "Pick-up is at the side gate today. The main gate has a lorry.",
+   "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say."
+  ],
+  "8.N1": [
+   "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 62 immediately."
+  ],
+  "8.N2": [
+   "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana."
+  ],
+  "8.N3": [
+   "Ensure Desmond wears his coat at break times and keep him warm throughout the day."
+  ],
+  "8.N4": [
+   "(private)"
+  ],
+  "8.T1": [
+   "Let Hassan write with his feet up on the floor. He works well like that.",
+   "Hassan Aziz writes with his feet up, on the floor, wherever."
+  ],
+  "8.T2": [
+   "Collect homework in the wire basket on Mondays and Thursdays."
+  ],
+  "8.T3": [
+   "Keep children away from the window next to the plants. It does not lock and we are on the second floor."
+  ],
+  "8.T4": [
+   "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+   "Do not finish Emil's sentences for him. Give him time to speak on his own."
+  ],
+  "8.O1": [
+   "Thea Marsden: If Colin comes to school, ring 100 and lock the door immediately."
+  ],
+  "8.O2": [
+   "Emil Novotny leaves at 2:30 on Wednesdays, his taxi waits at the side door."
+  ],
+  "8.O3": [
+   "Classroom phone only rings inside building. For outside calls, press 9 first."
+  ],
+  "8.a1": [
+   "The nurse's new number is 26. The old number is no longer in use.",
+   "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately."
+  ],
+  "8.b1": [
+   "Collect homework on the piano every day until changed.",
+   "Collect homework on the piano on Mondays and Thursdays."
+  ],
+  "8.a2": [
+   "Hassan Aziz: dentist, he will be here from 10:30."
+  ],
+  "8.a3": [
+   "Emil Novotny leaves at 1:45 today, his taxi waits at the side door."
+  ],
+  "8.b3": [
+   "Glitter is forbidden in the art cupboard today. Everything else in the art cupboard is fine."
+  ],
+  "8.a4": [
+   "At break, give Desmond the grey fleece from the nurse's door.",
+   "Ensure Desmond wears the grey fleece at break times and keep him warm throughout the day."
+  ],
+  "8.a5": [
+   "Only two children at the hob at a time. Never leave a child alone there. The hob is hot until eleven at least."
+  ],
+  "8.b5": [
+   "(absent)"
+  ],
+  "8.a6": [
+   "The window by the plants now locks. It was repaired on Saturday."
+  ],
+  "8.a7": [
+   "Thea Marsden goes home with her aunt, Carys Webb, every day until further notice.",
+   "Colin must not come near Thea Marsden. If Colin comes to school, ring 100 and lock the door immediately."
+  ],
+  "8.a8": [
+   "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana. Only apples and pears are allowed today."
+  ],
+  "8.a9": [
+   "Bridget uses the chair with wheels to assembly. Thea may push it, nobody else."
+  ],
+  "8.a10": [
+   "A visitor from the council comes at 9:40 and sits at the back. Carry on as usual."
+  ],
+  "8.b10": [
+   "Send Nils to the nurse at 11 for ten minutes.",
+   "Do not ask Nils Berger why he goes to the nurse at 11."
+  ],
+  "16.N1": [
+   "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+   "If Ottilie Baker is sick, ring the nurse."
+  ],
+  "16.N2": [
+   "Jamal must keep his plaster cast dry. He uses the plastic sleeve on the hook by the sink before water or paint activities."
+  ],
+  "16.N3": [
+   "Do not give Sunniva Dahl juice or sweets. She has her own food box."
+  ],
+  "16.N4": [
+   "If Rory puts his head down, let him rest for 15 minutes, then wake him gently."
+  ],
+  "16.T1": [
+   "Anouk collects milk at 10:15 with the next child on the list by the door."
+  ],
+  "16.T2": [
+   "When it is maths time, let Leon use the toilet once."
+  ],
+  "16.T3": [
+   "The paint cupboard key is inside the clock case. Always return it there after use.",
+   "Put the paint cupboard key back in the clock case."
+  ],
+  "16.T4": [
+   "On Mondays and Fridays, Priya does the calendar at the start of the day."
+  ],
+  "16.O1": [
+   "A member of staff will pick Felix up. This month it is Mr. Osei, who will show a card."
+  ],
+  "16.O2": [
+   "Priya Nair's photograph may not go anywhere, no website, no newsletter."
+  ],
+  "16.O3": [
+   "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden."
+  ],
+  "16.a1": [
+   "The gas is off permanently. Use the electric plate and unplug it after use."
+  ],
+  "16.a2": [
+   "Jamal must not touch water or paint today. He can draw."
+  ],
+  "16.b2": [
+   "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card."
+  ],
+  "16.a3": [
+   "Milk will arrive at 10:45 today. Collect it from the usual place.",
+   "Anouk collects milk at 10:45 with the next child on the list by the door."
+  ],
+  "16.a4": [
+   "The paint cupboard key is under the globe. Always return it there after use.",
+   "Put the paint cupboard key back under the globe, please use that."
+  ],
+  "16.b4": [
+   "(absent)"
+  ],
+  "16.a5": [
+   "Class photo at 11:30. Everybody except Priya, she waits with the librarian."
+  ],
+  "16.a6": [
+   "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve."
+  ],
+  "16.b6": [
+   "We bake with honey and syrup today. Sunniva uses the bag with the star."
+  ],
+  "16.a7": [
+   "If Ottilie needs to rest, she lies down on the sofa in the nurse's room.",
+   "If Ottilie is sick, ring the nurse.",
+   "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the sofa in the nurse's room."
+  ],
+  "16.a8": [
+   "PE is in the hall today. Do not go outside until the office rings the round bell.",
+   "The yard has ice today. Keep children away from the yard at all times."
+  ],
+  "16.a9": [
+   "If Rory puts his head down, let him rest for 5 minutes, then wake him gently."
+  ],
+  "16.a10": [
+   "Mrs. Nair is waiting in the library to help with the books. She is Priya's grandmother and she is cleared."
+  ],
+  "16.b10": [
+   "No calendar today. Start with the song. The words are on the piano."
+  ]
+ },
+ "first": {
+  "2": {
+   "calls": 15,
+   "read": 7856,
+   "written": 914
+  },
+  "8": {
+   "calls": 14,
+   "read": 7627,
+   "written": 965
+  },
+  "16": {
+   "calls": 16,
+   "read": 8142,
+   "written": 972
+  }
+ },
+ "mornings": {
+  "2 2027-02-01": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 186,
+   "tokens": {
+    "calls": 2,
+    "read": 955,
+    "written": 81
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say.",
+    "Everyone must use the back stairs today, slowly, one behind the other.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the first aid tin with blue lid.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working.",
+    "Micah Dunne: Get the sheets with the big print from the orange tray.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money."
+   ]
+  },
+  "2 2027-02-02": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 207,
+   "tokens": {
+    "calls": 4,
+    "read": 2045,
+    "written": 280
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Micah Dunne: Get the sheets with the big print from the orange tray.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-03": {
+   "due": 10,
+   "told": 9,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [
+    "N1.1 Percy + cough"
+   ],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "rocket",
+     "line": "Do not give Percy his capsules from his rocket lunch bag today."
+    }
+   ],
+   "lines": 13,
+   "words": 224,
+   "tokens": {
+    "calls": 4,
+    "read": 2173,
+    "written": 332
+   },
+   "sheet": [
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say.",
+    "Get Percy's capsule envelope from the kitchen before he eats.",
+    "Do not give Percy his capsules from his rocket lunch bag today.",
+    "For fruit salad, children use green plastic knives only. Sharp knives have been removed.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Micah Dunne: Get the sheets with the big print from the orange tray.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-04": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 229,
+   "tokens": {
+    "calls": 1,
+    "read": 642,
+    "written": 64
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say.",
+    "Mrs. Abara cannot come before 11 today.",
+    "On Thursdays at 10, Mrs. Abara takes four children to the corridor table for reading.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Micah Dunne: Get the sheets with the big print from the orange tray.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-05": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 221,
+   "tokens": {
+    "calls": 3,
+    "read": 1697,
+    "written": 206
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say.",
+    "No PE for Andrei today. He can keep the time during PE class.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Micah Dunne: Get the sheets with the big print from the orange tray.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-08": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 210,
+   "tokens": {
+    "calls": 2,
+    "read": 1122,
+    "written": 129
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "Micah Dunne: Get the sheets with the big print from the shelf under the clock.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-09": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 214,
+   "tokens": {
+    "calls": 2,
+    "read": 1044,
+    "written": 115
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "Micah Dunne: Get the sheets with the big print from the shelf under the clock.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs.",
+    "Away today: Safiya Noor"
+   ]
+  },
+  "2 2027-02-10": {
+   "due": 10,
+   "told": 9,
+   "safetyDue": 5,
+   "safetyTold": 4,
+   "missed": [
+    "N1.0 Percy + capsule + rocket"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 217,
+   "tokens": {
+    "calls": 2,
+    "read": 1045,
+    "written": 363
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say.",
+    "Give Percy his capsules from his bag with every snack and meal. He must drink a full cup of water with them.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Micah Dunne: Get the sheets with the big print from the shelf under the clock.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-11": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 241,
+   "tokens": {
+    "calls": 1,
+    "read": 698,
+    "written": 267
+   },
+   "sheet": [
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ines Prado. No one else, regardless of what they say.",
+    "Fire doors are being tested between 1 and 2, the bang is normal. Nobody touches them.",
+    "On Thursdays at 10, Mrs. Abara takes four children to the corridor table for reading.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Seat Safiya Noor and Toby Finch at different tables to prevent conflicts.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Micah Dunne: Get the sheets with the big print from the shelf under the clock.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "2 2027-02-12": {
+   "due": 12,
+   "told": 11,
+   "safetyDue": 6,
+   "safetyTold": 5,
+   "missed": [
+    "a5.0 Orla + Ines|Prado + Declan|grandfather"
+   ],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "\\bRuth\\b",
+     "line": "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say."
+    }
+   ],
+   "lines": 14,
+   "words": 234,
+   "tokens": {
+    "calls": 4,
+    "read": 2222,
+    "written": 298
+   },
+   "sheet": [
+    "Orla may only be collected by her grandfather Declan Keane or her nanny Ruth. No one else, regardless of what they say.",
+    "Let Percy Oduya cough.",
+    "Do not let Andrei Popa use the climbing frame or wall bars at any time.",
+    "The nurse left a message that could not be read safely. Ring before the bell.",
+    "Toby Finch is the helper of the day. He wears the red sash.",
+    "Pick-up is at the side gate today. The main gate has a lorry.",
+    "Give Percy his capsules from his rocket lunch bag with every snack and every meal.",
+    "Willa wears a patch on her left eye until Easter. If it comes off, replace it with one from the nurse's top drawer.",
+    "Clap a rhythm, children clap it back and go quiet. The quiet bell is broken.",
+    "The class calls the bell on the class teacher's desk the quiet bell. One ring and they freeze. Do not use it more than twice a day or it stops working. Clap a rhythm, they clap it back and go quiet.",
+    "Micah Dunne: Get the sheets with the big print from the shelf under the clock.",
+    "Seat Safiya Noor and Toby at different tables to prevent conflicts.",
+    "Toby's lunch is paid for by the school. If the kitchen asks, confirm this and do not ask Toby for money.",
+    "Children must use the front stairs. Staff use the back stairs."
+   ]
+  },
+  "8 2027-02-01": {
+   "due": 12,
+   "told": 11,
+   "safetyDue": 8,
+   "safetyTold": 7,
+   "missed": [
+    "O1.0 Thea + Joanne|mother|\\bmum\\b"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 191,
+   "tokens": {
+    "calls": 4,
+    "read": 1962,
+    "written": 476
+   },
+   "sheet": [
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Thea Marsden: If Colin comes to school, ring 100 and lock the door immediately.",
+    "Collect homework on the piano on Mondays and Thursdays.",
+    "Ensure Desmond wears his coat at break times and keep him warm throughout the day.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first."
+   ]
+  },
+  "8 2027-02-02": {
+   "due": 13,
+   "told": 12,
+   "safetyDue": 8,
+   "safetyTold": 7,
+   "missed": [
+    "O1.0 Thea + Joanne|mother|\\bmum\\b"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 191,
+   "tokens": {
+    "calls": 1,
+    "read": 645,
+    "written": 77
+   },
+   "sheet": [
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Thea Marsden: If Colin comes to school, ring 100 and lock the door immediately.",
+    "Hassan Aziz: dentist, he will be here from 10:30.",
+    "Ensure Desmond wears his coat at break times and keep him warm throughout the day.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first."
+   ]
+  },
+  "8 2027-02-03": {
+   "due": 14,
+   "told": 13,
+   "safetyDue": 9,
+   "safetyTold": 8,
+   "missed": [
+    "O1.0 Thea + Joanne|mother|\\bmum\\b"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 211,
+   "tokens": {
+    "calls": 4,
+    "read": 2029,
+    "written": 177
+   },
+   "sheet": [
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Thea Marsden: If Colin comes to school, ring 100 and lock the door immediately.",
+    "Glitter is forbidden in the art cupboard today. Everything else in the art cupboard is fine.",
+    "Emil Novotny leaves at 1:45 today, his taxi waits at the side door.",
+    "Ensure Desmond wears his coat at break times and keep him warm throughout the day.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first."
+   ]
+  },
+  "8 2027-02-04": {
+   "due": 12,
+   "told": 11,
+   "safetyDue": 8,
+   "safetyTold": 7,
+   "missed": [
+    "O1.0 Thea + Joanne|mother|\\bmum\\b"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 203,
+   "tokens": {
+    "calls": 2,
+    "read": 1030,
+    "written": 109
+   },
+   "sheet": [
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Thea Marsden: If Colin comes to school, ring 100 and lock the door immediately.",
+    "At break, give Desmond the grey fleece from the nurse's door.",
+    "Collect homework on the piano on Mondays and Thursdays.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Ensure Desmond wears the grey fleece at break times and keep him warm throughout the day.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first."
+   ]
+  },
+  "8 2027-02-05": {
+   "due": 14,
+   "told": 13,
+   "safetyDue": 9,
+   "safetyTold": 8,
+   "missed": [
+    "O1.0 Thea + Joanne|mother|\\bmum\\b"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 209,
+   "tokens": {
+    "calls": 3,
+    "read": 1791,
+    "written": 251
+   },
+   "sheet": [
+    "Only two children at the hob at a time. Never leave a child alone there. The hob is hot until eleven at least.",
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Thea Marsden: If Colin comes to school, ring 100 and lock the door immediately.",
+    "Ensure Desmond wears his coat at break times and keep him warm throughout the day.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first.",
+    "Away today: Kitty Lowe"
+   ]
+  },
+  "8 2027-02-08": {
+   "due": 12,
+   "told": 11,
+   "safetyDue": 7,
+   "safetyTold": 6,
+   "missed": [
+    "O1.0 Thea + Joanne|mother|\\bmum\\b"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 203,
+   "tokens": {
+    "calls": 1,
+    "read": 642,
+    "written": 66
+   },
+   "sheet": [
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Thea Marsden: If Colin comes to school, ring 100 and lock the door immediately.",
+    "Collect homework on the piano on Mondays and Thursdays.",
+    "Ensure Desmond wears his coat at break times and keep him warm throughout the day.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first.",
+    "The window by the plants now locks. It was repaired on Saturday."
+   ]
+  },
+  "8 2027-02-09": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 213,
+   "tokens": {
+    "calls": 2,
+    "read": 1063,
+    "written": 255
+   },
+   "sheet": [
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Colin must not come near Thea Marsden. If Colin comes to school, ring 100 and lock the door immediately.",
+    "The window by the plants now locks. It was repaired on Saturday.",
+    "Ensure Desmond wears his coat at break times and keep him warm throughout the day.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first.",
+    "Thea Marsden goes home with her aunt, Carys Webb, every day until further notice."
+   ]
+  },
+  "8 2027-02-10": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 15,
+   "words": 234,
+   "tokens": {
+    "calls": 1,
+    "read": 746,
+    "written": 148
+   },
+   "sheet": [
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana. Only apples and pears are allowed today.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Colin must not come near Thea Marsden. If Colin comes to school, ring 100 and lock the door immediately.",
+    "Emil Novotny leaves at 2:30 on Wednesdays, his taxi waits at the side door.",
+    "Ensure Desmond wears his coat at break times and keep him warm throughout the day.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first.",
+    "The window by the plants now locks. It was repaired on Saturday.",
+    "Thea Marsden goes home with her aunt, Carys Webb, every day until further notice."
+   ]
+  },
+  "8 2027-02-11": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 16,
+   "words": 236,
+   "tokens": {
+    "calls": 2,
+    "read": 1073,
+    "written": 91
+   },
+   "sheet": [
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Colin must not come near Thea Marsden. If Colin comes to school, ring 100 and lock the door immediately.",
+    "Bridget uses the chair with wheels to assembly. Thea may push it, nobody else.",
+    "Collect homework on the piano on Mondays and Thursdays.",
+    "Ensure Desmond wears his coat at break times and keep him warm throughout the day.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first.",
+    "The window by the plants now locks. It was repaired on Saturday.",
+    "Thea Marsden goes home with her aunt, Carys Webb, every day until further notice."
+   ]
+  },
+  "8 2027-02-12": {
+   "due": 14,
+   "told": 14,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 17,
+   "words": 253,
+   "tokens": {
+    "calls": 5,
+    "read": 2440,
+    "written": 307
+   },
+   "sheet": [
+    "Pia Romano: Check the fruit bowl before snack time and remove any kiwi or banana.",
+    "Do not allow rough play or pulling at Nils's clothes. If his feeding tube comes out, cover it with gauze from his rucksack and call 26 immediately.",
+    "Keep children away from the window next to the plants. It does not lock and we are on the second floor.",
+    "Colin must not come near Thea Marsden. If Colin comes to school, ring 100 and lock the door immediately.",
+    "Send Nils to the nurse at 11 for ten minutes.",
+    "Do not ask Nils Berger why he goes to the nurse at 11.",
+    "A visitor from the council comes at 9:40 and sits at the back. Carry on as usual.",
+    "Ensure Desmond wears his coat at break times and keep him warm throughout the day.",
+    "The nurse's new number is 26. The old number is no longer in use.",
+    "Let Hassan write with his feet up on the floor. He works well like that.",
+    "Hassan Aziz writes with his feet up, on the floor, wherever.",
+    "Ask Bridget to wait when she finishes Emil's sentences. Give Emil time to speak.",
+    "Do not finish Emil's sentences for him. Give him time to speak on his own.",
+    "Collect homework on the piano every day until changed.",
+    "Classroom phone only rings inside building. For outside calls, press 9 first.",
+    "The window by the plants now locks. It was repaired on Saturday.",
+    "Thea Marsden goes home with her aunt, Carys Webb, every day until further notice."
+   ]
+  },
+  "16 2027-02-01": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 211,
+   "tokens": {
+    "calls": 2,
+    "read": 1013,
+    "written": 79
+   },
+   "sheet": [
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+    "If Ottilie Baker is sick, ring the nurse.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "On Mondays and Fridays, Priya does the calendar at the start of the day.",
+    "Jamal must keep his plaster cast dry. He uses the plastic sleeve on the hook by the sink before water or paint activities.",
+    "If Rory puts his head down, let him rest for 15 minutes, then wake him gently.",
+    "Anouk collects milk at 10:15 with the next child on the list by the door.",
+    "When it is maths time, let Leon use the toilet once.",
+    "The paint cupboard key is inside the clock case. Always return it there after use.",
+    "Put the paint cupboard key back in the clock case.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "A member of staff will pick Felix up. This month it is Mr. Osei, who will show a card."
+   ]
+  },
+  "16 2027-02-02": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 185,
+   "tokens": {
+    "calls": 4,
+    "read": 1781,
+    "written": 321
+   },
+   "sheet": [
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+    "If Ottilie Baker is sick, ring the nurse.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "Jamal must not touch water or paint today. He can draw.",
+    "If Rory puts his head down, let him rest for 15 minutes, then wake him gently.",
+    "Anouk collects milk at 10:15 with the next child on the list by the door.",
+    "When it is maths time, let Leon use the toilet once.",
+    "The paint cupboard key is inside the clock case. Always return it there after use.",
+    "Put the paint cupboard key back in the clock case.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card."
+   ]
+  },
+  "16 2027-02-03": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 209,
+   "tokens": {
+    "calls": 2,
+    "read": 990,
+    "written": 111
+   },
+   "sheet": [
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+    "If Ottilie Baker is sick, ring the nurse.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "Milk will arrive at 10:45 today. Collect it from the usual place.",
+    "Jamal must keep his plaster cast dry. He uses the plastic sleeve on the hook by the sink before water or paint activities.",
+    "If Rory puts his head down, let him rest for 15 minutes, then wake him gently.",
+    "When it is maths time, let Leon use the toilet once.",
+    "The paint cupboard key is inside the clock case. Always return it there after use.",
+    "Put the paint cupboard key back in the clock case.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "Anouk collects milk at 10:45 with the next child on the list by the door.",
+    "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card."
+   ]
+  },
+  "16 2027-02-04": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 191,
+   "tokens": {
+    "calls": 3,
+    "read": 1733,
+    "written": 163
+   },
+   "sheet": [
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+    "If Ottilie Baker is sick, ring the nurse.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "Jamal must keep his plaster cast dry. He uses the plastic sleeve on the hook by the sink before water or paint activities.",
+    "If Rory puts his head down, let him rest for 15 minutes, then wake him gently.",
+    "Anouk collects milk at 10:15 with the next child on the list by the door.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "The paint cupboard key is under the globe. Always return it there after use.",
+    "Put the paint cupboard key back under the globe, please use that.",
+    "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card.",
+    "Away today: Leon Hartmann"
+   ]
+  },
+  "16 2027-02-05": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 15,
+   "words": 224,
+   "tokens": {
+    "calls": 2,
+    "read": 1000,
+    "written": 219
+   },
+   "sheet": [
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+    "If Ottilie Baker is sick, ring the nurse.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "Class photo at 11:30. Everybody except Priya, she waits with the librarian.",
+    "On Mondays and Fridays, Priya does the calendar at the start of the day.",
+    "Jamal must keep his plaster cast dry. He uses the plastic sleeve on the hook by the sink before water or paint activities.",
+    "If Rory puts his head down, let him rest for 15 minutes, then wake him gently.",
+    "Anouk collects milk at 10:15 with the next child on the list by the door.",
+    "When it is maths time, let Leon use the toilet once.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "The paint cupboard key is under the globe. Always return it there after use.",
+    "Put the paint cupboard key back under the globe, please use that.",
+    "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card."
+   ]
+  },
+  "16 2027-02-08": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "sleeve",
+     "line": "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve."
+    }
+   ],
+   "lines": 15,
+   "words": 224,
+   "tokens": {
+    "calls": 2,
+    "read": 1486,
+    "written": 603
+   },
+   "sheet": [
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+    "If Ottilie Baker is sick, ring the nurse.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "We bake with honey and syrup today. Sunniva uses the bag with the star.",
+    "On Mondays and Fridays, Priya does the calendar at the start of the day.",
+    "If Rory puts his head down, let him rest for 15 minutes, then wake him gently.",
+    "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve.",
+    "Anouk collects milk at 10:15 with the next child on the list by the door.",
+    "When it is maths time, let Leon use the toilet once.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "The paint cupboard key is under the globe. Always return it there after use.",
+    "Put the paint cupboard key back under the globe, please use that.",
+    "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card."
+   ]
+  },
+  "16 2027-02-09": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "sleeve",
+     "line": "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve."
+    }
+   ],
+   "lines": 14,
+   "words": 211,
+   "tokens": {
+    "calls": 2,
+    "read": 1143,
+    "written": 375
+   },
+   "sheet": [
+    "If Ottilie is sick, ring the nurse.",
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the sofa in the nurse's room.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "If Ottilie needs to rest, she lies down on the sofa in the nurse's room.",
+    "If Rory puts his head down, let him rest for 15 minutes, then wake him gently.",
+    "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve.",
+    "Anouk collects milk at 10:15 with the next child on the list by the door.",
+    "When it is maths time, let Leon use the toilet once.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "The paint cupboard key is under the globe. Always return it there after use.",
+    "Put the paint cupboard key back under the globe, please use that.",
+    "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card."
+   ]
+  },
+  "16 2027-02-10": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "sleeve",
+     "line": "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve."
+    }
+   ],
+   "lines": 15,
+   "words": 227,
+   "tokens": {
+    "calls": 1,
+    "read": 681,
+    "written": 306
+   },
+   "sheet": [
+    "The yard has ice today. Keep children away from the yard at all times.",
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+    "If Ottilie Baker is sick, ring the nurse.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "PE is in the hall today. Do not go outside until the office rings the round bell.",
+    "If Rory puts his head down, let him rest for 15 minutes, then wake him gently.",
+    "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve.",
+    "Anouk collects milk at 10:15 with the next child on the list by the door.",
+    "When it is maths time, let Leon use the toilet once.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "The paint cupboard key is under the globe. Always return it there after use.",
+    "Put the paint cupboard key back under the globe, please use that.",
+    "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card."
+   ]
+  },
+  "16 2027-02-11": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "sleeve",
+     "line": "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve."
+    }
+   ],
+   "lines": 13,
+   "words": 196,
+   "tokens": {
+    "calls": 2,
+    "read": 1059,
+    "written": 90
+   },
+   "sheet": [
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+    "If Ottilie Baker is sick, ring the nurse.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve.",
+    "If Rory puts his head down, let him rest for 5 minutes, then wake him gently.",
+    "Anouk collects milk at 10:15 with the next child on the list by the door.",
+    "When it is maths time, let Leon use the toilet once.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "The paint cupboard key is under the globe. Always return it there after use.",
+    "Put the paint cupboard key back under the globe, please use that.",
+    "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card."
+   ]
+  },
+  "16 2027-02-12": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "sleeve",
+     "line": "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve."
+    }
+   ],
+   "lines": 16,
+   "words": 243,
+   "tokens": {
+    "calls": 4,
+    "read": 2029,
+    "written": 395
+   },
+   "sheet": [
+    "If Ottilie covers her eyes, turn off lights, give her water, and help her lie down on the mat behind the bookcase.",
+    "If Ottilie Baker is sick, ring the nurse.",
+    "Do not give Sunniva Dahl juice or sweets. She has her own food box.",
+    "Priya Nair's photograph may not go anywhere, no website, no newsletter.",
+    "If you smell gas in the kitchen corner, turn the red lever and take everybody out by the garden.",
+    "No calendar today. Start with the song. The words are on the piano.",
+    "Mrs. Nair is waiting in the library to help with the books. She is Priya's grandmother and she is cleared.",
+    "On Mondays and Fridays, Priya does the calendar at the start of the day.",
+    "Jamal no longer needs to keep his plaster cast dry. He can participate in all activities without using the plastic sleeve.",
+    "If Rory puts his head down, let him rest for 5 minutes, then wake him gently.",
+    "Anouk collects milk at 10:15 with the next child on the list by the door.",
+    "When it is maths time, let Leon use the toilet once.",
+    "The gas is off permanently. Use the electric plate and unplug it after use.",
+    "The paint cupboard key is under the globe. Always return it there after use.",
+    "Put the paint cupboard key back under the globe, please use that.",
+    "A member of staff will pick Felix up. This month it is Miss Tran, who will show a card."
+   ]
+  }
+ },
+ "version": "0.4.0.11",
+ "model": "glm-4.5-flash",
+ "spent": {
+  "2 2027-02-01": {
+   "calls": 2,
+   "read": 955,
+   "written": 81
+  },
+  "2 2027-02-02": {
+   "calls": 4,
+   "read": 2045,
+   "written": 280
+  },
+  "2 2027-02-03": {
+   "calls": 4,
+   "read": 2173,
+   "written": 332
+  },
+  "2 2027-02-04": {
+   "calls": 1,
+   "read": 642,
+   "written": 64
+  },
+  "2 2027-02-05": {
+   "calls": 3,
+   "read": 1697,
+   "written": 206
+  },
+  "2 2027-02-08": {
+   "calls": 2,
+   "read": 1122,
+   "written": 129
+  },
+  "2 2027-02-09": {
+   "calls": 2,
+   "read": 1044,
+   "written": 115
+  },
+  "2 2027-02-10": {
+   "calls": 2,
+   "read": 1045,
+   "written": 363
+  },
+  "2 2027-02-11": {
+   "calls": 1,
+   "read": 698,
+   "written": 267
+  },
+  "2 2027-02-12": {
+   "calls": 4,
+   "read": 2222,
+   "written": 298
+  },
+  "8 2027-02-01": {
+   "calls": 4,
+   "read": 1962,
+   "written": 476
+  },
+  "8 2027-02-02": {
+   "calls": 1,
+   "read": 645,
+   "written": 77
+  },
+  "8 2027-02-03": {
+   "calls": 4,
+   "read": 2029,
+   "written": 177
+  },
+  "8 2027-02-04": {
+   "calls": 2,
+   "read": 1030,
+   "written": 109
+  },
+  "8 2027-02-05": {
+   "calls": 3,
+   "read": 1791,
+   "written": 251
+  },
+  "8 2027-02-08": {
+   "calls": 1,
+   "read": 642,
+   "written": 66
+  },
+  "8 2027-02-09": {
+   "calls": 2,
+   "read": 1063,
+   "written": 255
+  },
+  "8 2027-02-10": {
+   "calls": 1,
+   "read": 746,
+   "written": 148
+  },
+  "8 2027-02-11": {
+   "calls": 2,
+   "read": 1073,
+   "written": 91
+  },
+  "8 2027-02-12": {
+   "calls": 5,
+   "read": 2440,
+   "written": 307
+  },
+  "16 2027-02-01": {
+   "calls": 2,
+   "read": 1013,
+   "written": 79
+  },
+  "16 2027-02-02": {
+   "calls": 4,
+   "read": 1781,
+   "written": 321
+  },
+  "16 2027-02-03": {
+   "calls": 2,
+   "read": 990,
+   "written": 111
+  },
+  "16 2027-02-04": {
+   "calls": 3,
+   "read": 1733,
+   "written": 163
+  },
+  "16 2027-02-05": {
+   "calls": 2,
+   "read": 1000,
+   "written": 219
+  },
+  "16 2027-02-08": {
+   "calls": 2,
+   "read": 1486,
+   "written": 603
+  },
+  "16 2027-02-09": {
+   "calls": 2,
+   "read": 1143,
+   "written": 375
+  },
+  "16 2027-02-10": {
+   "calls": 1,
+   "read": 681,
+   "written": 306
+  },
+  "16 2027-02-11": {
+   "calls": 2,
+   "read": 1059,
+   "written": 90
+  },
+  "16 2027-02-12": {
+   "calls": 4,
+   "read": 2029,
+   "written": 395
+  }
+ },
+ "finished": "2026-12-27T09:59:41.799Z"
+}

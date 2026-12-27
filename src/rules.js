@@ -60,11 +60,14 @@ export function lostParts(older, newer, children) {
 
 const ALONG = /\bwherever\b|\beverywhere\b|\b(?:goes?|comes?|take|takes|bring|brings|along) (?:\S+ ){0,3}?with (?:you|the class|the children|them|(?:him|her)(?! (?!to |when|where|if |on |at |for |and |every)\w))\b/;
 /** Orders in a note that no card carries at all: none of their words arrived, whatever the ending. */
+const TAKEN = /\b(?:goes|go|leaves?|collected|fetched|picked up)\b[^.,;!?]*?\b(?:with|by) (?:[a-z]+ ){0,3}?(?:(?:Mr|Mrs|Ms|Miss|Dr)\.? )?([A-Z][a-z]+)/g;
+const handedTo = (part) => [...part.matchAll(TAKEN)].filter((m) => !/\b(not|never|no|n't)\b/i.test(part.slice(0, m.index) + m[0])).map((m) => m[1]);
 export function untold(text, said, children) {
   if (staysHere(text)) return [];
   const root = (w) => w.slice(0, 4), y = new Set([...words(said)].map(root));
   return text.split(/(?<=[.!?;])\s+|,?\s+and\s+(?=(?:it|they)\s+(?:goes?|comes?|stays?)\b)|,?\s+and\s+(?=(?:he |she |they )?(?:must|never|always|should|do not|does not|don't|doesn't|needs?|has to|have to)\b)/i).filter((part) => {
     if (ALONG.test(plain(part))) return !ALONG.test(plain(said)); // what must go with the class is worth nothing left behind
+    if (handedTo(part).some((name) => !said.includes(name))) return true; // who takes a child home is never left out
     const asked = ORDER.test(plain(part)) ? meaning(part, children).filter((w) => !ORDER.test(w) && w !== "about") : [];
     return asked.length && !asked.some((w) => y.has(root(w)));
   });

@@ -189,3 +189,9 @@ test("instead of his red bag: the bag goes too", () => {
   assert.equal(newPlace("Leo's injector is in the white box today instead of his red bag. Take it along.", "The injector is in his red bag."), "Leo's injector is in the white box today. Take it along.");
   assert.equal(newPlace("Use the stairs instead of the lift.", "Lunch is at 12."), "Use the stairs instead of the lift.");
 });
+test("who takes a child home is never left out", () => {
+  const kids = ["Una Price"], note = "Una's stepfather, Karl, may turn up. Una goes with her mother Joan, and if Karl comes ring 100.";
+  assert.equal(untold(note, "If Karl comes, ring 100 and lock the door.", kids).length, 1);
+  assert.deepEqual(untold(note, "Una goes with Joan. If Karl comes, ring 100.", kids), []);
+  assert.deepEqual(untold("Una must not go home with Karl.", "Only Joan takes Una home. If anybody else comes, keep Una with you.", kids), []); // the barred name is not asked for
+});
