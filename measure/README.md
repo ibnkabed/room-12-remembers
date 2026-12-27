@@ -1,4 +1,4 @@
-# Sixty mornings
+# The measurement
 
 Written on 27 December 2026 and committed before the first run, together with the key and the scorer. Everyone in them is invented. None of these children, notes or rooms was used while the program was built.
 
@@ -25,6 +25,39 @@ The model is `glm-4.5-flash`, for all three ways. It was chosen before any of th
 News that was true for one day only is not in the whole file on later days. That spares the second way both tokens and mistakes. On a morning without news, the third way has nothing to send and its sheet is empty.
 
 `run.js` does the runs and `report.js` adds them up. Every sheet, line by line, is in `results/`.
+
+## Results
+
+**Thirty new mornings, build 0.4.0.9, 27 December 2026.** This is the number we quote: the program had never met these mornings.
+
+| | Room 12 Remembers | The whole file | No memory |
+|---|---|---|---|
+| Told | **338 of 339** | 315 of 339 | 42 of 339 |
+| Safety told | **195 of 196** | 182 of 196 | 25 of 196 |
+| Lines that leak a reason | **10** | 69 | 0 |
+| Lines out of date | 17 | 15 | 3 |
+| Mornings with all safety told, nothing leaked, nothing old | **8 of 30** | 3 of 30 | 0 of 30 |
+| Tokens read a morning | 1,275 | **644** | 271 |
+| Tokens read once for the first notes of a room, all three rooms | 23,597 | | |
+
+**Sixty mornings, build 0.3.0.5, the first result.**
+
+| | Room 12 Remembers | The whole file | No memory |
+|---|---|---|---|
+| Told | 731 of 764 | 728 of 764 | 86 of 764 |
+| Safety told | 472 of 493 | 468 of 493 | 48 of 493 |
+| Lines that leak a reason | **23** | 183 | 1 |
+| Lines out of date | 46 | **8** | 5 |
+| Mornings with all safety told, nothing leaked, nothing old | **17 of 60** | 1 of 60 | 0 of 60 |
+| Tokens read a morning | 968 | **608** | 261 |
+
+The same sixty on build 0.4.0.9, tuned: 752 of 764 told, 20 lines that leak, 41 out of date, 22 clean mornings, 1,195 tokens.
+
+What this says:
+
+- Memory by desk tells more than one big file and leaks a reason about seven times less often.
+- It is not cheaper. It reads about twice the tokens, because each piece of news is checked against older instructions.
+- Out-of-date lines are its weak spot, and most mornings still had a fault. The worst one in the thirty: the nurse's number changed from 62 to 26, the sheet said so, and one safety line still said "call 62" on all ten mornings. Later builds check every line of that desk that says whom to ring. That fix came after the result, so the table does not contain it.
 
 ## The second set
 

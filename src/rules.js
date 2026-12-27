@@ -130,8 +130,8 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
 }
 
 /** A thing that moved has one place on the sheet. Two places in one line are read wrong in a hurry. */
-export const newPlace = (action, before) => action.replace(/,?\s+(?:and |but )?(?:not|no longer|instead of|rather than) (?:(?:in|on|at|from|inside) ([^.,;]+)|(\d+(?:[:.]\d+)?))(?=[.,;]|$)|,?\s+(?:they |it |which )?(?:was |were |has been |have been )?moved from ([^.,;]+)(?=[.,;]|$)/gi,
-  (all, one, number, two, at, whole, place = one || number || two) => (new RegExp(`\\b${place.trim().split(/\s+/).pop().replace(/[^\w:.-]/g, "").replace(/[.]/g, "\\.")}\\b`, "i").test(before) ? "" : all));
+export const newPlace = (action, before) => action.replace(/,?\s+(?:and |but )?(?:(?:not|no longer|instead of|rather than) (?:(?:in|on|at|from|inside) ([^.,;]+)|(\d+(?:[:.]\d+)?))|(?:instead of|rather than) ((?:the|his|her|their) [^.,;]+))(?=[.,;]|$)|,?\s+(?:they |it |which )?(?:was |were |has been |have been )?moved from ([^.,;]+)(?=[.,;]|$)/gi,
+  (all, one, number, thing, two, at, whole, place = one || number || thing || two) => (new RegExp(`\\b${place.trim().split(/\s+/).pop().replace(/[^\w:.-]/g, "").replace(/[.]/g, "\\.")}\\b`, "i").test(before) ? "" : all));
 
 /** A whole sentence about the place a thing has left goes too, once the line names the new one. A sentence that orders something is never dropped. */
 const places = (t) => [...plain(t).matchAll(/\b(?:in|on|inside|behind|under|from) (?:the |his |her |their |a |an )?((?:[\w']+ )?[\w']+)/g)].map((m) => m[1]);

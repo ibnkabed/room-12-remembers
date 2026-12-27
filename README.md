@@ -20,6 +20,19 @@ The United States alone had about 444,530 short-term substitute teachers in May 
 4. The substitute asks. A card or the staff handbook answers. A private question is sent to the person who holds it. When nobody has said, that person is asked and the answer comes back.
 5. At the end of the day the substitute writes what they learned. It reaches the next substitute only after a yes: from the class teacher, or from the desk whose safety instruction it touches.
 
+## Does it help?
+
+Thirty school mornings in three invented rooms, written and committed before the program met them. The same free model (`glm-4.5-flash`) in all three columns.
+
+| | Room 12 Remembers | One file with every note | No memory |
+|---|---|---|---|
+| Things the substitute had to be told | **338 of 339** | 315 | 42 |
+| Lines that gave away a private reason | **10** | 69 | 0 |
+| Lines that were out of date | 17 | 15 | 3 |
+| Tokens read a morning | 1,275 | **644** | 271 |
+
+It tells more and leaks far less. It costs about twice the tokens, and old instructions that outlive their news are its weak spot. An earlier run on sixty mornings, every sheet and the rules we set in advance are in [measure/](measure/README.md).
+
 ## When something goes wrong
 
 - A note no model can read becomes "Ring before the bell", and the desk can have it read again.
@@ -49,7 +62,8 @@ npm start        # http://127.0.0.1:4112
 npm test         # the rules
 npm run day      # one whole day against a real Meko
 npm run people   # a simulation: invented people in three classrooms, each with their own copy
-npm run measure:check   # sixty frozen mornings and their key, see measure/README.md
+npm run measure:check   # the frozen mornings and their key, see measure/README.md
+npm run measure:report  # the first result, added up from measure/results
 ```
 
 `npm run stamp` writes the build number from committed code.

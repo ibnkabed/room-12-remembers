@@ -26,6 +26,7 @@ ol li { display: grid; grid-template-columns: 30px 1fr; border-top: 1px solid va
 ol li > b { font: 600 20px/1.5 var(--serif); color: var(--board); padding-top: 11px; }
 ol li button { text-align: left; border: 0; background: none; padding: 12px 0; border-radius: 0; }
 ol li button small { display: block; color: var(--soft); }
+ol li button i { font-style: normal; color: var(--board); text-decoration: underline; margin-left: 10px; }
 details { margin-top: 20px; border-top: 1px solid var(--line); }
 summary { cursor: pointer; padding: 12px 0; font-weight: 600; color: var(--board); min-height: 44px; }
 mark { background: var(--board); color: #fff; border-radius: 4px; padding: 1px 7px; font-size: 13px; margin-right: 8px; }
@@ -54,4 +55,4 @@ dialog dt { color: var(--soft); } dialog dd { margin: 0; overflow-wrap: anywhere
 dialog code { font-size: 13px; }
 footer { color: var(--soft); font-size: 14px; padding: 10px 20px 40px; }
 @media (max-width: 520px) { header { gap: 12px; } header > div:not(#days) { flex: 1; min-width: 0; } header h1 { font-size: 22px; } .door { width: 52px; height: 52px; } .sheet { padding: 20px 16px 16px; } nav { gap: 0; justify-content: space-between; } nav button { padding: 9px 4px; font-size: 14px; } #days { margin-left: 0; width: 100%; } #days button { flex: 1; } }
-@media print { body { background: #fff; font-size: 13pt; } nav, #days, footer, main > section:not(#paper), summary { display: none; } details { border: 0; } .sheet { border: 0; box-shadow: none; padding: 0; } }
+@media print { ol li button i { display: none; } body { background: #fff; font-size: 13pt; } nav, #days, footer, main > section:not(#paper), summary { display: none; } details { border: 0; } .sheet { border: 0; box-shadow: none; padding: 0; } }

@@ -185,3 +185,7 @@ test("where a child lives and who is barred are reasons", () => {
 test("going home with somebody is not a thing to take along", () => {
   assert.equal(along("Bo goes home with her uncle today.", "Bo goes home with her gran."), "Bo goes home with her uncle today.");
 });
+test("instead of his red bag: the bag goes too", () => {
+  assert.equal(newPlace("Leo's injector is in the white box today instead of his red bag. Take it along.", "The injector is in his red bag."), "Leo's injector is in the white box today. Take it along.");
+  assert.equal(newPlace("Use the stairs instead of the lift.", "Lunch is at 12."), "Use the stairs instead of the lift.");
+});

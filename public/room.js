@@ -57,7 +57,7 @@ async function why({ n, id }) {
 
 const lines = (rows, known) => el("ol", {}, rows.map((l) => el("li", {}, el("b", { textContent: l.n }),
   el("button", { onclick: () => why(l), title: "Why was I told this?" }, known && !known.has(l.id) ? el("mark", { textContent: "New" }) : null, l.text,
-    el("small", { textContent: l.learnedBy ? `from ${l.learnedBy}` : `from ${room.desks[l.from].called}` })))));
+    el("small", {}, l.learnedBy ? `from ${l.learnedBy}` : `from ${room.desks[l.from].called}`, el("i", { textContent: "Why?" }))))));
 
 /** The last sheet stays on this device, so a silent school memory never leaves a teacher with nothing. */
 const shelf = (day) => `room12-${space}-${day}`;
