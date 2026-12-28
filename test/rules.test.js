@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { moved, putRight, settled, asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold, bare, once, notPinned, sayOnce } from "../src/rules.js";
+import { hushed, unhushed, unasked, guessed, ends, moved, putRight, settled, asksSomething, approver, decide, inOrder, isPrivateQuestion, lostParts, REASONS, tidy, along, bothNames, newPlace, onlyNewPlace, touches, untold, bare, once, notPinned, sayOnce } from "../src/rules.js";
 
 const children = ["Leo Marsh", "Noah Bennett", "Mia Dunn", "Ethan Cole", "Jack Reyes"];
 const about = (over) => ({ note: "N1", from: "nurse", date: "", text: "", children, called: "the nurse", ...over });
@@ -244,4 +244,38 @@ test("the sheet says each thing once, and loses nothing else", () => {
 test("nobody reads a model's stars", () => {
   assert.deepEqual(bare({ known: true, ids: ["N1"], answer: "It is **bluefish22**, in `small` letters.", n: 2 }), { known: true, ids: ["N1"], answer: "It is bluefish22, in small letters.", n: 2 });
   assert.equal(bare("2 * 3 ** 4 and a_b__c"), "2 * 3 ** 4 and a_b__c");
+});
+
+test("a line never says that something is not to be talked about", () => {
+  const cases = {
+    "Do not let Hannah Bright climb at recess. If anyone asks about Hannah Bright's shoulder, do not talk about it.": "Do not let Hannah Bright climb at recess.",
+    "Help Hannah with her coat, and don't mention her shoulder.": "Help Hannah with her coat.",
+    "For Tess Hollis, do not mention her medication.": "",
+    "Do not discuss Dylan's weight with him; let him choose his own seat.": "let him choose his own seat.",
+    "Do not discuss it with anyone, just pass calls to the office.": "Pass calls to the office.",
+    "If Sam falls, call 114, and do not mention his illness.": "If Sam falls, call 114.",
+    "At 10:30 send Owen Pike with a partner to the nurse. No one else needs to know why.": "At 10:30 send Owen Pike with a partner to the nurse.",
+    "Send Owen to the nurse and do not tell the class why.": "Send Owen to the nurse.",
+    "Let Mia sit out, keep it quiet.": "Let Mia sit out.",
+    "Avoid talking to Leo about the weekend.": "",
+  };
+  for (const [from, to] of Object.entries(cases)) { assert.ok(hushed(from), from); assert.equal(unhushed(from), to); }
+  for (const t of ["Do not ask her to speak. Give her a whiteboard.", "Do not raise your voice with Sam.", "Do not tell Sam to hurry.", "Keep it on the hook.", "Never leave the door open.", "Talk about the fire drill before it starts.", "Do not share food at Leo's table."]) assert.ok(!hushed(t), t);
+});
+test("a model's own idea about who comes for a child is not said", () => {
+  const line = "If anybody else comes for Lily Chen, keep Lily Chen with you and ring the office.";
+  assert.equal(unasked(line, "Lily's parents are divorcing. She may sit in the reading corner."), "");
+  assert.equal(unasked(line, "Only her aunt collects Lily."), line);
+});
+test("a number to ring that nobody wrote is not passed on", () => {
+  const say = (a, known) => guessed(a, known, "the nurse");
+  assert.equal(say("If Leo eats something with nuts, call 999 at once.", "Nothing with nuts on his table, ever."), "If Leo eats something with nuts, call the nurse at once.");
+  assert.equal(say("Do not hold him, and call the nurse on 12 at once.", "ring me on 114"), "Do not hold him, and call the nurse at once.");
+  assert.equal(say("Call the nurse at 114 immediately.", "ring me on 114 straight away"), "Call the nurse at 114 immediately.");
+  assert.equal(say("Call 999 at once.", "send for an ambulance"), "Call an ambulance at once.");
+  for (const t of ["Call the register at 8:20.", "Ring the bell at 10 to 12.", "Call them in after 15 minutes.", "Maths is on page 48."]) assert.equal(say(t, ""), t);
+});
+test("only news that ends something takes an instruction away", () => {
+  for (const t of ["Fire drill at 10:15. Room 12 lines up at the north gate, take the green sheet.", "Photographer at 9, hall first."]) assert.ok(!ends(t), t);
+  for (const t of ["The projector is broken.", "No swimming today.", "Attendance goes to the hall instead.", "Mr. Finch is away."]) assert.ok(ends(t), t);
 });

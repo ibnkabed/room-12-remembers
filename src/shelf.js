@@ -47,8 +47,11 @@ export class Shelf {
     return { results: [{ id: memory }] };
   }
 
+  /** The sheet every visitor opens with has its trace already. */
+  written(seed) { return this.ready.turns.includes(seed); }
+
   async turn(pack, agent, conv, seed, input, output, reasoning, plan) {
-    if (this.ready.turns.includes(seed)) return {}; // the sheet every visitor opens with has its trace already
+    if (this.written(seed) || (await this.store.all(`turn:${conv}:`)).some((t) => t.seed === seed)) return {}; // one seed, one turn, as in Meko
     const id = await this.#real(conv), done = id && await this.#try((m) => m.turn(pack, agent, id, seed, input, output, reasoning, plan));
     await this.#add(`turn:${conv}`, { seed, input, output, reasoning, plan, started_at: new Date(this.now()).toISOString(), message_id: "", conversation: id || "", saved: Boolean(done) });
     return done || {};
@@ -63,8 +66,12 @@ export class Shelf {
     return out;
   }
   async #read(pack, conversation, kept) {
-    const seen = conversation && await this.#try((m) => m.thread(pack, conversation)), has = (t) => (seen || []).some((s) => String(s.plan) === String(t.plan));
-    return [...kept.filter((t) => !has(t)).map((t) => ({ ...t, conversation, live: false })), ...(seen || []).map((t) => ({ ...t, conversation, live: true }))];
+    const seen = conversation && await this.#try((m) => m.thread(pack, conversation)), left = [...(seen || [])], out = [];
+    for (const t of kept) { // in the order they were decided, each in Meko's own words when Meko shows it
+      const at = left.findIndex((s) => String(s.plan) === String(t.plan)), live = at >= 0 && left.splice(at, 1)[0];
+      out.push({ ...t, ...live, ...(t.started_at && { started_at: t.started_at }), conversation, live: Boolean(live) });
+    }
+    return [...out, ...left.map((t) => ({ ...t, conversation, live: true }))];
   }
 
   async tool(name, args) {

@@ -1,7 +1,7 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { audit } from "./audit.js";
 import { Meko } from "./meko.js";
-import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce } from "./rules.js";
+import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, hushed, unhushed, unasked, guessed, ends, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -26,10 +26,12 @@ const Cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 export class School {
   /** space keeps one visitor's class apart from another's inside the same four datapacks. */
-  constructor({ meko, ask, packs, klass, space = "main", fresh = 30000, picks = {} }) {
-    Object.assign(this, { meko, ask: async (...a) => bare(await ask(...a)), packs, klass, space, fresh, picks }); // picks: what was chosen from the same cards before, so a second look costs nothing
+  constructor({ meko, ask, packs, klass, space = "main", fresh = 30000, picks = {}, wait = 1000 }) {
+    Object.assign(this, { meko, ask: async (...a) => bare(await ask(...a)), packs, klass, space, fresh, picks, wait }); // picks: what was chosen from the same cards before, so a second look costs nothing
     this.convs = new Map();
     this.shown = new Map();
+    this.seeds = new Map();
+    this.heard = new Map(); // the last question of a day, so a report made at once waits for it
     this.desks = new Map();
   }
 
@@ -48,7 +50,9 @@ export class School {
     const gone = new Set(of("BACK").map((b) => b.of)); // what its writer took back; whatever it had replaced is true again
     const closed = new Map(of("CLOSED").map((c) => [c.of, c]));
     const open = (list) => list.map((x) => ({ ...x, closed: closed.get(x.id) || null }));
-    return { gone, cards: of("CARD").filter((c) => !gone.has(c.note)), notes: of("NOTE").filter((n) => !gone.has(n.id)), asked: open(of("ASKED")), lessons: open(of("LESSON")) };
+    // When the last word that can change a sheet was written, and for which day ("" is every day).
+    const words = [...of("NOTE"), ...of("BACK"), ...of("CLOSED")].map((x) => ({ at: x.at || "", date: x.date || "" }));
+    return { gone, words, cards: of("CARD").filter((c) => !gone.has(c.note)), notes: of("NOTE").filter((n) => !gone.has(n.id)), asked: open(of("ASKED")), lessons: open(of("LESSON")) };
   }
 
   /** Meko Cloud answers a limited number of reads a minute, so a desk is read twice a minute at most and follows this program's own writing. */
@@ -87,6 +91,7 @@ export class School {
       });
       out = tidy(said.cards, about);
       // A reason in a note must not hide its instruction. What a model calls private is read a second time.
+      // "Do not discuss it" is about the reason, so it does not make the whole note private.
       if (out.every((c) => c.kind === "private") && !staysHere(text)) {
         const again = await this.ask(SECOND.replaceAll("{called}", who), { note: text });
         const child = childrenIn(text, this.klass.children);
@@ -122,9 +127,21 @@ export class School {
       let again = "";
       try { again = String((await this.ask(REWRITE, { instruction: c.action, must_not_say: c.action.match(REASONS)[0] })).action || ""); } catch { /* held below */ }
       // Still a reason in it: the substitute is told to ring, never told less in silence.
-      if (again && !REASONS.test(again)) c.action = again;
+      if (again && !REASONS.test(again) && unasked(again, text) === again) c.action = again;
       else Object.assign(c, unread(c.note, who, date, this.called(who)));
     }
+    for (const c of [...out]) if (c.action && !c.unread) {
+      const action = unasked(c.action, `${text} ${cards.filter((o) => c.replaces.includes(o.id)).map((o) => o.action).join(" ")}`);
+      if (action || !out.some((o) => o !== c && o.action)) Object.assign(c, { action }, action ? {} : asksSomething(text) ? unread(c.note, who, date, this.called(who)) : { kind: "private", replaces: [] });
+      else out.splice(out.indexOf(c), 1);
+    }
+    // "Do not talk about her shoulder" gives the reason away. The code takes it out: a model asked to do it adds things nobody said.
+    for (const c of out) if (c.action && !c.unread && hushed(c.action)) {
+      c.action = unhushed(c.action);
+      if (!c.action) Object.assign(c, { kind: "private", replaces: [] });
+    }
+    const known = [text, ...cards.map((c) => c.action)].join(" \n ");
+    for (const c of out) if (c.action && !c.unread) c.action = guessed(c.action, known, this.called(who));
     for (const c of out) if (c.action) c.action = once(notPinned(c.action, text));
     return out;
   }
@@ -141,7 +158,7 @@ export class School {
       if (old.child && named.length && !named.includes(old.child)) continue; // about somebody else
       const said = out.filter((c) => c.action && (!old.child || !c.child || c.child === old.child));
       // Nothing about safety disappears unless the news names that child and says something in its place.
-      if (!action) { if (said.length && (old.kind !== "safety" || (old.child && named.includes(old.child)))) said[0].replaces.push(old.id); continue; }
+      if (!action) { if (said.length && ends(text) && (old.kind !== "safety" || (old.child && named.includes(old.child)))) said[0].replaces.push(old.id); continue; }
       const { from, kind, child, days, activity, learnedBy, since } = old;
       out.push({ id: `${note}.${out.length}`, note, from, date, kind, child, days, activity, learnedBy, since, action: newPlace(writer(action, this.called(who)), old.action), replaces: [old.id] });
     }
@@ -187,7 +204,14 @@ export class School {
 
   /** A note no model could read when it was written is read again. */
   async readAgain(who, id) {
-    const held = await this.read(who), note = held.notes.find((n) => n.id === id);
+    const held = await this.read(who), note = held.notes.find((n) => n.id === id), lesson = held.lessons.find((l) => l.id === id && !l.closed);
+    if (lesson?.cards.some((c) => c.unread)) {
+      const next = newId("L"), cards = (await this.split(who, next, lesson.text, "", [], lesson.by)).map((c) => ({ ...c, since: lesson.date })), conv = await this.#conv(who, lesson.date);
+      if (cards.some((c) => c.unread)) return { read: false, lesson: true };
+      await this.#save(who, conv, "LESSON", lesson.text, { id: next, text: lesson.text, by: lesson.by, date: lesson.date, cards });
+      await this.#save(who, conv, "CLOSED", "read again", { of: id, yes: false, shared: [] });
+      return { read: true };
+    }
     if (!note || !held.cards.some((c) => c.note === id && c.unread)) return null;
     const next = newId(who[0].toUpperCase()), cards = await this.split(who, next, note.text, note.date, held.cards.filter((c) => c.note !== id));
     if (cards.some((c) => c.unread)) return { read: false };
@@ -200,7 +224,7 @@ export class School {
     const silent = [];
     const held = Object.fromEntries(await Promise.all(DESKS.map(async (w) => {
       try { return [w, await this.read(w)]; }
-      catch (e) { console.error("desk", w, e.message); silent.push(w); return [w, { gone: new Set(), cards: [], notes: [], asked: [], lessons: [] }]; }
+      catch (e) { console.error("desk", w, e.message); silent.push(w); return [w, { gone: new Set(), words: [], cards: [], notes: [], asked: [], lessons: [] }]; }
     })));
     if (silent.length === DESKS.length) throw new Error("no desk answered");
     const day = this.#decide(held, date);
@@ -214,7 +238,7 @@ export class School {
 
   /** The substitute's agent asks the three desks and writes one sheet. */
   async sheet(date) {
-    const { said: told, kept, away } = await this.#today(date), top = inOrder(told);
+    const { said: told, kept, away, held } = await this.#today(date), top = inOrder(told);
     const said = sayOnce([...top, ...told.filter((c) => !top.includes(c))], this.klass.children);
     const lines = inOrder(said);
     const lessons = said.filter((c) => c.kind === "useful" && c.learnedBy).slice(-3);
@@ -235,30 +259,33 @@ export class School {
       first: all.slice(0, Math.min(5, lines.length)), later: all.slice(Math.min(5, lines.length), lines.length), lessons: all.slice(lines.length, lines.length + lessons.length), more: all.slice(lines.length + lessons.length), kept: kept_by, away,
     };
     // A teacher at the door needs the sheet even when its trace cannot be saved. The next look tries again.
-    try { await this.#trace(date, sheet, all, kept); } catch (e) { console.error("trace", e.message); return { ...sheet, traced: false }; }
+    try { await this.#trace(date, sheet, all, kept, DESKS.flatMap((w) => held[w].words).filter((x) => !x.date || x.date === date).map((x) => x.at).sort().at(-1) || ""); } catch (e) { console.error("trace", e.message); return { ...sheet, traced: false }; }
     return { ...sheet, traced: true };
   }
 
   /** The decision trace: a turn at each desk that was asked, a turn at the substitute, and the sheet as an artifact. */
-  async #trace(date, sheet, all, kept) {
-    const print = JSON.stringify([all.map((l) => [l.id, l.text]), sheet.kept]);
-    if (this.shown.get(date) === print) return;
-    const seed = `${date}-${[...print].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36)}`;
+  async #trace(date, sheet, all, kept, last) {
+    const print = JSON.stringify([all.map((l) => [l.id, l.text, l.why]), kept.map((c) => c.id), sheet.away]);
+    if (this.shown.get(date)?.print === print) return;
+    // Meko writes one seed once. A sheet that is again as it was before is a new decision, so the last word's time is part of its seed, and so is a repeat.
+    const first = `${date}-${[...(print + last)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36)}`;
+    const times = this.seeds.get(first) || 0, seed = times ? `${first}-again${times}` : first, mark = `sheet ${seed}`, flat = (t) => t.replace(/\s+/g, " ");
     const total = kept.length;
     const mine = await this.#conv("substitute", date, `${this.klass.room}, ${date}, morning sheet`);
     await Promise.all([
       ...DESKS.map(async (w) => {
         const said = all.filter((l) => l.from === w), held = kept.filter((c) => c.from === w);
         await this.meko.turn(this.packs[w], w, await this.#conv(w, date), `${seed}-${w}`, `The substitute's agent asks: what does ${this.klass.room} need on ${sheet.day}?`,
-          said.map((l) => l.text).join("\n") || "Nothing for today.", `Said ${said.length}, kept ${held.length}.`, [...said, ...held].map((c) => `${c.id} | ${c.why}`).concat("end"));
+          said.map((l) => flat(l.text)).join("\n") || "Nothing for today.", `Said ${said.length}, kept ${held.length}.`, [...said, ...held].map((c) => `${c.id} | ${c.why}`).concat(mark, "end"));
       }),
       this.meko.turn(this.packs.substitute, "substitute", mine, seed, `What do I need to know before the first bell? ${sheet.day}, ${this.klass.room}`,
-        all.map((l) => `${l.n}. ${l.text}`).join("\n") || "Nothing special today.", `Safety is always said. ${total} kept with the people who hold them.`,
-        all.map((l) => `line ${l.n} | ${l.id} | ${l.from} | ${l.why} | ${l.memory}`).concat("end")),
+        all.map((l) => `${l.n}. ${flat(l.text)}`).join("\n") || "Nothing special today.", `Safety is always said. ${total} kept with the people who hold them.`,
+        all.map((l) => `line ${l.n} | ${l.id} | ${l.from} | ${l.why} | ${l.memory}`).concat(sheet.away.map((c) => `away ${c}`), mark, "end")),
       this.meko.tool("artifact_put", { datapack_id: this.packs.substitute, agent_id: "substitute", conversation_id: mine, filename: `morning-sheet-${date}.json`,
         content_type: "application/json", content_base64: btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(sheet)))) }),
     ]);
-    this.shown.set(date, print);
+    this.seeds.set(first, times + 1);
+    this.shown.set(date, { print, mark: this.meko.written?.(seed) ? "" : mark }); // the opening sheet was written with the class, under a mark of its own
   }
 
   /** "Why was I told this?", answered from the trace Meko kept, not from this program's memory. */
@@ -267,8 +294,8 @@ export class School {
     // The line is known by its card, so an older sheet's trace can never explain a newer line.
     const mine = (p) => p.startsWith(`line ${n} | ${card}`);
     let turn;
-    for (let tries = 0; tries < 8 && !turn; tries++) { // Meko Cloud shows a new turn a moment after it takes it
-      if (tries) await new Promise((r) => setTimeout(r, 1000));
+    for (let tries = 0; tries < 15 && !turn; tries++) { // Meko Cloud shows a new turn a moment after it takes it
+      if (tries) await new Promise((r) => setTimeout(r, this.wait));
       turn = (await this.meko.thread(pack, conversation)).filter((t) => (t.plan || []).some(mine)).pop();
     }
     const row = turn?.plan.find(mine);
@@ -285,10 +312,10 @@ export class School {
     const s = await this.sheet(date), now = [...s.first, ...s.later, ...s.lessons, ...s.more], all = ["substitute", ...DESKS];
     const at = Object.fromEntries(await Promise.all(all.map(async (w) => [w, await this.#conv(w, date)])));
     let out;
-    for (let tries = 0; tries < 8 && !out?.ready; tries++) { // Meko Cloud shows a new turn a moment after it takes it
-      if (tries) await new Promise((r) => setTimeout(r, 1000));
+    for (let tries = 0; tries < 15 && !out?.ready; tries++) { // Meko Cloud shows a new turn a moment after it takes it
+      if (tries) await new Promise((r) => setTimeout(r, this.wait));
       const read = await Promise.all(all.map(async (w) => [w, (await this.meko.thread(this.packs[w], at[w])).map((t) => ({ conversation: at[w], ...t }))]));
-      out = audit(Object.fromEntries(read), now, DESKS);
+      out = audit(Object.fromEntries(read), now, DESKS, this.shown.get(date)?.mark, this.heard.get(date));
     }
     return { date, day: s.day, room: s.room, substitute: s.substitute, read: new Date().toISOString(), ...out };
   }
@@ -321,9 +348,10 @@ export class School {
       out = { kind: "unknown", id, from: target, cards: [], text: `Nobody has told me. I have asked ${this.called(target)}.` };
     }
     // Meko learns from every conversation, so a question about a child is kept only when its answer is a card.
-    const keep = out.kind === "known" || (!names.length && !REASONS.test(text));
-    await this.meko.turn(this.packs.substitute, "substitute", await this.#conv("substitute", date), newId("t"),
-      keep ? text : "A question about a child, not kept here.", keep ? out.text : `Sent to ${this.called(out.from)}.`, `The answer is ${out.kind}.`, out.cards.map((i) => `from ${i}`).concat("end"));
+    const seed = newId("t"), keep = out.kind === "known" || (!names.length && !REASONS.test(text));
+    await this.meko.turn(this.packs.substitute, "substitute", await this.#conv("substitute", date), seed,
+      keep ? text : "A question about a child, not kept here.", keep ? out.text : `Sent to ${this.called(out.from)}.`, `The answer is ${out.kind}.`, out.cards.map((i) => `from ${i}`).concat(`question ${seed}`, "end"));
+    this.heard.set(date, `question ${seed}`);
     return out;
   }
 
@@ -411,6 +439,6 @@ export class School {
       cards: h.cards.filter((c) => c.note === n.id).map((c) => ({ text: c.action, kind: c.kind, state: state.get(c.id) || (c.kind === "absent" ? `${c.child} is away` : c.kind === "back" ? `${c.child} is here` : "") })) }));
     const passed = h.lessons.filter((l) => l.closed?.yes && !h.gone.has(l.id)).map((l) => ({ id: l.id, text: l.text, by: l.by, date: l.date, cards: l.cards.filter((c) => c.action && !c.unread).map((c) => c.action) }));
     return { who, name: this.klass.desks[who].name, notes, passed, asked: h.asked.filter((q) => !q.closed).map(({ id, text, date }) => ({ id, text, date })),
-      lessons: h.lessons.filter((l) => !l.closed).map((l) => ({ id: l.id, text: l.text, by: l.by, date: l.date, cards: l.cards.filter((c) => c.action && !c.unread).map((c) => c.action) })) };
+      lessons: h.lessons.filter((l) => !l.closed).map((l) => ({ id: l.id, unread: l.cards.some((c) => c.unread), text: l.text, by: l.by, date: l.date, cards: l.cards.filter((c) => c.action && !c.unread).map((c) => c.action) })) };
   }
 }

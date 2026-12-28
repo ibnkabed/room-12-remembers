@@ -23,3 +23,37 @@ test("a thing that moved is in one place on the sheet, even when the model leave
   assert.ok(!/red bag|hook/.test(said), said);
   assert.ok(/No nuts/.test(said) && /white box/.test(said) && /wherever the class goes/.test(said), said);
 });
+test("a note that asks for silence still gives its instruction, and the line says nothing of the silence", async () => {
+  const klass = { children: ["Ethan Cole"], desks: { nurse: { called: "the nurse" } } }, text = "Ethan Cole wet himself last week. Let him go to the toilet whenever he asks and don't discuss it in front of the others.";
+  const ask = async (system, input) => ("cards" in input || "existing_cards" in input ? { cards: [{ kind: "private", child: "", action: "", replaces: [] }] } : { action: "Let Ethan go to the toilet whenever he asks, and don't discuss it in front of the others.", safety: false });
+  const out = await new School({ klass, ask, meko: {}, packs: {} }).split("nurse", "n", text, "", []);
+  assert.deepEqual(out.map((c) => [c.kind, c.action]), [["useful", "Let Ethan go to the toilet whenever he asks."]]);
+});
+test("a lesson no model could read says so, and can be read again", async () => {
+  const klass = { children: ["Ethan Cole"], days: [{ date: "2027-01-11", substitute: "Maya" }], desks: { nurse: { called: "the nurse", name: "N" }, teacher: { called: "the teacher", name: "T" }, office: { called: "the office", name: "O" } }, activities: {} };
+  const rows = { nurse: [], teacher: [], office: [] }; let away = true;
+  const meko = { records: async (p) => [...rows[p]], conversation: async () => "c", remember: async (p, a, c, kind, w, fields) => { rows[p].push({ kind, fields, memory: "m" }); return {}; }, tool: async () => ({}) };
+  const ask = async () => { if (away) throw new Error("model away"); return { cards: [{ kind: "useful", child: "", action: "Clap twice and the class goes quiet.", replaces: [] }] }; };
+  const s = new School({ klass, ask, meko, packs: { nurse: "nurse", teacher: "teacher", office: "office" } });
+  const l = await s.learn("2027-01-11", "Clap twice and the class goes quiet.");
+  let d = await s.desk("teacher", "2027-01-11");
+  assert.deepEqual([d.lessons.length, d.lessons[0].unread, d.lessons[0].cards], [1, true, []]);
+  assert.deepEqual(await s.readAgain("teacher", l.id), { read: false, lesson: true });
+  away = false;
+  assert.deepEqual(await s.readAgain("teacher", l.id), { read: true });
+  d = await s.desk("teacher", "2027-01-11");
+  assert.deepEqual([d.lessons.length, d.lessons[0].unread, d.lessons[0].cards], [1, false, ["Clap twice and the class goes quiet."]]);
+});
+test("a rewrite that says something else is not passed on: the substitute is told to ring", async () => {
+  const klass = { children: ["Ethan Cole", "Jack Reyes"], desks: { teacher: { called: "the class teacher" } } }, text = "Ethan Cole and Jack Reyes do not sit together. Ethan is being assessed for ADHD.";
+  const ask = async (system, input) => ("must_not_say" in input ? { action: "If anybody else comes for Ethan, keep Ethan with you and ring the office." } : { cards: [{ kind: "safety", child: "", action: "Keep Ethan and Jack apart, he has ADHD.", replaces: [] }] });
+  const out = await new School({ klass, ask, meko: {}, packs: {} }).split("teacher", "n", text, "", []);
+  assert.equal(out.length, 1); assert.ok(out[0].unread); assert.ok(/Ring/.test(out[0].action));
+});
+test("a drill that takes the green sheet does not take the register away", async () => {
+  const klass = { children: ["Leo Marsh"], desks: { office: { called: "the office" } } }, news = "Fire drill at 10:15. Room 12 lines up at the north gate, take the green sheet.";
+  const ask = async (system, input) => ("older_instructions" in input ? { changed: input.older_instructions.map((o) => ({ number: o.number, text: "" })) } : { cards: [{ kind: "today", child: "", action: news, replaces: [] }] });
+  const old = { id: "a", note: "a", from: "office", kind: "useful", child: "", date: "", days: [], action: "Attendance must be submitted by 8:20 AM on the green sheet, sent down with two children.", replaces: [] };
+  const out = await new School({ klass, ask, meko: {}, packs: {} }).split("office", "n", news, "2027-01-11", [old]);
+  assert.deepEqual(out.flatMap((c) => c.replaces), []);
+});

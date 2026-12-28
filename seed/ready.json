@@ -15,16 +15,7 @@
   "Phones and numbers\nThe office is 100. The nurse is 114. For an emergency, ring 100 first and stay with the class."
  ],
  "picks": {},
- "turns": [
-  "2027-01-11-14biec0",
-  "2027-01-11-14biec0-office",
-  "2027-01-11-14biec0-nurse",
-  "2027-01-11-14biec0-teacher",
-  "2027-01-18-zhnn08",
-  "2027-01-18-zhnn08-teacher",
-  "2027-01-18-zhnn08-nurse",
-  "2027-01-18-zhnn08-office"
- ],
+ "turns": ["2027-01-11-kxv3lo","2027-01-11-kxv3lo-nurse","2027-01-11-kxv3lo-teacher","2027-01-11-kxv3lo-office","2027-01-18-avgl20","2027-01-18-avgl20-nurse","2027-01-18-avgl20-teacher","2027-01-18-avgl20-office"],
  "desks": {
   "nurse": [
    {

@@ -36,3 +36,8 @@ test("a trace Meko does not show yet is not called ready", () => {
   assert.equal(audit(threads(), [leo], DESKS).ready, false);
   assert.equal(audit({}, [leo], DESKS).ready, false);
 });
+test("a question Meko does not show yet is waited for", () => {
+  const t = threads(); assert.equal(audit(t, [leo, maths], DESKS, "", "question t1").ready, false);
+  t.substitute.push({ started_at: at("15"), input: "Where is the hall pass?", reasoning: "The answer is unknown.", plan: ["question t1", "end"] });
+  assert.equal(audit(t, [leo, maths], DESKS, "", "question t1").ready, true);
+});

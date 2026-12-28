@@ -4,7 +4,8 @@ import { REASONS } from "./rules.js";
 
 const byTime = (turns) => [...turns].sort((a, b) => (Date.parse(a.started_at) || 0) - (Date.parse(b.started_at) || 0));
 const rows = (turn) => (turn?.plan || []).filter((p) => p.includes(" | ")).map((p) => p.split(" | "));
-const isSheet = (t) => (t.plan || []).some((p) => p.startsWith("line ")) || /^What do I need to know before/.test(t.input || "");
+const isSheet = (t) => (t.plan || []).some((p) => p.startsWith("line ")) || (/^What do I need to know before the first bell\? /.test(t.input || "") && !/^The answer is /.test(t.reasoning || ""));
+const markOf = (t) => (t?.plan || []).find((p) => p.startsWith("sheet ")) || "", flat = (s) => s.replace(/\s+/g, " ");
 const whole = (words, n, total) => ({ words, n, total, ok: n === total });
 
 /** The sheet as its trace tells it. */
@@ -15,12 +16,13 @@ export function lines(turn) {
 /** A desk that did not answer has a line of its own on the sheet and nothing in its trace. */
 const silent = (l) => l.id.endsWith("-silent");
 
-/** threads: { nurse, teacher, office, substitute }, each a list of turns. now: the lines on the sheet at this moment, to know whether Meko shows them already. */
-export function audit(threads, now, desks) {
-  const mine = byTime(threads.substitute || []), sheets = mine.filter(isSheet), same = (t) => JSON.stringify(lines(t).map((l) => [l.id, l.text])) === JSON.stringify(now.map((l) => [l.id, l.text]));
+/** threads: { nurse, teacher, office, substitute }, each a list of turns. now: the lines on the sheet at this moment, mark: the name its turns carry, and heard: the last question, to know whether Meko shows them already. */
+export function audit(threads, now, desks, mark = "", heard = "") {
+  const mine = byTime(threads.substitute || []), sheets = mine.filter(isSheet), same = (t) => JSON.stringify(lines(t).map((l) => [l.id, l.text])) === JSON.stringify(now.map((l) => [l.id, flat(l.text)])) && (!mark || markOf(t) === mark);
   const turn = sheets.findLast(same) || sheets.at(-1), told = lines(turn);
   const turns = Object.fromEntries(desks.map((w) => {
-    const all = byTime(threads[w] || []), need = told.filter((l) => l.from === w && !silent(l)).map((l) => l.id);
+    const all = byTime(threads[w] || []), of = markOf(turn), need = told.filter((l) => l.from === w && !silent(l)).map((l) => l.id);
+    if (of) return [w, all.findLast((t) => markOf(t) === of)]; // four turns of one decision carry one mark
     return [w, all.findLast((t) => { const has = new Set(rows(t).map(([id]) => id)); return need.every((id) => has.has(id)); }) || all.at(-1)];
   }));
   const rule = new Map(desks.flatMap((w) => rows(turns[w]).map(([id, why]) => [`${w} ${id}`, why])));
@@ -36,7 +38,7 @@ export function audit(threads, now, desks) {
   }
   const used = [turn, ...desks.map((w) => turns[w])].filter(Boolean);
   return {
-    ready: Boolean(turn) && same(turn) && agree.length === spoken.length, lines: told, kept, asked, versions: versions.map(({ l, ...v }) => ({ ...v, lines: l.length })), decisions: told.length + kept.length + asked.length,
+    ready: Boolean(turn) && same(turn) && desks.every((w) => turns[w]) && (!heard || mine.some((t) => (t.plan || []).includes(heard))) && agree.length === spoken.length, lines: told, kept, asked, away: (turn?.plan || []).filter((p) => p.startsWith("away ")).map((p) => p.slice(5)), versions: versions.map(({ l, ...v }) => ({ ...v, lines: l.length })), decisions: told.length + kept.length + asked.length,
     checks: [
       whole("lines are also in the trace of the desk that said them, with the same rule", agree.length, spoken.length),
       whole("lines are free of the medical, family and legal words the program watches for", told.filter((l) => l.text && !REASONS.test(l.text)).length, told.length),

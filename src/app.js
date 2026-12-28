@@ -35,7 +35,7 @@ export function openApp({ meko, ask, packs, klass, version, fresh, picks }) {
         case "GET /api/sheet": return json(await school.sheet(date));
         case "GET /api/why": {
           const why = await school.why(date, Number(q.get("line")), /^[\w.-]{1,60}$/.test(q.get("card") || "") ? `${q.get("card")} | ` : "");
-          return why ? json(why) : bad("Meko has no trace for that line.", 404);
+          return why ? json(why) : bad("Meko does not show the trace of that line yet. Ask again in a moment.", 404);
         }
         case "GET /api/audit": return json(await school.audit(date));
         case "GET /api/asked": return json(await school.asked(date));
@@ -56,7 +56,7 @@ export function openApp({ meko, ask, packs, klass, version, fresh, picks }) {
         case "POST /api/again": {
           desk();
           const done = await school.readAgain(who, String(body.id || ""));
-          return !done ? bad("That note was already read.", 409) : done.read ? json(done) : bad("It still cannot be read safely. The substitute is told to ring you.", 503);
+          return !done ? bad("That note was already read.", 409) : done.read ? json(done) : bad(`It still cannot be read safely. ${done.lesson ? "Nothing is passed on yet." : "The substitute is told to ring you."}`, 503);
         }
         case "POST /api/review": {
           desk();

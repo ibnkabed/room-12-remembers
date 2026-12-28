@@ -44,6 +44,11 @@ check("it is on the sheet, without the reason", says(two, "Hannah", "coat") && s
 const mine = lines(two).find((l) => /coat/.test(l.text)), why2 = await see(me(`why?date=${MON}&line=${mine?.n}&card=${mine?.id}`));
 check(`its trace is there too (${why2.trace?.live ? "live" : "kept"})`, why2.from === "nurse" && why2.trace, why2);
 
+const away = await me("tell", { who: "office", text: "Owen Pike is absent today." }), without = await see(me(`audit?date=${MON}`));
+await me("back", { who: "office", id: away.id });
+const again = await see(me(`audit?date=${MON}`));
+check("a child away, then here after all: the report follows both", without.ready && without.away?.includes("Owen Pike") && again.ready && !again.away?.length && again.lines.length > without.lines.length, { without, again });
+
 const learned = await me("learn", { text: "Group B starts much faster when Hannah reads the first line aloud with them." });
 const desk = await me(`desk?who=${learned.waiting}&date=${MON}`), lesson = desk.lessons?.[0];
 // The nurse has just written a safety note about Hannah, so what touches Hannah is hers to approve.

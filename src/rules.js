@@ -17,8 +17,9 @@ const STAYS = /\b(do|does|don't|doesn't) (not )?need (this|to know|to do anythin
 
 /** A note that tells somebody to do or avoid something, and was not marked as staying. It may not vanish as private. */
 const ORDER = /\b(please|never|always|must|only|don't|do not|no|not|keep|let|ring|send|give|make sure|ask|sit|watch|avoid|needs? to|has to|have to|none|nothing|nobody|allerg\w*)\b/i;
-export const staysHere = (text) => STAYS.test(plain(text));
-export const asksSomething = (text) => !staysHere(text) && ORDER.test(plain(text));
+// "Do not discuss it" is about the reason. It neither makes the whole note private nor is an order for the classroom.
+export const staysHere = (text) => STAYS.test(plain(String(text || "").replace(new RegExp(NOT_SAID.source, "gi"), ". ")));
+export const asksSomething = (text) => !staysHere(text) && ORDER.test(plain(unhushed(text)));
 
 const EVENT = /\b((fire|evacuation|lockdown) drill|(field|school|class) trip|assembly|photo day)\b/i;
 
@@ -62,8 +63,9 @@ const ALONG = /\bwherever\b|\beverywhere\b|\b(?:goes?|comes?|take|takes|bring|br
 /** Orders in a note that no card carries at all: none of their words arrived, whatever the ending. */
 const TAKEN = /\b(?:goes|go|leaves?|collected|fetched|picked up)\b[^.,;!?]*?\b(?:with|by) (?:[a-z]+ ){0,3}?(?:(?:Mr|Mrs|Ms|Miss|Dr)\.? )?([A-Z][a-z]+)/g;
 const handedTo = (part) => [...part.matchAll(TAKEN)].filter((m) => !/\b(not|never|no|n't)\b/i.test(part.slice(0, m.index) + m[0])).map((m) => m[1]);
-export function untold(text, said, children) {
-  if (staysHere(text)) return [];
+export function untold(whole, said, children) {
+  if (staysHere(whole)) return [];
+  const text = unhushed(whole);
   const root = (w) => w.slice(0, 4), y = new Set([...words(said)].map(root));
   return text.split(/(?<=[.!?;])\s+|,?\s+and\s+(?=(?:it|they)\s+(?:goes?|comes?|stays?)\b)|,?\s+and\s+(?=(?:he |she |they )?(?:must|never|always|should|do not|does not|don't|doesn't|needs?|has to|have to)\b)/i).filter((part) => {
     if (ALONG.test(plain(part))) return !ALONG.test(plain(said)); // what must go with the class is worth nothing left behind
@@ -100,7 +102,7 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
     const roll = kind === "absent" || kind === "back"; // who is here today
     if (roll && (!child || !date)) continue;
     if (kind !== "private" && !roll && !action) kind = "private";
-    if (kind !== "safety" && !roll && STAYS.test(plain(text))) kind = "private";
+    if (kind !== "safety" && !roll && staysHere(text)) kind = "private";
     if (kind === "private" && cards.some((o) => o.kind === "private")) continue; // one note, one thing kept
     const silent = kind === "private" || roll;
     let replaces = silent ? [] : (c.replaces || []).map((r) => existing[r]).filter(Boolean);
@@ -221,6 +223,34 @@ export const silentDesk = (from, date, called) => ({
   ...unread(`${from}-silent`, from, date, called), id: `${from}-silent`, why: "this desk did not answer", memory: "",
   action: `${called[0].toUpperCase()}${called.slice(1)} could not be reached just now. Ring before the bell.`,
 });
+
+/** "Do not talk about her shoulder" tells the reader there is something about her shoulder. */
+const NOT_SAID = /[,;]?\s*(?:\b(?:and|but|so|please)\s+)*(?:\b(?:do not|don't|does not want|doesn't want|never|avoid|nobody (?:should|may)|no one (?:should|may))\b[^.!?;]*?\b(?:discuss(?:ing|ed)?|mention(?:ing|ed)?|(?:talk|speak)(?:ing|ed)? (?:[a-z]+ ){0,3}?about|bring(?:ing)? (?:[a-z]+ ){0,3}?up|comment(?:ing)? on|(?:tell|say|explain)\b[^.!?;]*?\bwhy)\b|\b(?:nobody|no one|others?)\b[^.!?;]*?\bneeds? to know\b|\bkeep (?:it|this|that) (?:private|quiet|secret|confidential|between)\b)([^.!?;]*)[.!?;]?/i;
+export const hushed = (action) => NOT_SAID.test(plain(action));
+/** The same line without it. What else the sentence orders stays; a line that said nothing more is empty. */
+export const unhushed = (action) => action.split(/(?<=[.!?;])\s+/).map((p) => {
+  const m = NOT_SAID.exec(p.replace(/[\u2018\u2019]/g, "'"));
+  if (!m) return p;
+  const front = p.slice(0, m.index).trim(), next = /\b(?:and|but|then|just)\s+((?:ring|call|send|tell|ask|pass|keep|let|stay|give|take|go)\b.*)$/i.exec(m[1])?.[1];
+  return [/^(if|when|should|whenever|for|with|about|as|since)\b[^,]*$/i.test(front) || front.split(/\s+/).length < 3 ? "" : `${front}.`, next ? `${next[0].toUpperCase()}${next.slice(1)}.` : ""].filter(Boolean).join(" ");
+}).filter(Boolean).join(" ");
+
+/** "If anybody else comes for Lily" is a model's own idea when the note says nothing of who collects her. */
+const COLLECT = /collect|pick(s|ed|ing)?[ -]?up|fetch|allowed|custody|court|\bcomes?\b|goes? home|hand(s|ed)? over|leaves? (with|only)|near (him|her|them)|taken? (home|away)/i;
+export const unasked = (action, note) => COLLECT.test(note) ? action : action.split(/(?<=[.!?])\s+/).filter((p) => !/\banybody else comes\b/i.test(p)).join(" ");
+
+/** A number to ring that nobody at the school wrote is a model's guess. known: the note and what the desk said before. */
+const RING = /\b(call|ring|phone|dial)(s|ing)?\b([^.!?;]*?)(?<![\d:.])\b(\d[\d ]*\d)\b(?![:.]\d| ?(?:am|pm|minutes?|times?|seconds?|children)\b)/gi;
+export const guessed = (action, known, called) => action.replace(RING, (all, verb, s = "", between, number) => {
+  const bare = (t) => t.replace(/\D+/g, "");
+  if ((String(known).match(/\d[\d ]*\d/g) || []).some((n) => bare(n) === bare(number)) || /\b(at|by|before|after|page|room)\s*$/i.test(between)) return all;
+  const whom = between.replace(/\s*\b(on|at|extension|ext|number|line|using|via)\b\s*$/i, "").replace(/\s*\b(on|at)\s*$/i, "").trim();
+  return `${verb}${s} ${whom || (/ambulance|emergency services|paramedic/i.test(known) ? "an ambulance" : called)}`;
+});
+
+/** News makes an instruction disappear only when it says something is over, elsewhere or otherwise. Two notes about one green sheet are both true. */
+const ENDS = /\b(no|not|never|nobody|none|cancel\w*|off|broken|broke|closed|away|gone|instead|stop\w*|finish\w*|over|lost|missing|moved?|chang\w*|new|now|without|absent|skip\w*|longer|out of|left|until|only)\b|n't\b/i;
+export const ends = (news) => ENDS.test(plain(news));
 
 /** Which cards are true on this date, and why each one is said, kept or left out. */
 export function decide(cards, date, activities) {
