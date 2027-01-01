@@ -1,7 +1,7 @@
 // What the third set of mornings showed, each mistake with its own test.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { decide, invented, noDose, pairOf, saysOf, staysHere, tidy, turned } from "../src/rules.js";
+import { broken, counted, decide, writer, invented, noDose, pairOf, saysOf, staysHere, tidy, turned } from "../src/rules.js";
 import { School } from "../src/school.js";
 
 const children = ["Freya Lindqvist", "Kofi Mensah", "Poppy Ashdown", "Amara Diallo", "Ibrahim Saleh", "Yara Haddad", "Mei Zhou", "Rosalind Kerr", "Abel Girma", "Oscar Penhale", "Jonah Fell", "Wesley Cho", "Silas Grove"];
@@ -93,4 +93,81 @@ test("two cards of one note that say the same are one line, and no number is los
   const said = (...a) => decide(a.map((x, i) => of(`n.${i}`, x)), "2027-02-05", []).said.length;
   assert.equal(said("In the garden, carry the orange case and ensure Jonah keeps his shoes on.", "In the garden the orange case goes with you, and Jonah Fell keeps his shoes on."), 1);
   assert.equal(said("Jonah carries the orange case at 10:15.", "Jonah carries the orange case to the garden and keeps his shoes on."), 2);
+});
+test("a child in both lines is not enough to end a line about the whole class", async () => {
+  const old = card("a", "teacher", "We line up at the painted fish. Kofi Mensah leads, Amara closes the door.");
+  const out = await split("teacher", "We bake rolls. Amara shapes the dough and stays away from the oven.", "2027-02-04", [old], { both: () => ({ both: false }), still: () => ({ wrong: [1, 2] }), cards: [{ kind: "today", child: "Amara Diallo", action: "Amara shapes the dough and stays away from the oven." }] });
+  assert.deepEqual(out.flatMap((c) => c.replaces), []);
+});
+test("two children may sit together, and the older line ends even with a second sentence and a model that says nothing", async () => {
+  const old = card("a", "teacher", "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.");
+  const other = card("b", "teacher", "Keep Wesley Cho and Jonah Fell apart.");
+  const out = await split("teacher", "Wesley and Silas have earned it: from now on they may sit together.", "", [old, other], { cards: [{ kind: "useful", child: "", action: "Let Wesley Cho and Silas Grove sit together. They have earned this." }] });
+  assert.deepEqual(out.map((c) => c.replaces), [["a"]]);
+  const because = card("a", "teacher", "Keep Wesley Cho and Silas Grove apart as they talk all day when sitting side by side.");
+  const again = await split("teacher", "From now on Wesley and Silas may sit together.", "", [because], { cards: [{ kind: "useful", child: "", action: "Wesley Cho and Silas Grove may sit together." }] });
+  assert.deepEqual(again.map((c) => c.replaces), [["a"]]);
+  const allow = await split("teacher", "From now on Wesley and Silas may sit together.", "", [because], { cards: [{ kind: "useful", child: "", action: "Allow Wesley Cho and Silas Grove to sit together as they have earned this privilege." }] });
+  assert.deepEqual(allow.map((c) => c.replaces), [["a"]]);
+  const same = await split("teacher", "Keep Wesley and Silas apart.", "", [old], { cards: [{ kind: "useful", child: "", action: "Keep Wesley Cho and Silas Grove apart." }] });
+  assert.deepEqual(same.flatMap((c) => c.replaces), []);
+});
+test("a word the news does not change is not swapped: the glue stays glue", async () => {
+  const old = card("a", "teacher", "Watch Oscar Penhale during art, he puts glue and crayons in his mouth.", { child: "Oscar Penhale" });
+  const swap = { update: () => ({ changed: [{ number: 1, text: "Watch Oscar Penhale during art, he puts paint and crayons in his mouth." }] }), cards: [{ kind: "today", child: "Oscar Penhale", action: "Oscar Penhale gets the small paint cups, not the big paint tubs." }] };
+  const text = "The big paint tubs are not for Oscar. He gets the small cups I filled.";
+  assert.deepEqual((await split("teacher", text, "2027-02-05", [old], swap)).flatMap((c) => c.replaces), []);
+  const ends = await split("teacher", text, "2027-02-05", [old], { ...swap, both: () => ({ both: false }) });
+  assert.deepEqual(ends.flatMap((c) => c.replaces), ["a"]);
+});
+test("a sentence that leans on one that is gone goes with it, and safety never does", async () => {
+  const books = (kind) => card("a", "teacher", "Library books must be returned on Wednesdays. Place them in the red crate.", { kind, child: kind === "safety" ? "Yara Haddad" : "" });
+  const news = { both: () => ({ both: false }), still: () => ({ wrong: [1] }) }, text = "The library is closed today. Yara's library books stay here until next week.";
+  const cards = [{ kind: "today", child: "Yara Haddad", action: "The library is closed today. Yara's library books stay here until next week." }];
+  const gone = await split("teacher", text, "2027-02-03", [books("useful")], { ...news, cards });
+  assert.ok(!gone.some((c) => /red crate/.test(c.action)));
+  assert.ok((await split("teacher", text, "2027-02-03", [books("safety")], { ...news, cards })).some((c) => /red crate/.test(c.action)));
+});
+test("what is still true comes after the sentence that says who it is about", async () => {
+  const old = card("a", "nurse", "Yara Haddad washes her hands with the soap in the white bottle. Never let her use the pink one.", { kind: "safety", child: "Yara Haddad" });
+  const [c] = await split("nurse", "Yara's soap is used up. Until I bring a new one she rinses with plain water only.", "", [old], { still: (i) => ({ wrong: i.older_sentences.filter((x) => /white bottle/.test(x.text)).map((x) => x.number) }), cards: [{ kind: "safety", child: "Yara Haddad", action: "Yara rinses her hands with plain water only until new soap arrives.", replaces: ["c1"] }] });
+  assert.match(c.action, /^Yara rinses .*pink one\.$/);
+});
+test("each number stays with the thing its own sentence counts", () => {
+  const text = "Two laptops are at the repair shop. 12 out, 12 back today.";
+  assert.equal(counted("12 laptops are at the repair shop. Only 12 laptops are available today.", text, children), "Two laptops are at the repair shop. Only 12 laptops are available today.");
+  for (const ok of ["Two laptops are at the repair shop.", "Collect 14 laptops from Room 9 at 9:20."]) assert.equal(counted(ok, text, children), ok);
+});
+test("a line that counts the same things is asked about alone when it was passed over", async () => {
+  const old = card("a", "teacher", "On Wednesdays collect 14 laptops from Room 9 and return them at the end of the day.", { days: ["Wednesday"] });
+  let asked = 0;
+  const out = await split("teacher", "Two laptops are at the repair shop. 12 out, 12 back today.", "2027-02-03", [old], { update: () => asked++ ? { changed: [{ number: 1, text: "On Wednesdays collect 12 laptops from Room 9 and return them at the end of the day." }] } : { changed: [] }, cards: [{ kind: "today", child: "", action: "Only 12 laptops are available for use today." }] });
+  assert.equal(asked, 2);
+  assert.ok(out.some((c) => c.replaces.includes("a") && /12 laptops from Room 9/.test(c.action)));
+});
+test("nobody is sent to a door that is broken, and a line about safety stays", async () => {
+  assert.deepEqual(broken("The main door is broken. Everybody uses the side entrance."), ["main door"]);
+  const line = (kind) => card("a", "office", "The side entrance is locked at 8:20. Latecomers must ring at the main door.", { kind });
+  const cards = [{ kind: "today", child: "", action: "Everybody uses the side entrance today, it stays open." }], text = "The main door is broken. Everybody uses the side entrance today, it stays open.";
+  const out = await split("office", text, "2027-02-11", [line("useful")], { cards });
+  assert.ok(out.some((c) => c.replaces.includes("a")) && !out.some((c) => /ring at the main door/.test(c.action)));
+  assert.deepEqual((await split("office", text, "2027-02-11", [line("safety")], { cards })).flatMap((c) => c.replaces), []);
+});
+test("the never at the end of a sentence is not lost with it", async () => {
+  const old = card("a", "nurse", "Yara Haddad must use the soap in the white bottle, never the pink one.", { child: "Yara Haddad" });
+  const [c] = await split("nurse", "Yara's soap is used up. Until I bring a new one she rinses her hands with plain water only.", "", [old], { still: (i) => ({ wrong: i.older_sentences.filter((x) => /white/.test(x.text)).map((x) => x.number) }), cards: [{ kind: "useful", child: "Yara Haddad", action: "Yara must not use the soap, she rinses with plain water only until new soap arrives.", replaces: ["c1"] }] });
+  assert.match(c.action, /Never the pink one\.$/);
+});
+test("soap that is used up is not asked for, her never stays, and another child's soap is not hers", async () => {
+  const line = (child, kind) => card("a", "nurse", `${child.split(" ")[0]} must use the soap in the white bottle, never the pink one.`, { child, kind });
+  const cards = [{ kind: "useful", child: "Yara Haddad", action: "Yara rinses with plain water only until more arrives." }], text = "Yara's soap is used up. Until I bring a new one she rinses with plain water only.";
+  for (const kind of ["useful", "safety"]) {
+    const out = await split("nurse", text, "", [line("Yara Haddad", kind)], { cards });
+    assert.ok(out.some((c) => c.replaces.includes("a")) && !out.some((c) => /white bottle/.test(c.action)) && out.some((c) => /pink one/.test(c.action)), kind);
+  }
+  assert.deepEqual((await split("nurse", text, "", [line("Mei Zhou", "useful")], { cards })).flatMap((c) => c.replaces), []);
+});
+test("the reader is told who I is", () => {
+  assert.equal(writer("He gets the small cups I filled.", "the class teacher"), "He gets the small cups the class teacher filled.");
+  assert.equal(writer("I will be in Room 6.", "the nurse"), "The nurse will be in Room 6.");
 });

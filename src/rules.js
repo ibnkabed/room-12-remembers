@@ -94,10 +94,33 @@ export const noDose = (action, known) => action.split(SENTENCE).map((p) => {
 /** News, as against one more thing that is always true. */
 export const isNews = (text, date) => Boolean(date) || /\b(now|new|any ?more|no longer|chang\w*|moved|instead|used up|broken|broke|cracked|until|today|stopped|gone|used to|here again|back)\b/i.test(text);
 
+const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+const counts = (t) => [...String(t).matchAll(/(?<![:.\d])\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+([a-z]{3,}s)\b/gi)].map((m) => ({ n: COUNT[m[1].toLowerCase()] ?? Number(m[1]), word: m[1], of: m[2].toLowerCase(), at: m.index }));
+/** "Two laptops are at the repair shop. 12 out" is not "12 laptops are at the repair shop": each number stays with the thing its own sentence counts. */
+export function counted(action, text, children) {
+  const notes = String(text).split(SENTENCE);
+  return action.split(SENTENCE).map((p) => {
+    const from = notes.map((n) => [shared(n, p, children), n]).sort((a, b) => b[0] - a[0])[0];
+    if (!from || from[0] < 3) return p;
+    for (const c of counts(p)) {
+      const told = counts(from[1]).filter((x) => x.of === c.of);
+      if (told.length === 1 && told[0].n !== c.n && !counts(from[1]).some((x) => x.n === c.n) && !new RegExp(`\\b${c.n}\\b`).test(from[1])) return p.slice(0, c.at) + told[0].word + p.slice(c.at + c.word.length);
+    }
+    return p;
+  }).join(" ");
+}
+/** Both lines count the same things and do not agree how many. */
+export const recounted = (newer, older) => counts(newer).some((a) => counts(older).some((b) => a.of === b.of && a.n !== b.n));
+
+/** What the note calls broken: a sentence that sends somebody there is wrong. */
+export function broken(text) {
+  return [...plain(text).matchAll(/\b(?:the|our|my|[a-z]+'s) ((?:[a-z]+ )?[a-z]+) (?:is|are) (?:broken|out of order|blocked|jammed|used up|all gone)\b/g)].map((m) => m[1]);
+}
+
 /** The sentences of an older instruction that the new one does not carry. */
 export function lostParts(older, newer, children) {
   const y = words(newer);
-  return older.split(SENTENCE).filter((part) => {
+  return older.split(SENTENCE).flatMap((p) => p.split(/(?<=,)\s+(?=(?:but |and )?never\b)/)).filter((part) => {
     const said = meaning(part, children);
     return said.length && said.filter((w) => y.has(w)).length < Math.min(2, said.length);
   });
@@ -242,7 +265,8 @@ export function putRight(older, action, { stale }) {
 }
 
 /** "Me" is nobody to the reader. */
-export const writer = (action, called) => action.replace(/\bmy\b/gi, `${called}'s`).replace(/\bme\b/gi, called);
+export const writer = (action, called) => action.replace(/\bmy\b/gi, `${called}'s`).replace(/\bme\b/gi, called)
+  .replace(/(^|[.!?]\s+)?\bI (?=(?:[a-z]+ed|will|can|may|must|put|left|made|brought)\b)/g, (m, start) => start === undefined ? `${called} ` : `${start}${called[0].toUpperCase()}${called.slice(1)} `);
 
 /** "He" helps nobody who has not met him. */
 export const named = (action, child) => child && !action.includes(child.split(" ")[0]) ? `${child}: ${action}` : action;
@@ -346,9 +370,14 @@ export const inOrder = (said) => {
   return said.filter((c) => c.kind === "safety" || c.kind === "today" || due(c)).sort((a, b) => rank(a) - rank(b));
 };
 
-const APART = new Set("may now talk sit sits sitting let next near beside together apart separate separated seat seated seats table tables does do not don't never each other keep".split(" "));
+const APART = new Set("may now can allow allowed please again always talk sit sits sitting let next near beside together apart separate separated seat seated seats table tables does do not don't never each other keep".split(" "));
 /** The two children a line is about when it says nothing but how they sit. */
 export const pairOf = (action, children) => { const names = childrenIn(action, children); return names.length > 1 && meaning(action, children).every((w) => APART.has(w)) ? names.join() : ""; };
+/** One line keeps two children apart and the other lets them sit together, or the other way round. Each may say something else beside it. */
+export function turnedPair(newer, older, children) {
+  const of = (action) => action.split(SENTENCE).map((p) => p.split(/,|\b(?:as|because|since|when|so that)\b/)[0]).map((p) => [pairOf(p, children), /\b(not|never|apart|separate)\b|n't\b/i.test(plain(p))]).filter(([names]) => names);
+  return of(newer).some(([names, apart]) => of(older).some(([n, a]) => n === names && a !== apart));
+}
 /**
  * A sheet says each thing once. cards: in the order they will be read; the first to say it keeps it.
  * Taken out: a sentence about one child that an earlier line already says word for word, and a second card of the same note that only keeps the same two children apart again.

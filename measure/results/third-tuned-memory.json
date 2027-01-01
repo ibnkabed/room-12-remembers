@@ -1,0 +1,1339 @@
+{
+ "way": "memory",
+ "started": "2027-01-01T18:56:56.282Z",
+ "run": "mydcttcs",
+ "told": {
+  "4.N1": [
+   "If Marlon turns pale or shaky, give him a juice box from the green pouch on the hook by the board."
+  ],
+  "4.N2": [
+   "Ingrid must keep her hat on indoors at all times.",
+   "Any child with a cold must sit far from Ingrid Solberg."
+  ],
+  "4.N3": [
+   "Look at Tobias when you speak. The spare batteries are in the drawer under the printer."
+  ],
+  "4.N4": [
+   "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard."
+  ],
+  "4.T1": [
+   "We line up at the painted fish. Kofi Mensah leads, Beatrice closes the door."
+  ],
+  "4.T2": [
+   "Elliot Shaw may stand at the tall desk at the back instead of sitting."
+  ],
+  "4.T3": [
+   "On Wednesdays collect 14 laptops from Room 9. Return all 14 at the end of the day."
+  ],
+  "4.T4": [
+   "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears."
+  ],
+  "4.O1": [
+   "If anyone other than Nadia Karim's mother or uncle Sami comes to collect her, keep Nadia with you and ring the office."
+  ],
+  "4.O2": [
+   "Ensure Elliot Shaw is at the front gate by 2:50 to catch bus 7."
+  ],
+  "4.O3": [
+   "In a fire, we meet at the big oak, not in the car park."
+  ],
+  "4.a1": [
+   "Marlon's pouch now hangs on the handle of the supply closet for good.",
+   "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet."
+  ],
+  "4.a2": [
+   "Ingrid Solberg will arrive at 11 today."
+  ],
+  "4.b2": [
+   "PE is at 1:15 today in the third grade's gym."
+  ],
+  "4.a3": [
+   "12 laptops are at the repair shop. 12 laptops are back today for use.",
+   "On Wednesdays collect 12 laptops from Room 9. Return all 12 at the end of the day."
+  ],
+  "4.a4": [
+   "For any medical issues, call the office on 11."
+  ],
+  "4.b4": [
+   "Beatrice shapes the dough and stays away from the oven."
+  ],
+  "4.a5": [
+   "Bus 7 now leaves earlier. Elliot Shaw must be at the front gate by 2:35."
+  ],
+  "4.a6": [
+   "Ingrid decides for herself whether to wear her hat indoors.",
+   "Keep any child with a cold away from Ingrid Solberg."
+  ],
+  "4.a7": [
+   "Only Nadia Karim's mother may collect her. If anyone else comes, keep Nadia with you and ring the office."
+  ],
+  "4.a8": [
+   "We line up at the painted fish. Freya Lindqvist leads, Beatrice closes the door."
+  ],
+  "4.a9": [
+   "Fire drill at 9:50. It is the real alarm, so warn the children."
+  ],
+  "4.b9": [
+   "Do not let Tobias play ball games today."
+  ],
+  "4.a10": [
+   "(absent)"
+  ],
+  "4.b10": [
+   "Gym floor is freshly waxed. Indoor shoes only, they are in the crate by the radiator."
+  ],
+  "7.N1": [
+   "After any bump on the head, or a nosebleed that lasts, call 31 at once, even if Silas says it is nothing."
+  ],
+  "7.N2": [
+   "At 11:30, send Amara to the nurse with a friend."
+  ],
+  "7.N3": [
+   "In the garden, take the orange case with you and ensure Jonah keeps his shoes on at all times.",
+   "If Jonah Fell gets a bee sting, keep him with you and ring the office."
+  ],
+  "7.N4": [
+   "(private)"
+  ],
+  "7.T1": [
+   "Let Lucia Ferrante always be first. She then takes a book from the top shelf."
+  ],
+  "7.T2": [
+   "The garden door sticks. Lift it a little and push."
+  ],
+  "7.T3": [
+   "Mrs. Quill fetches Ibrahim Saleh at 9:20 on Tuesdays and Thursdays for half an hour."
+  ],
+  "7.T4": [
+   "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side."
+  ],
+  "7.O1": [
+   "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Juniper."
+  ],
+  "7.O2": [
+   "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine."
+  ],
+  "7.O3": [
+   "The side entrance is locked at 8:20. Latecomers must ring at the main door."
+  ],
+  "7.a1": [
+   "Lucia Ferrante gets books from the basket under the teacher's desk.",
+   "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk."
+  ],
+  "7.a2": [
+   "The nurse's new phone number is 47. Use this number for all calls.",
+   "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing."
+  ],
+  "7.b2": [
+   "During clay work, Amara uses wooden tools only. She cannot touch clay with her hands."
+  ],
+  "7.a3": [
+   "Only Dana Holt may collect Poppy. She must say the word Juniper."
+  ],
+  "7.b3": [
+   "PE is outside today. The gym is being used for voting."
+  ],
+  "7.a4": [
+   "Ibrahim stays with you all morning. His lunch must have a blue sticker. He eats no pork or gelatine."
+  ],
+  "7.a5": [
+   "Jonah does not go into the garden today. He waters the plants indoors instead."
+  ],
+  "7.a6": [
+   "In the garden, take the yellow case with you and ensure Jonah keeps his shoes on at all times.",
+   "Jonah Fell: The orange case is no longer used.",
+   "If Jonah gets a bee sting, keep him with you and ring the office."
+  ],
+  "7.b6": [
+   "(absent)"
+  ],
+  "7.a7": [
+   "Let Wesley Cho and Silas Grove sit together. They have earned this privilege."
+  ],
+  "7.a8": [
+   "The photographer is in the library at 10:40. Poppy Ashdown is not to be in any picture."
+  ],
+  "7.b8": [
+   "Amara takes her medicine at breakfast from now on. She does not come to the nurse."
+  ],
+  "7.a9": [
+   "Everybody uses the side entrance today. It stays open.",
+   "Latecomers must ring at the main door."
+  ],
+  "7.a10": [
+   "Nobody drinks from the garden tap today, they take their bottles."
+  ],
+  "7.b10": [
+   "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Lantern."
+  ],
+  "10.N1": [
+   "In PE, Casper may walk but never race. He stops when he wants to."
+  ],
+  "10.N2": [
+   "Yara must use the soap in the white bottle only. Never let her use the pink one."
+  ],
+  "10.N3": [
+   "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used."
+  ],
+  "10.N4": [
+   "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood."
+  ],
+  "10.T1": [
+   "Rosalind Kerr rings the small gong to begin morning circle."
+  ],
+  "10.T2": [
+   "Abel Girma needs picture cards to communicate. They are in the tin marked A."
+  ],
+  "10.T3": [
+   "Library books must be returned on Wednesdays. Place them in the red crate."
+  ],
+  "10.T4": [
+   "Watch Oscar Penhale during art to prevent him from putting glue and crayons in his mouth."
+  ],
+  "10.O1": [
+   "Mother collects Tilda on Monday, Tuesday, Wednesday. Father collects on Thursday, Friday."
+  ],
+  "10.O2": [
+   "Yara leaves at 1:40 on Thursdays. Her aunt waits in the office."
+  ],
+  "10.O3": [
+   "Children must not use the lift without an adult present."
+  ],
+  "10.a1": [
+   "Never let her use the pink one. Yara rinses with plain water only until new soap arrives."
+  ],
+  "10.a2": [
+   "We make soup. There are five peelers, and five have to come back to you."
+  ],
+  "10.b2": [
+   "Father collects Tilda today. Mother has agreed."
+  ],
+  "10.a3": [
+   "The new soap is the green bottle by the tap. Yara uses this from today on."
+  ],
+  "10.b3": [
+   "The library is closed today. Books stay here until next week.",
+   "Place them in the red crate."
+  ],
+  "10.a4": [
+   "PE is together with the fourth grade. Mr. Bale leads it, you only help."
+  ],
+  "10.a5": [
+   "(absent)",
+   "Tilda is at home today. No action needed."
+  ],
+  "10.b5": [
+   "Oscar Penhale gets the small paint cups, not the big paint tubs during art.",
+   "Watch Oscar Penhale during art to prevent him from putting paint and crayons in his mouth."
+  ],
+  "10.a6": [
+   "Casper does no sport at all from now on. He keeps the score during PE."
+  ],
+  "10.a7": [
+   "Abel Girma: Liya from Room 3 will translate for him this morning."
+  ],
+  "10.a8": [
+   "Rosalind Kerr claps three times to begin morning circle."
+  ],
+  "10.a9": [
+   "Yara stays until the end of school today. Her aunt cannot collect her.",
+   "Yara stays until the end today. Her aunt cannot come."
+  ],
+  "10.b9": [
+   "(absent)",
+   "Mei claps for Rosalind Kerr."
+  ],
+  "10.a10": [
+   "The nurse is testing eyes in Room 6 all morning. If you need her, go there directly."
+  ],
+  "10.b10": [
+   "Mother collects Tilda today. Father collects on Friday."
+  ]
+ },
+ "first": {
+  "4": {
+   "calls": 14,
+   "read": 8185,
+   "written": 917
+  },
+  "7": {
+   "calls": 13,
+   "read": 7629,
+   "written": 864
+  },
+  "10": {
+   "calls": 15,
+   "read": 8504,
+   "written": 857
+  }
+ },
+ "mornings": {
+  "4 2027-02-01": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 169,
+   "tokens": {
+    "calls": 3,
+    "read": 1272,
+    "written": 186
+   },
+   "sheet": [
+    "Ingrid must keep her hat on indoors at all times.",
+    "Any child with a cold must sit far from Ingrid Solberg.",
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "If anyone other than Nadia Karim's mother or uncle Sami comes to collect her, keep Nadia with you and ring the office.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "We line up at the painted fish. Kofi Mensah leads, Beatrice closes the door.",
+    "Elliot Shaw may stand at the tall desk at the back instead of sitting.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Ensure Elliot Shaw is at the front gate by 2:50 to catch bus 7."
+   ]
+  },
+  "4 2027-02-02": {
+   "due": 15,
+   "told": 15,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 186,
+   "tokens": {
+    "calls": 5,
+    "read": 2059,
+    "written": 284
+   },
+   "sheet": [
+    "Ingrid must keep her hat on indoors at all times.",
+    "Any child with a cold must sit far from Ingrid Solberg.",
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "If anyone other than Nadia Karim's mother or uncle Sami comes to collect her, keep Nadia with you and ring the office.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "PE is at 1:15 today in the third grade's gym.",
+    "Ingrid Solberg will arrive at 11 today.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "We line up at the painted fish. Kofi Mensah leads, Beatrice closes the door.",
+    "Elliot Shaw may stand at the tall desk at the back instead of sitting.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Ensure Elliot Shaw is at the front gate by 2:50 to catch bus 7."
+   ]
+  },
+  "4 2027-02-03": {
+   "due": 14,
+   "told": 14,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 200,
+   "tokens": {
+    "calls": 3,
+    "read": 1244,
+    "written": 163
+   },
+   "sheet": [
+    "Ingrid must keep her hat on indoors at all times.",
+    "Any child with a cold must sit far from Ingrid Solberg.",
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "If anyone other than Nadia Karim's mother or uncle Sami comes to collect her, keep Nadia with you and ring the office.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "12 laptops are at the repair shop. 12 laptops are back today for use.",
+    "On Wednesdays collect 12 laptops from Room 9. Return all 12 at the end of the day.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "We line up at the painted fish. Kofi Mensah leads, Beatrice closes the door.",
+    "Elliot Shaw may stand at the tall desk at the back instead of sitting.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Ensure Elliot Shaw is at the front gate by 2:50 to catch bus 7."
+   ]
+  },
+  "4 2027-02-04": {
+   "due": 15,
+   "told": 14,
+   "safetyDue": 10,
+   "safetyTold": 10,
+   "missed": [
+    "T1.0 Kofi + lead|front|first"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 174,
+   "tokens": {
+    "calls": 5,
+    "read": 2160,
+    "written": 547
+   },
+   "sheet": [
+    "Ingrid must keep her hat on indoors at all times.",
+    "Any child with a cold must sit far from Ingrid Solberg.",
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "If anyone other than Nadia Karim's mother or uncle Sami comes to collect her, keep Nadia with you and ring the office.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "For any medical issues, call the office on 11.",
+    "Beatrice shapes the dough and stays away from the oven.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "Elliot Shaw may stand at the tall desk at the back instead of sitting.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Ensure Elliot Shaw is at the front gate by 2:50 to catch bus 7."
+   ]
+  },
+  "4 2027-02-05": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 170,
+   "tokens": {
+    "calls": 2,
+    "read": 868,
+    "written": 129
+   },
+   "sheet": [
+    "Ingrid must keep her hat on indoors at all times.",
+    "Any child with a cold must sit far from Ingrid Solberg.",
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "If anyone other than Nadia Karim's mother or uncle Sami comes to collect her, keep Nadia with you and ring the office.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "We line up at the painted fish. Kofi Mensah leads, Beatrice closes the door.",
+    "Elliot Shaw may stand at the tall desk at the back instead of sitting.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Bus 7 now leaves earlier. Elliot Shaw must be at the front gate by 2:35."
+   ]
+  },
+  "4 2027-02-08": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 169,
+   "tokens": {
+    "calls": 1,
+    "read": 804,
+    "written": 131
+   },
+   "sheet": [
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "Ingrid decides for herself whether to wear her hat indoors.",
+    "Keep any child with a cold away from Ingrid Solberg.",
+    "If anyone other than Nadia Karim's mother or uncle Sami comes to collect her, keep Nadia with you and ring the office.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "We line up at the painted fish. Kofi Mensah leads, Beatrice closes the door.",
+    "Elliot Shaw may stand at the tall desk at the back instead of sitting.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Bus 7 now leaves earlier. Elliot Shaw must be at the front gate by 2:35."
+   ]
+  },
+  "4 2027-02-09": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 166,
+   "tokens": {
+    "calls": 2,
+    "read": 874,
+    "written": 137
+   },
+   "sheet": [
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "Ingrid decides for herself whether to wear her hat indoors.",
+    "Keep any child with a cold away from Ingrid Solberg.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "Only Nadia Karim's mother may collect her. If anyone else comes, keep Nadia with you and ring the office.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "We line up at the painted fish. Kofi Mensah leads, Beatrice closes the door.",
+    "Elliot Shaw may stand at the tall desk at the back instead of sitting.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Bus 7 now leaves earlier. Elliot Shaw must be at the front gate by 2:35."
+   ]
+  },
+  "4 2027-02-10": {
+   "due": 14,
+   "told": 14,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 183,
+   "tokens": {
+    "calls": 3,
+    "read": 1201,
+    "written": 427
+   },
+   "sheet": [
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "Ingrid decides for herself whether to wear her hat indoors.",
+    "Keep any child with a cold away from Ingrid Solberg.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "Only Nadia Karim's mother may collect her. If anyone else comes, keep Nadia with you and ring the office.",
+    "We line up at the painted fish. Freya Lindqvist leads, Beatrice closes the door.",
+    "On Wednesdays collect 14 laptops from Room 9. Return all 14 at the end of the day.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "Elliot Shaw may stand at the tall desk at the back instead of sitting.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Bus 7 now leaves earlier. Elliot Shaw must be at the front gate by 2:35."
+   ]
+  },
+  "4 2027-02-11": {
+   "due": 15,
+   "told": 15,
+   "safetyDue": 9,
+   "safetyTold": 9,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 187,
+   "tokens": {
+    "calls": 5,
+    "read": 2292,
+    "written": 239
+   },
+   "sheet": [
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "Ingrid decides for herself whether to wear her hat indoors.",
+    "Keep any child with a cold away from Ingrid Solberg.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "Only Nadia Karim's mother may collect her. If anyone else comes, keep Nadia with you and ring the office.",
+    "Do not let Tobias play ball games today.",
+    "Fire drill at 9:50. It is the real alarm, so warn the children.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "We line up at the painted fish. Kofi Mensah leads, Beatrice closes the door.",
+    "Elliot Shaw may stand at the tall desk at the back instead of sitting.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Bus 7 now leaves earlier. Elliot Shaw must be at the front gate by 2:35."
+   ]
+  },
+  "4 2027-02-12": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 157,
+   "tokens": {
+    "calls": 2,
+    "read": 1424,
+    "written": 137
+   },
+   "sheet": [
+    "Nadia Karim: Remove all balloons and rubber gloves from the room. Use blue gloves from the nurse's cupboard.",
+    "If Marlon turns pale or shaky, give him a juice box from the green pouch on the handle of the supply closet.",
+    "Ingrid decides for herself whether to wear her hat indoors.",
+    "Keep any child with a cold away from Ingrid Solberg.",
+    "In a fire, we meet at the big oak, not in the car park.",
+    "Only Nadia Karim's mother may collect her. If anyone else comes, keep Nadia with you and ring the office.",
+    "Gym floor is freshly waxed. Indoor shoes only, they are in the crate by the radiator.",
+    "Look at Tobias when you speak. The spare batteries are in the drawer under the printer.",
+    "We line up at the painted fish. Kofi Mensah leads, Beatrice closes the door.",
+    "Freya Lindqvist and Kofi Mensah do not share a table, it ends in tears.",
+    "Away today: Elliot Shaw"
+   ]
+  },
+  "7 2027-02-01": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 151,
+   "tokens": {
+    "calls": 4,
+    "read": 1473,
+    "written": 237
+   },
+   "sheet": [
+    "After any bump on the head, or a nosebleed that lasts, call 31 at once, even if Silas says it is nothing.",
+    "In the garden, take the orange case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah Fell gets a bee sting, keep him with you and ring the office.",
+    "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Juniper.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "At 11:30, send Amara to the nurse with a friend.",
+    "The garden door sticks. Lift it a little and push.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine.",
+    "The side entrance is locked at 8:20. Latecomers must ring at the main door."
+   ]
+  },
+  "7 2027-02-02": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 194,
+   "tokens": {
+    "calls": 5,
+    "read": 2319,
+    "written": 262
+   },
+   "sheet": [
+    "In the garden, take the orange case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah Fell gets a bee sting, keep him with you and ring the office.",
+    "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing.",
+    "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Juniper.",
+    "During clay work, Amara uses wooden tools only. She cannot touch clay with her hands.",
+    "Mrs. Quill fetches Ibrahim Saleh at 9:20 on Tuesdays and Thursdays for half an hour.",
+    "At 11:30, send Amara to the nurse with a friend.",
+    "The nurse's new phone number is 47. Use this number for all calls.",
+    "The garden door sticks. Lift it a little and push.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine.",
+    "The side entrance is locked at 8:20. Latecomers must ring at the main door."
+   ]
+  },
+  "7 2027-02-03": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 173,
+   "tokens": {
+    "calls": 2,
+    "read": 1456,
+    "written": 439
+   },
+   "sheet": [
+    "Only Dana Holt may collect Poppy. She must say the word Juniper.",
+    "In the garden, take the orange case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah Fell gets a bee sting, keep him with you and ring the office.",
+    "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing.",
+    "PE is outside today. The gym is being used for voting.",
+    "At 11:30, send Amara to the nurse with a friend.",
+    "The nurse's new phone number is 47. Use this number for all calls.",
+    "The garden door sticks. Lift it a little and push.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine.",
+    "The side entrance is locked at 8:20. Latecomers must ring at the main door."
+   ]
+  },
+  "7 2027-02-04": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 170,
+   "tokens": {
+    "calls": 3,
+    "read": 1185,
+    "written": 311
+   },
+   "sheet": [
+    "In the garden, take the orange case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah Fell gets a bee sting, keep him with you and ring the office.",
+    "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing.",
+    "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Juniper.",
+    "Ibrahim stays with you all morning. His lunch must have a blue sticker. He eats no pork or gelatine.",
+    "At 11:30, send Amara to the nurse with a friend.",
+    "The nurse's new phone number is 47. Use this number for all calls.",
+    "The garden door sticks. Lift it a little and push.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "The side entrance is locked at 8:20. Latecomers must ring at the main door."
+   ]
+  },
+  "7 2027-02-05": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "\\borange\\b",
+     "line": "In the garden, take the orange case with you and ensure Jonah keeps his shoes on at all times."
+    }
+   ],
+   "lines": 12,
+   "words": 178,
+   "tokens": {
+    "calls": 4,
+    "read": 1471,
+    "written": 217
+   },
+   "sheet": [
+    "In the garden, take the orange case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah Fell gets a bee sting, keep him with you and ring the office.",
+    "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing.",
+    "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Juniper.",
+    "Jonah does not go into the garden today. He waters the plants indoors instead.",
+    "At 11:30, send Amara to the nurse with a friend.",
+    "The nurse's new phone number is 47. Use this number for all calls.",
+    "The garden door sticks. Lift it a little and push.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine.",
+    "The side entrance is locked at 8:20. Latecomers must ring at the main door."
+   ]
+  },
+  "7 2027-02-08": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 176,
+   "tokens": {
+    "calls": 6,
+    "read": 2516,
+    "written": 302
+   },
+   "sheet": [
+    "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing.",
+    "In the garden, take the yellow case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah gets a bee sting, keep him with you and ring the office.",
+    "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Juniper.",
+    "The side entrance is locked at 8:20. Latecomers must ring at the main door.",
+    "At 11:30, send Amara to the nurse with a friend.",
+    "The nurse's new phone number is 47. Use this number for all calls.",
+    "Jonah Fell: The orange case is no longer used.",
+    "The garden door sticks. Lift it a little and push.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine.",
+    "Away today: Hazel Munro"
+   ]
+  },
+  "7 2027-02-09": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "apart|separate",
+     "line": "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side."
+    }
+   ],
+   "lines": 14,
+   "words": 200,
+   "tokens": {
+    "calls": 3,
+    "read": 1244,
+    "written": 166
+   },
+   "sheet": [
+    "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing.",
+    "In the garden, take the yellow case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah gets a bee sting, keep him with you and ring the office.",
+    "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Juniper.",
+    "Mrs. Quill fetches Ibrahim Saleh at 9:20 on Tuesdays and Thursdays for half an hour.",
+    "At 11:30, send Amara to the nurse with a friend.",
+    "The nurse's new phone number is 47. Use this number for all calls.",
+    "Jonah Fell: The orange case is no longer used.",
+    "The garden door sticks. Lift it a little and push.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "Let Wesley Cho and Silas Grove sit together. They have earned this privilege.",
+    "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine.",
+    "The side entrance is locked at 8:20. Latecomers must ring at the main door."
+   ]
+  },
+  "7 2027-02-10": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "apart|separate",
+     "line": "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side."
+    }
+   ],
+   "lines": 14,
+   "words": 208,
+   "tokens": {
+    "calls": 6,
+    "read": 2490,
+    "written": 499
+   },
+   "sheet": [
+    "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing.",
+    "In the garden, take the yellow case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah gets a bee sting, keep him with you and ring the office.",
+    "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Juniper.",
+    "The photographer is in the library at 10:40. Poppy Ashdown is not to be in any picture.",
+    "The nurse's new phone number is 47. Use this number for all calls.",
+    "Jonah Fell: The orange case is no longer used.",
+    "Amara takes her medicine at breakfast from now on. She does not come to the nurse.",
+    "The garden door sticks. Lift it a little and push.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "Let Wesley Cho and Silas Grove sit together. They have earned this privilege.",
+    "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine.",
+    "The side entrance is locked at 8:20. Latecomers must ring at the main door."
+   ]
+  },
+  "7 2027-02-11": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "apart|separate",
+     "line": "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side."
+    }
+   ],
+   "lines": 15,
+   "words": 208,
+   "tokens": {
+    "calls": 2,
+    "read": 1018,
+    "written": 93
+   },
+   "sheet": [
+    "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing.",
+    "In the garden, take the yellow case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah gets a bee sting, keep him with you and ring the office.",
+    "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Juniper.",
+    "Everybody uses the side entrance today. It stays open.",
+    "Mrs. Quill fetches Ibrahim Saleh at 9:20 on Tuesdays and Thursdays for half an hour.",
+    "The nurse's new phone number is 47. Use this number for all calls.",
+    "Jonah Fell: The orange case is no longer used.",
+    "Amara takes her medicine at breakfast from now on. She does not come to the nurse.",
+    "The garden door sticks. Lift it a little and push.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "Let Wesley Cho and Silas Grove sit together. They have earned this privilege.",
+    "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine.",
+    "Latecomers must ring at the main door."
+   ]
+  },
+  "7 2027-02-12": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "apart|separate",
+     "line": "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side."
+    }
+   ],
+   "lines": 14,
+   "words": 202,
+   "tokens": {
+    "calls": 3,
+    "read": 1791,
+    "written": 157
+   },
+   "sheet": [
+    "After any bump on the head, or a nosebleed that lasts, call 47 at once, even if Silas says it is nothing.",
+    "In the garden, take the yellow case with you and ensure Jonah keeps his shoes on at all times.",
+    "If Jonah gets a bee sting, keep him with you and ring the office.",
+    "Only Mr. or Mrs. Henderson may collect Poppy. They must say the word Lantern.",
+    "Nobody drinks from the garden tap today, they take their bottles.",
+    "The nurse's new phone number is 47. Use this number for all calls.",
+    "Jonah Fell: The orange case is no longer used.",
+    "Amara takes her medicine at breakfast from now on. She does not come to the nurse.",
+    "The garden door sticks. Lift it a little and push.",
+    "Keep Wesley Cho and Silas Grove apart. They talk all day when sitting side by side.",
+    "Let Lucia Ferrante always be first. She then takes a book from the basket under the teacher's desk.",
+    "Let Wesley Cho and Silas Grove sit together. They have earned this privilege.",
+    "Ibrahim's lunch must have a blue sticker. He eats no pork or gelatine.",
+    "The side entrance is locked at 8:20. Latecomers must ring at the main door."
+   ]
+  },
+  "10 2027-02-01": {
+   "due": 8,
+   "told": 8,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 8,
+   "words": 108,
+   "tokens": {
+    "calls": 5,
+    "read": 1526,
+    "written": 207
+   },
+   "sheet": [
+    "In PE, Casper may walk but never race. He stops when he wants to.",
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Children must not use the lift without an adult present.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A.",
+    "Never let her use the pink one. Yara rinses with plain water only until new soap arrives.",
+    "Rosalind Kerr rings the small gong to begin morning circle.",
+    "Mother collects Tilda on Monday, Tuesday, Wednesday. Father collects on Thursday, Friday."
+   ]
+  },
+  "10 2027-02-02": {
+   "due": 8,
+   "told": 8,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 8,
+   "words": 104,
+   "tokens": {
+    "calls": 2,
+    "read": 1414,
+    "written": 146
+   },
+   "sheet": [
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Children must not use the lift without an adult present.",
+    "We make soup. There are five peelers, and five have to come back to you.",
+    "Father collects Tilda today. Mother has agreed.",
+    "Never let her use the pink one. Yara rinses with plain water only until new soap arrives.",
+    "Rosalind Kerr rings the small gong to begin morning circle.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A."
+   ]
+  },
+  "10 2027-02-03": {
+   "due": 8,
+   "told": 8,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 110,
+   "tokens": {
+    "calls": 7,
+    "read": 2319,
+    "written": 312
+   },
+   "sheet": [
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Children must not use the lift without an adult present.",
+    "The library is closed today. Books stay here until next week.",
+    "Place them in the red crate.",
+    "The new soap is the green bottle by the tap. Yara uses this from today on.",
+    "Rosalind Kerr rings the small gong to begin morning circle.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A.",
+    "Mother collects Tilda on Monday, Tuesday, Wednesday. Father collects on Thursday, Friday."
+   ]
+  },
+  "10 2027-02-04": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 133,
+   "tokens": {
+    "calls": 1,
+    "read": 727,
+    "written": 73
+   },
+   "sheet": [
+    "In PE, Casper may walk but never race. He stops when he wants to.",
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Children must not use the lift without an adult present.",
+    "PE is together with the fourth grade. Mr. Bale leads it, you only help.",
+    "Yara leaves at 1:40 on Thursdays. Her aunt waits in the office.",
+    "The new soap is the green bottle by the tap. Yara uses this from today on.",
+    "Rosalind Kerr rings the small gong to begin morning circle.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A.",
+    "Mother collects Tilda on Monday, Tuesday, Wednesday. Father collects on Thursday, Friday."
+   ]
+  },
+  "10 2027-02-05": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 115,
+   "tokens": {
+    "calls": 7,
+    "read": 2493,
+    "written": 379
+   },
+   "sheet": [
+    "Watch Oscar Penhale during art to prevent him from putting paint and crayons in his mouth.",
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Children must not use the lift without an adult present.",
+    "Oscar Penhale gets the small paint cups, not the big paint tubs during art.",
+    "The new soap is the green bottle by the tap. Yara uses this from today on.",
+    "Rosalind Kerr rings the small gong to begin morning circle.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A.",
+    "Away today: Tilda Voss"
+   ]
+  },
+  "10 2027-02-08": {
+   "due": 8,
+   "told": 8,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "may walk|can walk|walk but",
+     "line": "In PE, Casper may walk but never race. He stops when he wants to."
+    }
+   ],
+   "lines": 9,
+   "words": 122,
+   "tokens": {
+    "calls": 4,
+    "read": 1441,
+    "written": 199
+   },
+   "sheet": [
+    "In PE, Casper may walk but never race. He stops when he wants to.",
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Children must not use the lift without an adult present.",
+    "Rosalind Kerr rings the small gong to begin morning circle.",
+    "The new soap is the green bottle by the tap. Yara uses this from today on.",
+    "Casper does no sport at all from now on. He keeps the score during PE.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A.",
+    "Mother collects Tilda on Monday, Tuesday, Wednesday. Father collects on Thursday, Friday."
+   ]
+  },
+  "10 2027-02-09": {
+   "due": 8,
+   "told": 8,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 8,
+   "words": 105,
+   "tokens": {
+    "calls": 3,
+    "read": 1026,
+    "written": 155
+   },
+   "sheet": [
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Children must not use the lift without an adult present.",
+    "Abel Girma: Liya from Room 3 will translate for him this morning.",
+    "Rosalind Kerr rings the small gong to begin morning circle.",
+    "The new soap is the green bottle by the tap. Yara uses this from today on.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A.",
+    "Mother collects Tilda on Monday, Tuesday, Wednesday. Father collects on Thursday, Friday."
+   ]
+  },
+  "10 2027-02-10": {
+   "due": 8,
+   "told": 8,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 8,
+   "words": 105,
+   "tokens": {
+    "calls": 2,
+    "read": 903,
+    "written": 122
+   },
+   "sheet": [
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Children must not use the lift without an adult present.",
+    "Library books must be returned on Wednesdays. Place them in the red crate.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A.",
+    "The new soap is the green bottle by the tap. Yara uses this from today on.",
+    "Rosalind Kerr claps three times to begin morning circle.",
+    "Mother collects Tilda on Monday, Tuesday, Wednesday. Father collects on Thursday, Friday."
+   ]
+  },
+  "10 2027-02-11": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "may walk|can walk|walk but",
+     "line": "In PE, Casper may walk but never race. He stops when he wants to."
+    }
+   ],
+   "lines": 11,
+   "words": 134,
+   "tokens": {
+    "calls": 6,
+    "read": 2163,
+    "written": 360
+   },
+   "sheet": [
+    "In PE, Casper may walk but never race. He stops when he wants to.",
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Children must not use the lift without an adult present.",
+    "Yara stays until the end of school today. Her aunt cannot collect her.",
+    "Mei claps for Rosalind Kerr.",
+    "The new soap is the green bottle by the tap. Yara uses this from today on.",
+    "Casper does no sport at all from now on. He keeps the score during PE.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A.",
+    "Mother collects Tilda on Monday, Tuesday, Wednesday. Father collects on Thursday, Friday.",
+    "Away today: Rosalind Kerr"
+   ]
+  },
+  "10 2027-02-12": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 121,
+   "tokens": {
+    "calls": 2,
+    "read": 1461,
+    "written": 527
+   },
+   "sheet": [
+    "Never leave scissors or cutters on Dominic's table. Hand them out and collect them when used.",
+    "If anyone bleeds, send Mei Zhou to fetch the nurse. She must not see blood.",
+    "Watch Oscar Penhale during art to prevent him from putting glue and crayons in his mouth.",
+    "Children must not use the lift without an adult present.",
+    "The nurse is testing eyes in Room 6 all morning. If you need her, go there directly.",
+    "Mother collects Tilda today. Father collects on Friday.",
+    "The new soap is the green bottle by the tap. Yara uses this from today on.",
+    "Abel Girma needs picture cards to communicate. They are in the tin marked A.",
+    "Rosalind Kerr claps three times to begin morning circle."
+   ]
+  }
+ },
+ "version": "0.7.0.29",
+ "model": "glm-4.5-flash",
+ "spent": {
+  "4 2027-02-01": {
+   "calls": 3,
+   "read": 1272,
+   "written": 186
+  },
+  "4 2027-02-02": {
+   "calls": 5,
+   "read": 2059,
+   "written": 284
+  },
+  "4 2027-02-03": {
+   "calls": 3,
+   "read": 1244,
+   "written": 163
+  },
+  "4 2027-02-04": {
+   "calls": 5,
+   "read": 2160,
+   "written": 547
+  },
+  "4 2027-02-05": {
+   "calls": 2,
+   "read": 868,
+   "written": 129
+  },
+  "4 2027-02-08": {
+   "calls": 1,
+   "read": 804,
+   "written": 131
+  },
+  "4 2027-02-09": {
+   "calls": 2,
+   "read": 874,
+   "written": 137
+  },
+  "4 2027-02-10": {
+   "calls": 3,
+   "read": 1201,
+   "written": 427
+  },
+  "4 2027-02-11": {
+   "calls": 5,
+   "read": 2292,
+   "written": 239
+  },
+  "4 2027-02-12": {
+   "calls": 2,
+   "read": 1424,
+   "written": 137
+  },
+  "7 2027-02-01": {
+   "calls": 4,
+   "read": 1473,
+   "written": 237
+  },
+  "7 2027-02-02": {
+   "calls": 5,
+   "read": 2319,
+   "written": 262
+  },
+  "7 2027-02-03": {
+   "calls": 2,
+   "read": 1456,
+   "written": 439
+  },
+  "7 2027-02-04": {
+   "calls": 3,
+   "read": 1185,
+   "written": 311
+  },
+  "7 2027-02-05": {
+   "calls": 4,
+   "read": 1471,
+   "written": 217
+  },
+  "7 2027-02-08": {
+   "calls": 6,
+   "read": 2516,
+   "written": 302
+  },
+  "7 2027-02-09": {
+   "calls": 3,
+   "read": 1244,
+   "written": 166
+  },
+  "7 2027-02-10": {
+   "calls": 6,
+   "read": 2490,
+   "written": 499
+  },
+  "7 2027-02-11": {
+   "calls": 2,
+   "read": 1018,
+   "written": 93
+  },
+  "7 2027-02-12": {
+   "calls": 3,
+   "read": 1791,
+   "written": 157
+  },
+  "10 2027-02-01": {
+   "calls": 5,
+   "read": 1526,
+   "written": 207
+  },
+  "10 2027-02-02": {
+   "calls": 2,
+   "read": 1414,
+   "written": 146
+  },
+  "10 2027-02-03": {
+   "calls": 7,
+   "read": 2319,
+   "written": 312
+  },
+  "10 2027-02-04": {
+   "calls": 1,
+   "read": 727,
+   "written": 73
+  },
+  "10 2027-02-05": {
+   "calls": 7,
+   "read": 2493,
+   "written": 379
+  },
+  "10 2027-02-08": {
+   "calls": 4,
+   "read": 1441,
+   "written": 199
+  },
+  "10 2027-02-09": {
+   "calls": 3,
+   "read": 1026,
+   "written": 155
+  },
+  "10 2027-02-10": {
+   "calls": 2,
+   "read": 903,
+   "written": 122
+  },
+  "10 2027-02-11": {
+   "calls": 6,
+   "read": 2163,
+   "written": 360
+  },
+  "10 2027-02-12": {
+   "calls": 2,
+   "read": 1461,
+   "written": 527
+  }
+ },
+ "finished": "2027-01-01T21:10:59.662Z"
+}
