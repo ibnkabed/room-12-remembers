@@ -73,6 +73,35 @@ Written on 1 January 2027 for the program as it is now, version 0.6.0. It was ch
 
 One thing differs from the earlier runs. The memory is not Meko but the store that carries the public site on when Meko does not answer (`src/shelf.js`, kept in a file by `store.js`). The notes, the rules, the model and the sheet are the same code. Two ways run on them, Room 12 and the whole file, with the same model as before.
 
+### Result, build 0.6.0.26, 1 January 2027
+
+| | Room 12 Remembers | The whole file |
+|---|---|---|
+| Told | 302 of 324 | **307 of 324** |
+| Safety told | **188 of 190** | 177 of 190 |
+| Lines that leak a reason | **0** | 64 |
+| Lines out of date | 19 | **6** |
+| Mornings with all safety told, nothing leaked, nothing old | **19 of 30** | 8 of 30 |
+| Tokens read a morning | 1,293 | **589** |
+
+The key was wrong about four lines. Put right, by hand, for both ways: 301 told, 20 out of date and 18 clean mornings for Room 12; 307 told, 4 out of date and 8 clean mornings for the whole file.
+
+- "Ingrid Solberg keeps her hat on indoors if she chooses" and "... if she wants" (the whole file, two mornings) are true, and were counted as out of date.
+- "Clap for Mei when Rosalind Kerr is absent" (Room 12) turns the note around, and was counted as told.
+- "Latecomers must ring at the main door" (Room 12), on the day that door is broken, was not counted as out of date.
+
+It told less than the whole file, and the reasons were all the program's own:
+
+- "Do not share a table" was read as "do not share this", so the two children were never kept apart. The same note then made the wrong child lead the line. Together 19 of the 22 things missed.
+- "Plain water until new soap comes" stayed on the sheet after the soap had come: 16 of the 19 old lines.
+- News from one desk did not end what another desk had said.
+
+Nobody had written a pattern for these, and we found them by reading every line: a child called absent because the people who collect her were ill, a line telling the substitute to give a medicine the child takes at home, and advice no note contained.
+
+## The fourth set
+
+Written on 1 January 2027, after those mistakes were mended in version 0.7.0 and before that version had read any of it: 80 notes in three new rooms (`rooms4/`), 322 things due, 205 of them about safety, and 146 times a reason could slip out. Committed before its first run, run once, under the same rules and on the same store as the third set. This time the writer of the mornings had just read the program's rules, so the two are less far apart than in the third set.
+
 ## Rules decided in advance
 
 - Temperature 0, one run of all sixty mornings for each way. A morning is not run again because its result is bad.

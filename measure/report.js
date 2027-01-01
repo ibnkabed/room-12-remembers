@@ -1,6 +1,6 @@
-// Adds up what run.js wrote and prints the table for the README: node measure/report.js [second|third|tuned] [--detail]
+// Adds up what run.js wrote and prints the table for the README: node measure/report.js [second|third|third-tuned|fourth|tuned] [--detail]
 import { readFile } from "node:fs/promises";
-const set = ["second-tuned", "second", "third", "tuned"].find((s) => process.argv.includes(s));
+const set = ["second-tuned", "second", "third-tuned", "third", "fourth", "tuned"].find((s) => process.argv.includes(s));
 const NAMES = { memory: "Room 12 Remembers", file: "The whole file", news: "No memory" }, rows = [];
 const sum = (list, f) => list.reduce((a, x) => a + (f(x) || 0), 0), pc = (a, b) => `${a} of ${b} (${(100 * a / b).toFixed(1)}%)`;
 for (const way of Object.keys(NAMES)) {

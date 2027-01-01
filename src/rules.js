@@ -13,7 +13,7 @@ export const REASONS = new RegExp(
   "probation|injunction|restraining|food (bank|parcel)|free (lunch|meal)|birth (mother|father|parent)|children's home|care home|\\bin care\\b|(support|case|key) worker|(mum|mom|mother|dad|father|parents?|brother|sister|uncle|aunt|partner) (is|are) (not|no longer) allowed|\\bbull(y|ied)", "i");
 
 // The writer says it is not for the classroom. Only a safety card may still leave such a note.
-const STAYS = /\b(do|does|don't|doesn't) (not )?need (this|to know|to do anything)|\bfor my records\b|\b(do not|don't) (discuss|share|repeat)|\bnobody (in class )?needs\b|\bconfidential\b|\bno action\b|\bnothing (for|to do for|to do in) (the )?class|\b(do not|don't) (raise|mention) (it|this)\b|\bleave the subject\b/i;
+const STAYS = /\b(do|does|don't|doesn't) (not )?need (this|to know|to do anything)|\bfor my records\b|\b(do not|don't) (discuss|repeat|share (it|this|that|with)\b)|\b(told|said|tells|says)\b[^.!?]*\bin confidence\b|\bnobody (in class )?needs\b|\bconfidential\b|\bno action\b|\bnothing (for|to do for|to do in) (the )?class|\b(do not|don't) (raise|mention) (it|this)\b|\bleave the subject\b/i;
 
 /** A note that tells somebody to do or avoid something, and was not marked as staying. It may not vanish as private. */
 const ORDER = /\b(please|never|always|must|only|don't|do not|no|not|keep|let|ring|send|give|make sure|ask|sit|watch|avoid|needs? to|has to|have to|none|nothing|nobody|allerg\w*)\b/i;
@@ -30,6 +30,9 @@ const ACTIVITY_WORDS = {
 /** "Before PE" limits an instruction to PE. "The art tray" limits nothing. */
 const limits = (text, act) => new RegExp(`(?:^|\\b(?:in|for|during|before|after|at|on|when|if|every|while|doing|has|have)\\b)[^.!?]{0,18}?(?:${act.source})(?! (?:tray|table|corner|box|bag|kit|room|books?|cupboard|shelf|shelves))`, "i").test(text);
 
+/** Where a sentence ends. "Mrs." ends none. */
+export const SENTENCE = /(?<=[.!?])(?<!\b(?:Mr|Mrs|Ms|Dr|St)\.)\s+/;
+
 /** Small letters and ordinary punctuation, to compare what models write. */
 export const plain = (text) => String(text || "")
   .replace(/[\u2010-\u2015]/g, "-").replace(/[\u00a0\u2009\u202f]/g, " ").replace(/[\u2018\u2019]/g, "'").toLowerCase().trim();
@@ -41,7 +44,7 @@ const alike = (a, b) => {
 };
 
 /** Two instructions are about the same thing when they share words that carry meaning, names aside: two about one child, else half. */
-const COMMON = new Set("the and for with from this that they them their have has can are is if any all at on in to of by her his him she not who when where before after every each today located location classroom class room send make sure ensure".split(" "));
+const COMMON = new Set("the and for with from during this that they them their have has can are is if any all at on in to of by her his him she not who when where before after every each today located location classroom class room send make sure ensure".split(" "));
 const meaning = (text, children) => {
   const names = words(children.join(" "));
   return [...words(text)].filter((w) => w.length > 2 && !COMMON.has(w) && !names.has(w));
@@ -50,10 +53,51 @@ export function sameMatter(a, b, children, oneChild = false) {
   const x = meaning(a, children), y = meaning(b, children), both = x.filter((w) => y.includes(w)).length;
   return both >= 2 && (oneChild || both >= Math.min(x.length, y.length) / 2);
 }
+/** The words two texts share, names aside, whatever their endings; numbers count. */
+const roots = (t, children) => new Set([...meaning(t, children).filter((w) => !DESK_WORDS.has(w)), ...(plain(t).match(/\b\d+([:.]\d+)?\b/g) || [])].map((w) => w.slice(0, 4)));
+export const shared = (a, b, children) => { const y = roots(b, children); return [...roots(a, children)].filter((w) => y.has(w)).length; };
+
+/** A model adds advice of its own: "keep him seated" for a hurt ankle. An instruction with no word of its note is not the note's. */
+export const invented = (action, known, children) => roots(action, children).size > 0 && !shared(action, known, children);
+
+/** "The Hendersons are ill" does not make Poppy absent. The note must say it of the child, in the sentence that names them or in the next one about "he" or "she". */
+const AWAY = /\b(absent|away|off|out|home|ill|sick|poorly|unwell|fever|hospital|holiday|travel\w*|abroad|trip|appointment|missing|late|tomorrow|(not|never|no longer) (be |been )?(in|here|there|coming|come|attending|at school|with us|back))\b|n't (be |been )?(in|here|coming|come|at school|with us|back)\b/i;
+const HERE = /\b(back|here|in|came|comes|coming|arrived?|arrives|after all|present|returns?|returned|better)\b/i;
+export function saysOf(kind, child, text, children) {
+  if (!childrenIn(text, children).length) return true; // it names nobody, so nothing in it speaks against the model
+  let about = false;
+  return String(text).split(/(?<=[.!?;])\s+/).some((p) => {
+    const names = childrenIn(p, children);
+    about = names.length ? names.includes(child) : about && /^(he|she|they|his|her|their|and|but|so)\b/i.test(p);
+    return about && (kind === "absent" ? AWAY : HERE).test(plain(p));
+  });
+}
+
+/** "Mei claps for her" is not "clap for Mei". When a line turns the two around, the note's own words are used. */
+export function turned(action, text, children) {
+  for (const c of childrenIn(action, children)) {
+    const first = c.split(" ")[0], m = new RegExp(`\\b${first}(?: ${c.split(" ")[1]})? ([a-z]+?)(?:e?s) for (him|her|them|[A-Z][a-z]+)\\b`).exec(text);
+    if (!m || !new RegExp(`\\b${m[1]}\\w* for ${first}\\b`, "i").test(action)) continue;
+    const whom = children.find((n) => n !== c && childrenIn(text.slice(0, m.index), [n]).length), own = m[0].replace(/\b(him|her|them)$/, whom ? whom.split(" ")[0] : "$1");
+    return `${own}.`;
+  }
+  return action;
+}
+
+/** A substitute gives medicine only when the note asks for it. "She has it at breakfast" is not an order. */
+const MEDICINE = "medicines?|medication|tablets?|pills?|syrup|dose|drops|antibiotics?|inhaler|injector|spray", GIVES = new RegExp(`\\b(give|administer|hand)\\b[^.!?]*\\b(${MEDICINE})\\b`, "i");
+export const noDose = (action, known) => action.split(SENTENCE).map((p) => {
+  if (!GIVES.test(p) || /\b(gives?|given|administer\w*|hand|use|puffs?|inject|sprays?|needs?|help)\b/i.test(known)) return p;
+  return String(known).split(SENTENCE).find((s) => new RegExp(`\\b(${MEDICINE})\\b`, "i").test(s)) || "";
+}).filter(Boolean).join(" ");
+
+/** News, as against one more thing that is always true. */
+export const isNews = (text, date) => Boolean(date) || /\b(now|new|any ?more|no longer|chang\w*|moved|instead|used up|broken|broke|cracked|until|today|stopped|gone|used to|here again|back)\b/i.test(text);
+
 /** The sentences of an older instruction that the new one does not carry. */
 export function lostParts(older, newer, children) {
   const y = words(newer);
-  return older.split(/(?<=[.!?])\s+/).filter((part) => {
+  return older.split(SENTENCE).filter((part) => {
     const said = meaning(part, children);
     return said.length && said.filter((w) => y.has(w)).length < Math.min(2, said.length);
   });
@@ -99,8 +143,10 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
     if (action && old.some((o) => plain(o.action) === plain(action) || (o.child && childrenIn(text, children).length && !childrenIn(text, [o.child]).length && alike(o.action, action) > 0.7))) continue;
     let kind = ["safety", "today", "useful", "private", "absent", "back"].includes(c.kind) ? c.kind : "useful";
     let child = children.find((n) => plain(n) === plain(c.child)) || (childrenIn(action || text, children).length === 1 ? childrenIn(action || text, children)[0] : "");
+    // "Liya will translate for him": for whom, if the line names no child and the note names one?
+    if (!child && action && !childrenIn(action, children).length && childrenIn(text, children).length === 1 && /\b(he|she|him|her|his)\b/i.test(action)) child = childrenIn(text, children)[0];
     const roll = kind === "absent" || kind === "back"; // who is here today
-    if (roll && (!child || !date)) continue;
+    if (roll && (!child || !date || !saysOf(kind, child, text, children))) continue;
     if (kind !== "private" && !roll && !action) kind = "private";
     if (kind !== "safety" && !roll && staysHere(text)) kind = "private";
     if (kind === "private" && cards.some((o) => o.kind === "private")) continue; // one note, one thing kept
@@ -123,7 +169,7 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
       continue;
     }
     const before = replaces.map((o) => o.action).join(" ");
-    cards.push({ note, from, date, kind, child, action: silent ? "" : named(bothNames(onlyNewPlace(newPlace(writer(action, called), before), before, text, children), text, children), child), days, activity, replaces: replaces.map((o) => o.id), learnedBy });
+    cards.push({ note, from, date, kind, child, action: silent ? "" : named(bothNames(onlyNewPlace(newPlace(writer(noDose(turned(action, text, children), `${text} ${before}`), called), before), before, text, children), text, children), child), days, activity, replaces: replaces.map((o) => o.id), learnedBy });
   }
   // A drill with no name frightens a class. The event is no secret, so the line says it.
   const event = String(text || "").match(EVENT)?.[0], said = cards.filter((c) => c.action);
@@ -142,7 +188,7 @@ export const newPlace = (action, before) => action.replace(/,?\s+(?:and |but )?(
 const places = (t) => [...plain(t).matchAll(/\b(?:in|on|inside|behind|under|from) (?:the |his |her |their |a |an )?((?:[\w']+ )?[\w']+)/g)].map((m) => m[1]);
 export function onlyNewPlace(action, before, note, children) {
   if (!before || !/\b(instead|now|moved|moves|no longer|changed|gone)\b/i.test(note)) return action;
-  const fresh = places(note), moved = before.split(/(?<=[.!?])\s+/).filter((p) => meaning(p, children).some((w) => words(note).has(w))).join(" "), stale = places(moved).filter((p) => !fresh.includes(p)), parts = action.split(/(?<=[.!?])\s+/);
+  const fresh = places(note), moved = before.split(SENTENCE).filter((p) => meaning(p, children).some((w) => words(note).has(w))).join(" "), stale = places(moved).filter((p) => !fresh.includes(p)), parts = action.split(SENTENCE);
   const names = (part, list) => list.some((p) => plain(part).includes(p));
   if (!parts.some((p) => names(p, fresh))) return action;
   return parts.filter((p) => !/\b(stays?|remains?|is left) behind\b/i.test(p) || names(p, fresh)).filter((p) => names(p, fresh) || !names(p, stale) || /\b(no|not|never|must|only|if|don't|keep|always)\b/i.test(plain(p))).join(" ");
@@ -179,14 +225,14 @@ export function moved(note, action, older, children) {
   if (!fresh.length || !things.length) return null;
   // "The red bag with his injector": the bag is an old place as well.
   const holders = things.flatMap((w) => [...plain(older).matchAll(new RegExp(`\\b((?:[\\w']+ )?[\\w']+) with (?:[\\w']+ ){0,4}?${w}\\b`, "g"))].map((m) => m[1].replace(/^(the|his|her|their|a) /, "")));
-  const stale = [...new Set([...older.split(/(?<=[.!?])\s+/).filter((p) => things.some((w) => words(p).has(w))).flatMap(places), ...holders])].filter((p) => !fresh.some((f) => f.includes(p) || p.includes(f)));
+  const stale = [...new Set([...older.split(SENTENCE).filter((p) => things.some((w) => words(p).has(w))).flatMap(places), ...holders])].filter((p) => !fresh.some((f) => f.includes(p) || p.includes(f)));
   return stale.length ? { fresh, stale } : null;
 }
 const has = (text, place) => plain(text).includes(place);
 export const settled = (action, { fresh, stale }) => has(action, fresh[0]) && !stale.some((p) => has(action, p));
 /** No model wrote it right: what does not name the old place stays, and the new line says where the thing is. */
 export function putRight(older, action, { stale }) {
-  const kept = older.split(/(?<=[.!?])\s+/).map((p) => {
+  const kept = older.split(SENTENCE).map((p) => {
     if (!stale.some((s) => has(p, s))) return p;
     if (!/\b(give|use|puffs?|spray|inject|before|after|every|if)\b/i.test(p)) return "";
     const rest = p.replace(/\s+(?:from|in|on|inside|behind|under) (?:the|his|her|their|a) [^.,;]+/gi, "");
@@ -202,7 +248,7 @@ export const writer = (action, called) => action.replace(/\bmy\b/gi, `${called}'
 export const named = (action, child) => child && !action.includes(child.split(" ")[0]) ? `${child}: ${action}` : action;
 
 /** A thing that goes along with the class has a place, but it is not there "at all times". Only words the note itself did not say are taken out. */
-export const notPinned = (action, note) => !ALONG.test(plain(note)) ? action : action.split(/(?<=[.!?])\s+/).map((p) =>
+export const notPinned = (action, note) => !ALONG.test(plain(note)) ? action : action.split(SENTENCE).map((p) =>
   !places(p).length || ALONG.test(plain(p)) ? p : p.replace(/,?\s+(at all times|all the time|permanently)\b/gi, (m, w) => (plain(note).includes(w.toLowerCase()) ? m : ""))).join(" ");
 
 /** Models like to write in Markdown; a person would read the stars. Every text in an answer is made plain. */
@@ -211,7 +257,7 @@ export const bare = (x) => typeof x === "string" ? x.replace(/(\*\*|__|`)(?=\S)(
 /** A card says each sentence once, however many hands put it together. */
 export const once = (action) => {
   const seen = new Set();
-  return action.split(/(?<=[.!?])\s+/).filter((p) => !seen.has(plain(p)) && seen.add(plain(p))).join(" ");
+  return action.split(SENTENCE).filter((p) => !seen.has(plain(p)) && seen.add(plain(p))).join(" ");
 };
 
 export const unread = (note, from, date, called) => ({
@@ -237,7 +283,7 @@ export const unhushed = (action) => action.split(/(?<=[.!?;])\s+/).map((p) => {
 
 /** "If anybody else comes for Lily" is a model's own idea when the note says nothing of who collects her. */
 const COLLECT = /collect|pick(s|ed|ing)?[ -]?up|fetch|allowed|custody|court|\bcomes?\b|goes? home|hand(s|ed)? over|leaves? (with|only)|near (him|her|them)|taken? (home|away)/i;
-export const unasked = (action, note) => COLLECT.test(note) ? action : action.split(/(?<=[.!?])\s+/).filter((p) => !/\banybody else comes\b/i.test(p)).join(" ");
+export const unasked = (action, note) => COLLECT.test(note) ? action : action.split(SENTENCE).filter((p) => !/\banybody else comes\b/i.test(p)).join(" ");
 
 /** A number to ring that nobody at the school wrote is a model's guess. known: the note and what the desk said before. */
 const RING = /\b(call|ring|phone|dial)(s|ing)?\b([^.!?;]*?)(?<![\d:.])\b(\d[\d ]*\d)\b(?![:.]\d| ?(?:am|pm|minutes?|times?|seconds?|children)\b)/gi;
@@ -271,7 +317,14 @@ export function decide(cards, date, activities) {
   // One call to a desk is enough, however many of its notes could not be read.
   for (const c of said.filter((x, i) => x.unread && said.findIndex((y) => y.unread && y.from === x.from) < i)) { said.splice(said.indexOf(c), 1); left.push({ ...c, why: "said once for this desk" }); }
   // One child, one desk, the same words inside a fuller line: said once.
-  const inside = (a, b) => { const x = meaning(a.action, []), y = words(b.action); return x.length && x.filter((w) => y.has(w)).length / x.length >= 0.8; };
+  const inside = (a, b) => {
+    const x = meaning(a.action, []), y = words(b.action), numbers = (t) => plain(t).match(/\b\d+([:.]\d+)?\b/g) || [], there = new Set(numbers(b.action));
+    if (!numbers(a.action).every((n) => there.has(n))) return false; // a time or a number is never lost
+    if (x.length && x.filter((w) => y.has(w)).length / x.length >= 0.8) return true;
+    // Two cards of one note, one of them an older line put right: most of the words will do, but every number and every "not" must be there.
+    const p = roots(a.action, [a.child]), hard = (t) => plain(t).match(/\b(\d+([:.]\d+)?|no|not|never|only|nobody)\b|n't\b/g) || [], kept = new Set(hard(b.action));
+    return a.note === b.note && p.size > 1 && shared(a.action, b.action, [a.child]) / p.size >= 0.65 && hard(a.action).every((w) => kept.has(w));
+  };
   for (const c of [...said]) {
     const fuller = c.child && said.find((d) => d !== c && d.child === c.child && d.from === c.from && (d.kind === "safety" || c.kind !== "safety") && d.action.length >= c.action.length && inside(c, d));
     if (fuller) { said.splice(said.indexOf(c), 1); left.push({ ...c, why: "said in a fuller line" }); }
@@ -293,7 +346,9 @@ export const inOrder = (said) => {
   return said.filter((c) => c.kind === "safety" || c.kind === "today" || due(c)).sort((a, b) => rank(a) - rank(b));
 };
 
-const APART = new Set("sit sits sitting let next near beside together apart separate separated seat seated seats table tables does do not don't never each other keep".split(" "));
+const APART = new Set("may now talk sit sits sitting let next near beside together apart separate separated seat seated seats table tables does do not don't never each other keep".split(" "));
+/** The two children a line is about when it says nothing but how they sit. */
+export const pairOf = (action, children) => { const names = childrenIn(action, children); return names.length > 1 && meaning(action, children).every((w) => APART.has(w)) ? names.join() : ""; };
 /**
  * A sheet says each thing once. cards: in the order they will be read; the first to say it keeps it.
  * Taken out: a sentence about one child that an earlier line already says word for word, and a second card of the same note that only keeps the same two children apart again.
@@ -302,10 +357,10 @@ export function sayOnce(cards, children) {
   const said = new Set(), pairs = new Set(), out = [];
   for (const c of cards) {
     if (c.unread || !c.action) { out.push(c); continue; }
-    const names = childrenIn(c.action, children), pair = names.length > 1 && /\b(not|never|apart|separate)\b|n't\b/i.test(plain(c.action)) && meaning(c.action, children).every((w) => APART.has(w)) ? `${c.note}|${names.join()}` : "";
+    const names = pairOf(c.action, children), pair = names && /\b(not|never|apart|separate)\b|n't\b/i.test(plain(c.action)) ? `${c.note}|${names}` : "";
     if (pair && pairs.has(pair)) continue;
     if (pair) pairs.add(pair);
-    const parts = c.action.split(/(?<=[.!?])\s+/), left = parts.filter((p) => !said.has(`${c.child}|${plain(p)}`));
+    const parts = c.action.split(SENTENCE), left = parts.filter((p) => !said.has(`${c.child}|${plain(p)}`));
     for (const p of parts) said.add(`${c.child}|${plain(p)}`);
     if (left.length) out.push(left.length === parts.length ? c : { ...c, action: left.join(" ") });
   }
