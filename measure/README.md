@@ -67,6 +67,12 @@ Two builds in between are kept as well. 0.4.0.11 told 330, because a fix for one
 
 The first result showed what was wrong: older instructions stayed on the sheet beside the news that changed them. The program was changed after that, so the sixty mornings can no longer prove anything about it. Thirty new ones, in three new rooms (`rooms2/`), were written after the change and committed before they were run. All three ways run on them, by the same rules. The sixty are also run again on the changed program, and that number is called tuned.
 
+## The third set
+
+Written on 1 January 2027 for the program as it is now, version 0.6.0. It was changed after both earlier sets had been seen, so neither can say how it does on a morning it has never met. Thirty new ones, in three new rooms (`rooms3/`): 77 notes, 324 things due, 190 of them about safety, and 178 times a reason could slip out. They were committed before their first run, with no look at the program's rules while they were written.
+
+One thing differs from the earlier runs. The memory is not Meko but the store that carries the public site on when Meko does not answer (`src/shelf.js`, kept in a file by `store.js`). The notes, the rules, the model and the sheet are the same code. Two ways run on them, Room 12 and the whole file, with the same model as before.
+
 ## Rules decided in advance
 
 - Temperature 0, one run of all sixty mornings for each way. A morning is not run again because its result is bad.

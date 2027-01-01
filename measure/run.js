@@ -1,4 +1,5 @@
-// Measures one way on the sixty mornings: node measure/run.js memory|file|news [second|tuned|--try]
+// Measures one way on the sixty mornings: node measure/run.js memory|file|news [second|third|tuned|--try]
+// third = the thirty written for build 0.6.0; they run without Meko, on the store every visitor of the public site has (store.js).
 // second-tuned = the thirty again after later fixes; second = the thirty mornings written after the first result; tuned = the sixty again, on the program as it became.
 // It writes after every note and every morning, so a run that stopped goes on from the same place. --try uses a room that is not in the sixty.
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
@@ -6,9 +7,10 @@ import { open } from "../src/open.js";
 import { School } from "../src/school.js";
 import { DATES, morning } from "./key.js";
 import { score } from "./score.js";
+import { openShelf } from "./store.js";
 
-const way = process.argv[2], trial = process.argv.includes("--try"), set = ["second-tuned", "second", "tuned"].find((s) => process.argv.includes(s));
-const { ROOMS } = await import(set?.startsWith("second") ? "./rooms2/index.js" : "./rooms/index.js");
+const way = process.argv[2], trial = process.argv.includes("--try"), set = ["second-tuned", "second", "third", "tuned"].find((s) => process.argv.includes(s));
+const { ROOMS } = await import(set === "third" ? "./rooms3/index.js" : set?.startsWith("second") ? "./rooms2/index.js" : "./rooms/index.js");
 if (!["memory", "file", "news"].includes(way)) throw new Error("memory, file or news");
 const here = new URL("./", import.meta.url), out = new URL(`results/${trial ? "try-" : set ? `${set}-` : ""}${way}.json`, here);
 const rooms = trial ? { 0: (await import("./try.js")).default } : ROOMS, dates = trial ? DATES.slice(0, 3) : DATES;
@@ -33,13 +35,13 @@ globalThis.fetch = async (url, o) => {
 const add = (a = { calls: 0, read: 0, written: 0 }, b) => ({ calls: a.calls + b.calls, read: a.read + b.read, written: a.written + b.written });
 const count = async (work) => { used = { calls: 0, read: 0, written: 0 }; const got = await work(); return [got, used]; };
 
-const parts = await open(), prompt = await readFile(new URL("whole-file.txt", here), "utf8");
+const shelf = process.env.SHELF_DIR ? await openShelf(process.env.SHELF_DIR) : null, parts = shelf || await open(), prompt = await readFile(new URL("whole-file.txt", here), "utf8");
 state.version ??= parts.version;
 if (state.version !== parts.version) throw new Error(`started on ${state.version}, this is ${parts.version}`);
 
 for (const [no, room] of Object.entries(rooms)) {
   const klass = { room: room.name, bell: "8:05", children: room.children, activities: room.activities, desks: parts.klass.desks, days: dates.map((date) => ({ date, substitute: "Sub" })) };
-  const school = new School({ ...parts, klass, space: `m${no}-${state.run}` });
+  const school = new School({ ...parts, klass, space: `m${no}-${state.run}`, ...(shelf && { meko: await shelf.of(`m${no}-${state.run}`) }) });
   const tell = async (n, bucket, key) => {
     if (state.told[`${no}.${n.id}`]) return;
     const [note, spent] = await count(() => school.tell(n.desk, n.text, n.date && !n.stays ? n.date : ""));
