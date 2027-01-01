@@ -266,7 +266,7 @@ export function putRight(older, action, { stale }) {
 
 /** "Me" is nobody to the reader. */
 export const writer = (action, called) => action.replace(/\bmy\b/gi, `${called}'s`).replace(/\bme\b/gi, called)
-  .replace(/(^|[.!?]\s+)?\bI (?=(?:[a-z]+ed|will|can|may|must|put|left|made|brought)\b)/g, (m, start) => start === undefined ? `${called} ` : `${start}${called[0].toUpperCase()}${called.slice(1)} `);
+  .replace(/(^|[.!?]\s+)?\bI (?=(?:[a-z]+ed|will|can|may|must|put|left|made|brought)\b)/g, (m, start, at) => at && start === undefined ? `${called} ` : `${start || ""}${called[0].toUpperCase()}${called.slice(1)} `);
 
 /** "He" helps nobody who has not met him. */
 export const named = (action, child) => child && !action.includes(child.split(" ")[0]) ? `${child}: ${action}` : action;
