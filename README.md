@@ -84,6 +84,10 @@ npm run measure:report  # the first result, added up from measure/results
 - A lesson approved on the public site is not promoted to Meko's shared memory: strangers would be teaching each other's substitutes.
 - When Meko does not answer or its free allowance is used up, the visitor's copy carries on alone, and "Why?" says that the trace is not live. When the model's free allowance for the day is used up, a new note becomes "Ring before the bell".
 
+## A first school
+
+Nobody has used it in a school yet. [PILOT.md](PILOT.md) is the plan for a first one: what has to exist before a real child is in it, six weeks in three steps, and what would make us stop.
+
 ## Honest limits
 
 - Everyone in Room 12 is invented. Do not put real children in it.

@@ -22,12 +22,19 @@ async function api(path, body) {
 const list = (names) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 const pretty = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
+/** A reason and an instruction in one breath, for a visitor who wants to see what leaves the desk. Change a word and try again. */
+const EXAMPLES = {
+  nurse: "Hannah Bright had an operation on her shoulder and her family does not want it talked about. She needs help with her coat, and no climbing at recess.",
+  teacher: "Hannah Bright cries when she reads aloud since her parents split up. Let her read with a partner, never alone in front of the class.",
+  office: "Hannah Bright's family lost their flat and they sleep at her aunt's. Only her aunt Rosa picks her up, at the side door.",
+};
+
 /** A box to write in. send returns what to show under it. */
-function box({ label, hint, button, every, send }) {
+function box({ label, hint, button, every, example, send }) {
   const field = el("textarea", { id: `f${++fields}`, maxLength: 600, required: true, placeholder: hint || "" });
   const always = every && el("input", { type: "checkbox" });
   const go = el("button", { className: "go", textContent: button }), out = el("div", { role: "status" });
-  const form = el("form", {}, el("label", { htmlFor: field.id, textContent: label }), field, el("div", { className: "row" }, go, every && el("label", {}, always, every)), out);
+  const form = el("form", {}, el("label", { htmlFor: field.id, textContent: label }), field, el("div", { className: "row" }, go, every && el("label", {}, always, every), example && el("button", { type: "button", className: "quiet", textContent: "Try a note with a secret in it", onclick: () => { field.value = example; if (always) always.checked = true; field.focus(); } })), out);
   form.onsubmit = async (e) => {
     e.preventDefault();
     const was = go.textContent;
@@ -144,7 +151,7 @@ async function desk(who, mine) {
   if (mine !== turn) return;
   const again = () => show();
   const parts = [el("section", { className: "sheet" }, el("h2", { textContent: `${d.name}'s desk` }),
-    box({ label: "What should Room 12 know?", hint: "Write it as you would to a colleague. Reasons stay here.", button: "Tell Room 12", every: "Every day, not just today",
+    box({ label: "What should Room 12 know?", hint: "Write it as you would to a colleague. Reasons stay here.", button: "Tell Room 12", every: "Every day, not just today", example: EXAMPLES[who],
       send: async (text, every) => { await api("tell", { who, text, every }); again(); } }))];
   if (d.asked.length) parts.push(el("section", { className: "sheet" }, el("h2", { textContent: "Questions waiting for you" }), d.asked.map((q) => el("div", { className: "note" },
     box({ label: q.text, button: "Answer", every: "True every day", send: async (text, every) => { await api("answer", { who, id: q.id, text, every, date: q.date }); again(); } })))));
