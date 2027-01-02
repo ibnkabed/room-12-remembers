@@ -1,7 +1,7 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { audit } from "./audit.js";
 import { Meko } from "./meko.js";
-import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, hushed, unhushed, unasked, guessed, ends, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce, noDose, SENTENCE, shared, invented, isNews, pairOf, turnedPair, counted, recounted, broken, reopened, closedFor, ownNumber, whose, renumbered, retimed, newHour, moveHour, recoloured, unshared, onHisOwn, aloneNow, takesOver, keepAway, allClear, meets, orphaned, notOurs, placed, trimmed, unlabelled } from "./rules.js";
+import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, hushed, unhushed, unasked, guessed, ends, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce, noDose, SENTENCE, shared, invented, isNews, pairOf, turnedPair, counted, recounted, broken, reopened, closedFor, ownNumber, whose, renumbered, retimed, newHour, moveHour, recoloured, unshared, onHisOwn, aloneNow, takesOver, keepAway, withMe, rightNames, unnamed, allClear, meets, orphaned, notOurs, placed, trimmed, unlabelled } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -105,6 +105,8 @@ export class School {
         if (String(again.action || "").trim()) out = tidy([{ kind: again.safety ? "safety" : "useful", child: child.length === 1 ? child[0] : "", action: again.action, days: out[0].days, activity: "" }], about);
         else if (asksSomething(text) && !learnedBy) out = tidy([], about);
       }
+      // Who does it is in the note's own words: a child nobody names in the cards is not told anything.
+      if (!out.some((c) => c.unread || c.kind === "absent" || c.kind === "back")) for (const part of unnamed(text, out.map((c) => c.action).join(" "), this.klass.children)) { const first = out.find((c) => c.action); if (first) out.push({ ...first, id: `${id}.${out.length}`, kind: date ? "today" : "useful", child: childrenIn(part, this.klass.children)[0], action: part, days: [], activity: "", replaces: [] }); }
       // A note says three things and a model writes down two. The order nobody carries is read again, alone.
       let lost = out.some((c) => c.action && !c.unread) ? untold(text, out.map((c) => c.action).join(" "), this.klass.children) : [];
       // "She is allergic to bee stings": a model either says the reason or nothing. What to keep away is in the note's own words.
@@ -119,7 +121,7 @@ export class School {
       }
     } catch { out = tidy([], about); }
     const own = ownNumber(text), all = `${text} ${cards.map((c) => c.action).join(" ")}`;
-    for (const c of out) if (c.action && !c.unread) c.action = whose(notOurs(trimmed(counted(c.action, text, this.klass.children), all, this.klass.children), text, this.called(who)), own, this.called(who));
+    for (const c of out) if (c.action && !c.unread) c.action = rightNames(withMe(whose(notOurs(trimmed(counted(c.action, text, this.klass.children), all, this.klass.children), text, this.called(who)), own, this.called(who)), text, this.called(who)), text, this.klass.children);
     // "He goes there as always": the line that says where is the one to read. With a place of its own ("in the clear bag, same rule as always") the news is, and the older line gives way.
     if (/\bas (always|usual|before)\b/i.test(text)) for (const c of out) {
       const before = c.action && !c.unread && c.child && now.find((o) => o.child === c.child && !o.unread && shared(c.action, o.action, this.klass.children));

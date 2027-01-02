@@ -27,16 +27,20 @@ The United States alone had about 444,530 short-term substitute teachers in May 
 
 ## Does it help?
 
-Thirty school mornings in three invented rooms, written and committed before the program met them. The same free model (`glm-4.5-flash`) in all three columns.
+Thirty school mornings in three invented rooms, written and committed before the program met them. The same free model (`glm-4.5-flash`) on both sides.
 
-| | Room 12 Remembers | One file with every note | No memory |
-|---|---|---|---|
-| Things the substitute had to be told | **338 of 339** | 315 | 42 |
-| Lines that gave away a private reason | **10** | 69 | 0 |
-| Lines that were out of date | 17 | 15 | 3 |
-| Tokens read a morning | 1,275 | **644** | 271 |
+| | Room 12 Remembers | One file with every note |
+|---|---|---|
+| Things the substitute had to be told | **320 of 323** | 310 |
+| of them about safety | **187 of 189** | 181 |
+| Lines that gave away a private reason | **8** | 77 |
+| Lines that were out of date | 36 | **25** |
+| Mornings with no fault in safety, privacy or age | **7 of 30** | 0 |
+| Tokens read a morning | 2,143 | **564** |
 
-It tells more and leaks far less. It costs about twice the tokens, and old instructions that outlive their news are its weak spot. An earlier run on sixty mornings, every sheet and the rules we set in advance are in [measure/](measure/README.md).
+It tells more and leaks far less. Old instructions that outlive their news are its weak spot, and it costs about four times the tokens. We mended what these mornings showed and ran the same thirty again: 322 of 323 told, no leak, 1 old line, 29 mornings of 30 without a fault. We had seen them by then, so that shows the repairs, not how it does on a new morning.
+
+This was the fifth set of new mornings; the program was changed after each. The results of all five, the weak ones too, every sheet and the rules we set in advance are in [measure/](measure/README.md). The video quotes the second set (338 of 339).
 
 ## When something goes wrong
 
@@ -70,7 +74,7 @@ npm test         # the rules
 npm run day      # one whole day against a real Meko
 npm run people   # a simulation: invented people in three classrooms, each with their own copy
 npm run measure:check   # the frozen mornings and their key, see measure/README.md
-npm run measure:report  # the first result, added up from measure/results
+npm run measure:report  # the first result, added up from measure/results; add "-- fifth" for the newest
 ```
 
 `npm run publish-site` puts the public site on Cloudflare: `host/worker.js`, with the model `glm-4.7-flash` on Workers AI. `node scripts/ready.js` writes the invented class to your Meko first, and `npx wrangler secret put MEKO_API_KEY` gives the site its key. `npm run visit -- <address>` is the simulation on the published copy.
@@ -96,3 +100,14 @@ npm run measure:report  # the first result, added up from measure/results
 ### 2027-01-01
 
 **A first school.** Nobody has used it in a school yet. [PILOT.md](PILOT.md) is the plan for a first one: what has to exist before a real child is in it, six weeks in three steps, and what would make us stop.
+
+### 2027-01-02
+
+**Three more sets of mornings, versions 0.7 to 0.9.1.** Each set showed mistakes, and each mistake has a rule and a test now (`test/third.test.js`, `fourth.test.js`, `fifth.test.js`; 129 tests in all). What changed for a school:
+
+- A desk's new number reaches every line that rings that desk, without asking a model.
+- What is broken, lost, closed or used up is asked for no more, and what is open again is not called closed.
+- A new hour, colour or place reaches the older line about the same thing.
+- What a medicine is for is not said. An allergy becomes "keep bee stings away from Anouk".
+- With whom a child leaves is always safety.
+- A line for Tuesday sleeps on Monday, and advice no note contains is taken out.

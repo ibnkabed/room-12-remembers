@@ -375,6 +375,16 @@ export function putRight(older, action, { stale }) {
 export const writer = (action, called) => action.replace(/\bmy\b/gi, `${called}'s`).replace(/\bme\b/gi, called)
   .replace(/(^|[.!?]\s+)?\bI (?=(?:[a-z]+ed|will|can|may|must|put|left|made|brought)\b)/g, (m, start, at) => at && start === undefined ? `${called} ` : `${start || ""}${called[0].toUpperCase()}${called.slice(1)} `);
 
+/** "She stays in with me" is not "with you": me is the one who wrote. */
+export const withMe = (action, text, called) => /\b(with|to|by|beside) me\b/i.test(text) && !/\byou\b/i.test(text) ? action.replace(/\bwith you\b/gi, `with ${called}`) : action;
+/** A first name of this class carries its own surname, never one a model made up. */
+export const rightNames = (action, text, children) => children.reduce((t, c) => {
+  const [first, last] = c.split(" ");
+  return !last || children.filter((n) => n.split(" ")[0] === first).length > 1 ? t : t.replace(new RegExp(`\\b${first} ([A-Z][a-z]+)\\b`, "g"), (all, name) => (name === last || new RegExp(`\\b${name}\\b`).test(text) || DAYS.includes(name) ? all : c));
+}, action);
+/** A sentence that gives a child something to do, when no card names that child. */
+export const unnamed = (text, said, children) => staysHere(text) ? [] : String(text).split(SENTENCE).filter((p) => { const names = childrenIn(p, children); return names.length === 1 && !REASONS.test(p) && !childrenIn(said, names).length && new RegExp(`^${names[0].split(" ")[0]}(?: ${names[0].split(" ")[1]})? [a-z]+s\\b(?! (?:ill|away|off|absent|late|not)\\b)`).test(p); });
+
 /** "He" helps nobody who has not met him. */
 export const named = (action, child) => child && !action.includes(child.split(" ")[0]) ? `${child}: ${action}` : action;
 

@@ -1,7 +1,7 @@
 // What the fifth set of mornings showed, each mistake with its own test.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { aloneNow, keepAway, onHisOwn, takesOver, untold, allClear, bothNames, broken, meets, moved, moveHour, noGuess, notOurs, orphaned, recoloured, REASONS, unshared } from "../src/rules.js";
+import { aloneNow, keepAway, onHisOwn, takesOver, untold, allClear, bothNames, broken, meets, moved, moveHour, noGuess, notOurs, orphaned, recoloured, REASONS, unshared, rightNames, unnamed, withMe } from "../src/rules.js";
 import { School } from "../src/school.js";
 
 const children = ["Anouk Visser", "Tomasz Zielinski", "Wanda Kowal", "Uma Krishnan", "Katya Petrova", "Pedro Alves", "Leif Hansen", "Nils Bergman", "Orla Byrne", "Emeka Nwosu", "Flora Jessop", "Yusuf Demir", "Viktor Orlov", "Sofie Jensen", "Desmond Achebe"];
@@ -110,4 +110,15 @@ test("a pen that moved does not take the bee stings with it", () => {
   const now = "Anouk's pen is in the clear bag on the nurse's door today.";
   assert.equal(moved(now, now, "Keep bee stings away from Anouk.", children), null);
   assert.ok(moved(now, now, "Anouk's pen is in the orange case.", children));
+});
+test("with me is with the nurse, a surname is not made up, and no child is passed over", async () => {
+  assert.equal(withMe("Keep Katya with you at break.", "Katya stays in with me at break.", "the nurse"), "Keep Katya with the nurse at break.");
+  assert.equal(withMe("Take it with you.", "The case goes with you.", "the nurse"), "Take it with you.");
+  assert.equal(rightNames("Pedro Khan stirs.", "Pedro stirs.", children), "Pedro Alves stirs.");
+  for (const ok of ["Pedro Alves stirs.", "On Friday Pedro stirs."]) assert.equal(rightNames(ok, "Pedro stirs.", children), ok);
+  const text = "Desmond has a sprained wrist. Katya writes the date today.";
+  assert.deepEqual(unnamed(text, "Desmond does not write the date today.", children), ["Katya writes the date today."]);
+  for (const t of ["Desmond has a cold. Katya is ill.", "Desmond is off. Katya has asthma."]) assert.deepEqual(unnamed(t, "Desmond rests.", children), [], t);
+  const out = await split("teacher", text, "2027-02-03", [], { cards: [{ kind: "today", child: "Desmond Achebe", action: "Desmond does not write the date on the board today." }] });
+  assert.deepEqual(out.map((c) => [c.child, c.action]), [["Desmond Achebe", "Desmond does not write the date on the board today."], ["Katya Petrova", "Katya writes the date today."]]);
 });

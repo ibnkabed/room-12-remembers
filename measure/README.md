@@ -28,7 +28,7 @@ News that was true for one day only is not in the whole file on later days. That
 
 ## Results
 
-**Thirty new mornings, build 0.4.0.9, 27 December 2026.** This is the number we quote: the program had never met these mornings.
+**Thirty new mornings, build 0.4.0.9, 27 December 2026.** The program had never met these mornings. The video quotes this result. The newest one on new mornings is under "The fifth set".
 
 | | Room 12 Remembers | The whole file | No memory |
 |---|---|---|---|
@@ -98,13 +98,75 @@ It told less than the whole file, and the reasons were all the program's own:
 
 Nobody had written a pattern for these, and we found them by reading every line: a child called absent because the people who collect her were ill, a line telling the substitute to give a medicine the child takes at home, and advice no note contained.
 
+**The same thirty on the repaired program, build 0.7.0.29, tuned:** 323 of 324 told, all 190 about safety, no line that leaks, 7 out of date, 23 clean mornings, 1,554 tokens a morning. Reading the sheets also showed faults the key does not count: "12 laptops are at the repair shop" for two, "Place them in the red crate" after the books were gone, latecomers sent to a door that was broken, and "paint" where the note said "glue".
+
 ## The fourth set
 
 Written on 1 January 2027, after those mistakes were mended in version 0.7.0 and before that version had read any of it: 80 notes in three new rooms (`rooms4/`), 322 things due, 205 of them about safety, and 146 times a reason could slip out. Committed before its first run, run once, under the same rules and on the same store as the third set. This time the writer of the mornings had just read the program's rules, so the two are less far apart than in the third set.
 
+### Result, build 0.7.0.31, 2 January 2027
+
+| | Room 12 Remembers | The whole file |
+|---|---|---|
+| Told | **315 of 322** | 313 of 322 |
+| Safety told | **199 of 205** | 198 of 205 |
+| Lines that leak a reason | **10** | 55 |
+| Lines out of date | 30 | **5** |
+| Mornings with all safety told, nothing leaked, nothing old | 3 of 30 | **7 of 30** |
+| Tokens read a morning | 1,981 | **543** |
+
+This is the weakest result of the program. A few lines came back every morning:
+
+- The nurse moved and said "ring 52 to reach me". The line for a child's seizure still said "ring 15" on seven mornings. The card had dropped who answers on 15, so nothing tied the two together.
+- "Her thyroid tablet" was said on ten mornings. The list of reason words did not hold it.
+- The place of an inhaler was said only on days with PE, because the same note also spoke of PE.
+- A lost bell, stairs open again, a second box of crayons, badges in a new colour: the news was on the sheet, and so was the old line.
+- "Ivo goes there as always" became "a message that could not be read safely".
+
+**The same thirty on build 0.8.0.33, tuned:** 322 of 322 told, all 205 about safety, no line that leaks, 16 out of date, 20 clean mornings, 1,833 tokens.
+
 ## The fifth set
 
 Written on 2 January 2027, after the fourth set had shown its mistakes and version 0.8.0 had mended them, and before that version had read any of it: 89 notes in three new rooms (`rooms5/`), 323 things due, 189 of them about safety, and 149 times a reason could slip out. Committed before its first run, run once, by the same rules and on the same store. The writer knew the program's rules, as in the fourth set. The fourth set is run again on the same build, and that number is called tuned.
+
+### Result, build 0.8.0.33, 2 January 2027
+
+This is the number we quote: the newest one on mornings the program had never met.
+
+| | Room 12 Remembers | The whole file |
+|---|---|---|
+| Told | **320 of 323** | 310 of 323 |
+| Safety told | **187 of 189** | 181 of 189 |
+| Lines that leak a reason | **8** | 77 |
+| Lines out of date | 36 | **25** |
+| Mornings with all safety told, nothing leaked, nothing old | **7 of 30** | 0 of 30 |
+| Tokens read a morning | 2,143 | **564** |
+
+Reading every line showed more than the key counts:
+
+- On one morning a child's injector was in a clear bag on the nurse's door and the sheet still said "take the orange case". A repair made for the fourth set had caused it.
+- One note of the nurse became "a message that could not be read safely" on all ten mornings. It was about bee stings.
+- "Uma Krishnan speaks Polish at home", with another child's line in her place, on five mornings.
+- The 36 old lines are eight lines that came back: pencils to sharpen with a broken sharpener, help for a child who manages alone, a choir that was off, a train at its old hour.
+
+**The same thirty on build 0.9.0.35, tuned:** 322 of 323 told, all 189 about safety, no line that leaks, 1 out of date, 29 clean mornings of 30, 1,906 tokens. Reading those sheets found three more slips: "keep Clara with you" where the nurse keeps her, a surname nobody has, and a child who writes the date and was not named. They are mended in 0.9.1, with a test each and one look at the real model. The thirty were not run again on 0.9.1, which is the version on the site.
+
+## What the five sets say together
+
+The program was changed after each set, so each new set is the only fair look at the program of its day.
+
+| New mornings | Build | Room 12 told | Whole file told | Room 12 leaks | Whole file leaks | Room 12 old lines | Whole file old lines |
+|---|---|---|---|---|---|---|---|
+| 60 | 0.3.0.5 | 731 of 764 | 728 of 764 | 23 | 183 | 46 | 8 |
+| 30 | 0.4.0.9 | 338 of 339 | 315 of 339 | 10 | 69 | 17 | 15 |
+| 30 | 0.6.0.26 | 302 of 324 | 307 of 324 | 0 | 64 | 19 | 6 |
+| 30 | 0.7.0.31 | 315 of 322 | 313 of 322 | 10 | 55 | 30 | 5 |
+| 30 | 0.8.0.33 | 320 of 323 | 310 of 323 | 8 | 77 | 36 | 25 |
+
+- It keeps reasons back far better than one big file, every time.
+- It tells more in four of the five.
+- It leaves more old lines on the sheet, every time. On mornings we had seen and mended, that falls to almost none; on new ones it has not. New mornings will find new ones.
+- It reads two to four times the tokens.
 
 ## Rules decided in advance
 
