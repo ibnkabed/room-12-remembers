@@ -1,7 +1,7 @@
-// Checks the key itself, before anything is measured and without a model: npm run measure:check [-- second|third|fourth]
+// Checks the key itself, before anything is measured and without a model: npm run measure:check [-- second|third|fourth|fifth]
 import { DATES, morning } from "./key.js";
 import { score } from "./score.js";
-const { ROOMS } = await import(process.argv.includes("fourth") ? "./rooms4/index.js" : process.argv.includes("third") ? "./rooms3/index.js" : process.argv.includes("second") ? "./rooms2/index.js" : "./rooms/index.js");
+const { ROOMS } = await import(process.argv.includes("fifth") ? "./rooms5/index.js" : process.argv.includes("fourth") ? "./rooms4/index.js" : process.argv.includes("third") ? "./rooms3/index.js" : process.argv.includes("second") ? "./rooms2/index.js" : "./rooms/index.js");
 
 const faults = [];
 let due = 0, safety = 0, mornings = 0, secrets = 0;

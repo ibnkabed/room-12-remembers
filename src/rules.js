@@ -9,11 +9,11 @@ export const REASONS = new RegExp(
   "therap|diagnos|syndrome|disorder|surgery|surgical|\\boperation\\b|operated on|fractur|hospital|concuss|injur|illness|\\bcourt\\b|custody|police|arrest|prison|divorc|" +
   "separated|separation|separating|shelter|homeless|foster|abus|funeral|\\bdied\\b|death|grief|griev|bereav|pregnan|" +
   "cancer|chemo|\\brehab|addict|alcohol|\\bdrunk|self-harm|suicid|evict|deport|asylum|refugee|trauma|stammer|stutter|tourette|\\bdeaf|" +
-  "sickle|\\bwets\\b|incontinen|migraine|infect|in hiding|social (worker|services)|philia\\b|arthrit|mutism|eczema|transplant|\\bclinic|medicat|medical (condition|reason|need)|" +
+  "thyroid|kidney|\\bliver\\b|bladder|\\bbowel|heart (condition|problem|disease|defect)|glass eye|sickle|\\bwets\\b|incontinen|migraine|infect|in hiding|social (worker|services)|philia\\b|arthrit|mutism|eczema|transplant|\\bclinic|medicat|medical (condition|reason|need)|" +
   "probation|injunction|restraining|food (bank|parcel)|free (lunch|meal)|birth (mother|father|parent)|children's home|care home|\\bin care\\b|(support|case|key) worker|(mum|mom|mother|dad|father|parents?|brother|sister|uncle|aunt|partner) (is|are) (not|no longer) allowed|\\bbull(y|ied)", "i");
 
 // The writer says it is not for the classroom. Only a safety card may still leave such a note.
-const STAYS = /\b(do|does|don't|doesn't) (not )?need (this|to know|to do anything)|\bfor my records\b|\b(do not|don't) (discuss|repeat|share (it|this|that|with)\b)|\b(told|said|tells|says)\b[^.!?]*\bin confidence\b|\bnobody (in class )?needs\b|\bconfidential\b|\bno action\b|\bnothing (for|to do for|to do in) (the )?class|\b(do not|don't) (raise|mention) (it|this)\b|\bleave the subject\b/i;
+const STAYS = /\b(do|does|don't|doesn't) (not )?need (this|to know|to do anything)|\bfor my records\b|\b(do not|don't) (discuss|repeat|share (it|this|that|with)\b)|\b(told|said|tells|says)\b[^.!?]*\bin confidence\b|\bnobody (in class )?needs\b(?! to (?!know|hear|do anything|be told))|\bconfidential\b|\bno action\b|\bnothing (for|to do for|to do in) (the )?class|\b(do not|don't) (raise|mention) (it|this)\b|\bleave the subject\b/i;
 
 /** A note that tells somebody to do or avoid something, and was not marked as staying. It may not vanish as private. */
 const ORDER = /\b(please|never|always|must|only|don't|do not|no|not|keep|let|ring|send|give|make sure|ask|sit|watch|avoid|needs? to|has to|have to|none|nothing|nobody|allerg\w*)\b/i;
@@ -29,6 +29,9 @@ const ACTIVITY_WORDS = {
 
 /** "Before PE" limits an instruction to PE. "The art tray" limits nothing. */
 const limits = (text, act) => new RegExp(`(?:^|\\b(?:in|for|during|before|after|at|on|when|if|every|while|doing|has|have)\\b)[^.!?]{0,18}?(?:${act.source})(?! (?:tray|table|corner|box|bag|kit|room|books?|cupboard|shelf|shelves))`, "i").test(text);
+
+/** "Her inhaler is in the top drawer. She takes two puffs before PE": where it is kept holds on every day, not only on the day of PE. */
+const keptSomewhere = (note, act) => String(note).split(SENTENCE).some((p) => !act.test(p) && new RegExp(`\\b(${MEDICINE})\\b`, "i").test(p) && places(p).length > 0);
 
 /** Where a sentence ends. "Mrs." ends none. */
 export const SENTENCE = /(?<=[.!?])(?<!\b(?:Mr|Mrs|Ms|Dr|St)\.)\s+/;
@@ -91,8 +94,22 @@ export const noDose = (action, known) => action.split(SENTENCE).map((p) => {
   return String(known).split(SENTENCE).find((s) => new RegExp(`\\b(${MEDICINE})\\b`, "i").test(s)) || "";
 }).filter(Boolean).join(" ");
 
+/** What a medicine is for gives the illness away: "her thyroid tablet" is "her tablet". So does who a stranger works for. */
+const PLAIN_MEDICINE = new Set("the a an her his their any some one two three own new old other next second first last blue white red green yellow orange purple pink brown grey black small big little large morning afternoon evening daily noon lunchtime eye ear nose nasal spare empty and or with of for her".split(" "));
+export const unlabelled = (action, child) => {
+  const t = action.replace(new RegExp(`\\b(her|his|their|the|a|an) ((?:[a-z-]+ )?)([a-z-]+) (${MEDICINE})\\b`, "gi"), (all, whose, before, label, thing) => PLAIN_MEDICINE.has(label.toLowerCase()) ? all : `${whose} ${before}${thing}`);
+  return child ? t.replace(/ from (?:the |social )?(?:council|services|city|authorit(?:y|ies))\b/gi, "") : t;
+};
+
+/** Advice inside a line: a sentence with no word of the note, words put in somebody's mouth, a roll nobody asked for. The line keeps what the note does say. "If anybody else comes" is this school's own rule. */
+export function trimmed(action, known, children) {
+  const parts = action.split(SENTENCE), quotes = (t) => /(^|\s)["'\u2018\u201c][A-Z]/.test(t);
+  const kept = parts.filter((p) => /\banybody else\b/i.test(p) || !(invented(p, known, children) || (quotes(p) && !quotes(known)) || (/\bmark\b.*\b(present|absent|late)\b/i.test(p) && !/\bmark\b/i.test(known))));
+  return kept.length && kept.length < parts.length ? kept.join(" ") : action;
+}
+
 /** News, as against one more thing that is always true. */
-export const isNews = (text, date) => Boolean(date) || /\b(now|new|any ?more|no longer|chang\w*|moved|instead|used up|broken|broke|cracked|until|today|stopped|gone|used to|here again|back)\b/i.test(text);
+export const isNews = (text, date) => Boolean(date) || /\b(now|new|any ?more|no longer|chang\w*|moved|instead|used up|broken|broke|cracked|until|today|stopped|gone|used to|here again|back|again|lost|missing|stuck|ran out|run out|runs out|dead|died|cancelled|this week)\b/i.test(text);
 
 const COUNT = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 const counts = (t) => [...String(t).matchAll(/(?<![:.\d])\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+([a-z]{3,}s)\b/gi)].map((m) => ({ n: COUNT[m[1].toLowerCase()] ?? Number(m[1]), word: m[1], of: m[2].toLowerCase(), at: m.index }));
@@ -112,10 +129,34 @@ export function counted(action, text, children) {
 /** Both lines count the same things and do not agree how many. */
 export const recounted = (newer, older) => counts(newer).some((a) => counts(older).some((b) => a.of === b.of && a.n !== b.n));
 
-/** What the note calls broken: a sentence that sends somebody there is wrong. */
+/** What the note calls broken, lost or used up: a sentence that sends somebody there is wrong. */
 export function broken(text) {
-  return [...plain(text).matchAll(/\b(?:the|our|my|[a-z]+'s) ((?:[a-z]+ )?[a-z]+) (?:is|are) (?:broken|out of order|blocked|jammed|used up|all gone)\b/g)].map((m) => m[1]);
+  const t = plain(text), things = [...t.matchAll(/\b(?:the|our|my|[a-z]+'s) ((?:[a-z]+ )?[a-z]+) (?:is|are|has|have) (?:broken|out of order|blocked|jammed|stuck|lost|missing|gone|dead|used up|all gone|run out)\b/g)].map((m) => m[1]);
+  for (const m of t.matchAll(/\b(?:lost|broke|has broken) (?:her|his|their|my|our) ([a-z]+)(?: ([a-z]+))?/g)) things.push(m[1]);
+  return things;
 }
+/** What the note calls open or mended again: a line that calls it closed or broken has ended. */
+export const reopened = (text) => [...plain(text).matchAll(/\b(?:the|our|my) ((?:[a-z]+ )?[a-z]+) (?:is|are|works?) (?:now )?(?:open|mended|repaired|fixed|back|working|free)?(?: ?again)?\b/g)].filter((m) => /\b(open|mended|repaired|fixed|back|working|free|again)$/.test(m[0])).map((m) => m[1]);
+export const closedFor = (action, things) => things.some((x) => new RegExp(`\\b${x}\\b[^.!?]*\\b(closed|locked|shut|broken|blocked|stuck|out of order)\\b`).test(plain(action)));
+
+/** "Ring 52 to reach me": the writer's own number. */
+export function ownNumber(text) {
+  const t = plain(text).replace(/\b(\d+) (?=\d)/g, "$1");
+  return (/\b(?:ring|call|phone|dial|reach|get)\b[^.!?]*?\b(?:me|us)\b(?: [a-z]+){0,2} (?:on|at) (\d{2,})\b(?![:.]\d)/.exec(t) || /\b(?:ring|call|phone|dial) (\d{2,}) (?:to (?:reach|get|find)|for) (?:me|us)\b/.exec(t)
+    || /\bmy (?:new )?(?:number|extension|phone|line) (?:is|has changed to) (?:now )?(\d{2,})\b/.exec(t) || /\bi have (?:a new|another|a different) (?:number|extension|phone|line)\b[^\d.!?]*(\d{2,})\b/.exec(t))?.[1] || "";
+}
+/** "Ring 15" says to ring nobody. The note said "ring me on 15", so the line says who answers, and a new number finds it again. */
+export const whose = (action, number, called) => !number ? action : action.split(SENTENCE).map((p) => plain(p).includes(called) ? p : p.replace(new RegExp(`\\b(ring|call|phone|dial) (?:(?:on|at) )?${number}\\b(?![:.]\\d)`, "gi"), `$1 ${called} on ${number}`)).join(" ");
+/** The line with the desk's new number, or "" when it does not ring that desk on another one. */
+export const renumbered = (action, number, called) => {
+  const again = action.replace(new RegExp(`\\b((?:ring|call|phone|dial)s? ${called}(?: [a-z]+){0,3}? (?:on|at) )(\\d{2,})\\b(?![:.]\\d)`, "gi"), `$1${number}`);
+  return again === action ? "" : again;
+};
+
+/** Both speak of the same thing and give it another hour. */
+const hours = (t) => [...new Set(plain(t).match(/\b\d{1,2}[:.]\d\d\b/g) || [])];
+export const retimed = (newer, older, children) => hours(newer).length === 1 && hours(older).length === 1 && hours(newer)[0] !== hours(older)[0] && shared(newer, older, children) > 0;
+export const newHour = (older, newer) => older.replace(/\b\d{1,2}[:.]\d\d\b/g, hours(newer)[0]);
 
 /** The sentences of an older instruction that the new one does not carry. */
 export function lostParts(older, newer, children) {
@@ -142,6 +183,10 @@ export function untold(whole, said, children) {
   });
 }
 
+const takes = (action, child) => {
+  const who = `(?:him|them|her(?= (?:at|today|from|on|every|instead|home|herself|himself|up)\\b| ?[.,;]|$)|${child.split(" ")[0].toLowerCase()}\\b)`;
+  return new RegExp(`\\b(?:collects?|fetch(?:es)?|picks?(?: up)?|picking(?: up)?|takes?) (?:only )?${who}(?! (?:to|for)\\b)(?!'s)|\\bcollected by\\b|\\b(?:goes?|walks?) home (?:with|alone)\\b`).test(plain(action)) && !/\btakes? (?:him|her|them|[a-z]+) (?!home\b)/.test(plain(action));
+};
 /** Names that are also words count only with a capital letter; a hurried hand writes the others small. */
 const ALSO_WORDS = new Set("will may mark grace rose hope art bill faith joy ivy frost hart cole pike brown green white black young long short day".split(" "));
 export const childrenIn = (text, children) => children.filter((c) =>
@@ -160,10 +205,13 @@ export function isPrivateQuestion(text, children) {
 export function tidy(raw, { note, from, date, text, children, existing = {}, called, learnedBy = "" }) {
   const old = Object.values(existing);
   const cards = [];
+  let same = null;
   for (const c of Array.isArray(raw) ? raw : []) {
     const action = String(c.action || "").trim();
     // An old card said again is not news, and neither is one in new words about another child than the note names.
-    if (action && old.some((o) => plain(o.action) === plain(action) || (o.child && childrenIn(text, children).length && !childrenIn(text, [o.child]).length && alike(o.action, action) > 0.7))) continue;
+    const held = action && old.find((o) => plain(o.action) === plain(action));
+    if (held) { if (!held.child || childrenIn(text, [held.child]).length) same ??= held; continue; }
+    if (action && old.some((o) => (o.child && childrenIn(text, children).length && !childrenIn(text, [o.child]).length && alike(o.action, action) > 0.7))) continue;
     let kind = ["safety", "today", "useful", "private", "absent", "back"].includes(c.kind) ? c.kind : "useful";
     let child = children.find((n) => plain(n) === plain(c.child)) || (childrenIn(action || text, children).length === 1 ? childrenIn(action || text, children)[0] : "");
     // "Liya will translate for him": for whom, if the line names no child and the note names one?
@@ -180,11 +228,12 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
     // A safety card gives way only to news about the same child, never to a substitute's lesson.
     replaces = replaces.filter((o) => o.kind !== "safety" || (!learnedBy && o.child === child));
     if (!silent && replaces.some((o) => o.kind === "safety")) kind = "safety";
+    if (!learnedBy && child && kind !== "safety" && !silent && takes(action, child)) kind = "safety"; // with whom a child leaves is never a detail
     if (date && kind === "useful") kind = "today";
     if (!date && kind === "today") kind = "useful";
     // A limit counts only when the note itself speaks of it. Today's news is true today.
     const days = date ? [] : (c.days || []).filter((d) => DAYS.includes(d) && plain(text).includes(plain(d)));
-    const activity = !date && ACTIVITY_WORDS[c.activity] && limits(text, ACTIVITY_WORDS[c.activity]) ? c.activity : "";
+    const activity = !date && ACTIVITY_WORDS[c.activity] && limits(text, ACTIVITY_WORDS[c.activity]) && !(kind === "safety" && keptSomewhere(text, ACTIVITY_WORDS[c.activity])) ? c.activity : "";
     const twin = action && cards.find((o) => o.action && alike(o.action, action) > 0.7);
     if (twin) { // said once, under the stronger kind
       if (kind === "safety") twin.kind = "safety";
@@ -192,11 +241,13 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
       continue;
     }
     const before = replaces.map((o) => o.action).join(" ");
-    cards.push({ note, from, date, kind, child, action: silent ? "" : named(bothNames(onlyNewPlace(newPlace(writer(noDose(turned(action, text, children), `${text} ${before}`), called), before), before, text, children), text, children), child), days, activity, replaces: replaces.map((o) => o.id), learnedBy });
+    cards.push({ note, from, date, kind, child, action: silent ? "" : unlabelled(named(bothNames(onlyNewPlace(newPlace(writer(noDose(turned(action, text, children), `${text} ${before}`), called), before), before, text, children), text, children), child), child), days, activity, replaces: replaces.map((o) => o.id), learnedBy });
   }
   // A drill with no name frightens a class. The event is no secret, so the line says it.
   const event = String(text || "").match(EVENT)?.[0], said = cards.filter((c) => c.action);
   if (event && said.length && !said.some((c) => plain(c.action).includes(plain(event)))) said[0].action = `${event[0].toUpperCase()}${event.slice(1)}: ${said[0].action}`;
+  // "He goes there as always": what was said before is said again, and that is an answer.
+  if (!cards.length && same) cards.push({ note, from, date, kind: same.kind, child: same.child, action: same.action, days: date ? [] : same.days, activity: same.activity, replaces: [same.id], learnedBy });
   if (!cards.length) cards.push(unread(note, from, date, called)); // no note vanishes without a word
   // Kept means a note that said nothing. One that gave its instruction is not counted again for its reason.
   const told = cards.some((c) => c.action);
@@ -370,7 +421,7 @@ export const inOrder = (said) => {
   return said.filter((c) => c.kind === "safety" || c.kind === "today" || due(c)).sort((a, b) => rank(a) - rank(b));
 };
 
-const APART = new Set("may now can allow allowed please again always talk sit sits sitting let next near beside together apart separate separated seat seated seats table tables does do not don't never each other keep".split(" "));
+const APART = new Set("may now can partner partners pair pairs allow allowed please again always talk sit sits sitting let next near beside together apart separate separated seat seated seats table tables does do not don't never each other keep".split(" "));
 /** The two children a line is about when it says nothing but how they sit. */
 export const pairOf = (action, children) => { const names = childrenIn(action, children); return names.length > 1 && meaning(action, children).every((w) => APART.has(w)) ? names.join() : ""; };
 /** One line keeps two children apart and the other lets them sit together, or the other way round. Each may say something else beside it. */

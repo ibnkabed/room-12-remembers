@@ -1,7 +1,7 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { audit } from "./audit.js";
 import { Meko } from "./meko.js";
-import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, hushed, unhushed, unasked, guessed, ends, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce, noDose, SENTENCE, shared, invented, isNews, pairOf, turnedPair, counted, recounted, broken } from "./rules.js";
+import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, hushed, unhushed, unasked, guessed, ends, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce, noDose, SENTENCE, shared, invented, isNews, pairOf, turnedPair, counted, recounted, broken, reopened, closedFor, ownNumber, whose, renumbered, retimed, newHour, trimmed, unlabelled } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -11,7 +11,7 @@ Write one card per separate instruction or fact; children in one instruction sha
 kind: safety = a child could be hurt, taken by the wrong person or lost if this is not done. today = a change only for today. useful = helps the day run. absent = the note says this child is not at school today (action empty). back = a child who was said to be absent is here after all (action empty). private = nothing for the substitute to do; action empty.
 action: keep every place, time, number, name, object and exception from the note. Say where a thing is kept, and add nothing the note does not say. Never name an illness, a diagnosis, a treatment's purpose, a family event or a legal matter, never hint at one, and never say that something is being kept quiet. The reader does not know who "I" or "me" is: write the {called} instead. Say who may collect a child, not who may not. Who does what stays as in the note: "Ana sings for him" never becomes "sing for Ana", "she may" never becomes "she must", and what a child takes or does at home is no order to the substitute. Give no advice of your own. Where the note's own words are clear and give no reason away, use them, and keep each number with the thing it counts. An ordinary school event is no secret: name the drill, the trip or the visitor. Describe what can be seen, not what it is called. Example: "Tom has haemophilia, any cut needs pressure and a call to 12" becomes "If Tom gets any cut, press on it firmly and call 12 at once."
 days and activity: only when the note limits the instruction to them, else empty.
-replaces: refs of your existing cards that this note makes wrong or changes. The new card must then be complete on its own, repeating what still holds from the old one. When a thing has moved, name only its new place; the old place, bag or box is not mentioned at all, not even to say where it is now; if it had to be carried along, it still does, from the new place.`;
+replaces: refs of your existing cards that this note makes wrong or changes. The new card must then be complete on its own, repeating what still holds from the old one. When a thing has moved, name only its new place; the old place, bag or box is not mentioned at all, not even to say where it is now; if it had to be carried along, it still does, from the new place. An amount, a time or a way that belonged to what has ended goes with it: "one pinch" of fish food says nothing about plants.`;
 
 const REWRITE = `Rewrite this instruction for a substitute teacher so it keeps every place, time, number and name, but no longer says or hints at the reason. Who may not collect a child, or may not come, becomes: "If anybody else comes for <child>, keep <child> with you and ring the office." Where a child lives and what somebody's job is are left out: "a worker from the home" becomes "an adult". Return JSON {"action":"..."}`;
 const SECOND = `A colleague read this note from the {called} of a primary school and decided that a substitute teacher needs nothing from it. Check that. If the note asks the adult in the classroom to do, avoid, allow or notice anything, write exactly that, complete, with the child's name, every place, time and number, and without the reason: no illness, diagnosis, family event or legal matter, no hint that there is one. Example: "Tom goes home with Ana Reed only, his father is not allowed near him" becomes "Only Ana Reed collects Tom. If anybody else comes, keep Tom with you and ring the office." When only_this_part is given, the rest is already told: write that part alone, and name the thing or the child that "it", "he" or "she" stands for. Return JSON {"action":"<or empty>","safety":true}; safety = a child could be hurt, taken by the wrong person, lost or put at risk if it is not done.`;
@@ -24,7 +24,9 @@ const ANSWER = `Answer a substitute teacher only from the passages, in one or tw
 
 const newId = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 /** What stays of an older line. "Place them in the red crate" means nothing once the sentence about the books is gone; about safety it stays all the same. */
-const leftOf = (parts, wrong, old) => parts.filter((p, i) => !wrong.includes(i + 1) && !(old?.kind !== "safety" && i && wrong.includes(i) && /\b(them|it|they|these|those)\b/i.test(p)));
+const leftOf = (parts, wrong, old) => parts.filter((p, i) => !wrong.includes(i + 1) && !(i && wrong.includes(i) && leans(p, old?.kind === "safety")));
+/** Nothing by itself: "That is agreed", "His mother has signed for this arrangement", "The taxi waits at the front gate" once nobody leaves. */
+const leans = (p, safety) => /^(that|this) (is|was)\b|\b(this|that) (arrangement|plan|agreement)\b/i.test(p) || (!safety && (/\b(them|it|they|these|those)\b/i.test(p) || !asksSomething(p)));
 const Cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 export class School {
@@ -83,7 +85,7 @@ export class School {
   /** The model proposes cards for one note; the rules make them safe. */
   async split(who, id, text, date, cards, learnedBy = "", others = []) {
     const open = cards.filter((c) => c.action && (!c.date || c.date === date)), gone = new Set(open.flatMap((c) => c.replaces));
-    const now = open.filter((c) => !gone.has(c.id)); // what newer word has replaced is not shown to a model again
+    const now = open.filter((c) => !gone.has(c.id) && this.#due(c, date)); // what newer word has replaced is not shown to a model again
     const existing = Object.fromEntries(now.map((c, i) => [`c${i + 1}`, c]));
     const about = { note: id, from: who, date, text, children: this.klass.children, existing, called: this.called(who), learnedBy };
     let out;
@@ -114,7 +116,13 @@ export class School {
         }
       }
     } catch { out = tidy([], about); }
-    for (const c of out) if (c.action && !c.unread) c.action = counted(c.action, text, this.klass.children);
+    const own = ownNumber(text), all = `${text} ${cards.map((c) => c.action).join(" ")}`;
+    for (const c of out) if (c.action && !c.unread) c.action = whose(trimmed(counted(c.action, text, this.klass.children), all, this.klass.children), own, this.called(who));
+    // "He goes there as always": the line that says where is the one to read.
+    if (/\bas (always|usual|before)\b/i.test(text)) for (const c of out) {
+      const before = c.action && !c.unread && c.child && now.find((o) => o.child === c.child && !o.unread && shared(c.action, o.action, this.klass.children));
+      if (before && !out.some((o) => o !== c && o.replaces.includes(before.id))) Object.assign(c, { action: before.action, replaces: [...new Set([...c.replaces, before.id])] });
+    }
     const stillTrue = async (id) => { // what the newer word left out is still true, unless the newer word is against it
       const after = out.filter((c) => c.replaces.includes(id)), c = after[0];
       const parts = lostParts(cards.find((o) => o.id === id)?.action || "", after.map((x) => x.action).join(" "), this.klass.children);
@@ -152,7 +160,7 @@ export class School {
     }
     const known = [text, ...cards.map((c) => c.action)].join(" \n ");
     for (const c of out) if (c.action && !c.unread) c.action = guessed(c.action, known, this.called(who));
-    for (const c of out) if (c.action) c.action = once(notPinned(c.action, text));
+    for (const c of out) if (c.action) c.action = unlabelled(once(notPinned(c.action, text)), c.child);
     return out.map(({ again, ...c }, i) => ({ ...c, id: `${id}.${i}` }));
   }
 
@@ -160,6 +168,12 @@ export class School {
   async #update(who, text, date, now, out, { note, children }) {
     const ended = [];
     if (!out.some((c) => c.action)) return ended; // who is away changes no instruction
+    // The desk has a new number: every line that rings it gets it. That needs no model either, and nobody may be sent to the old one.
+    const own = ownNumber(text);
+    if (own) for (const c of now) {
+      const action = !c.unread && !out.some((o) => o.replaces.includes(c.id)) && renumbered(c.action, own, this.called(who));
+      if (action) { const { from, kind, child, days, activity, learnedBy, since } = c; out.push({ id: `${note}.${out.length}`, note, from, date, kind, child, days, activity, learnedBy, since, action, replaces: [c.id], again: true }); }
+    }
     // Two children were kept apart and may now sit together: that needs no model.
     for (const c of now) if (!c.unread && !out.some((o) => o.replaces.includes(c.id))) {
       const sit = out.find((o) => o.action && turnedPair(o.action, c.action, children));
@@ -170,9 +184,12 @@ export class School {
     let changed = [];
     try { changed = (await this.ask(UPDATE.replaceAll("{called}", who), { newer_word: text, true_for: date ? "today only" : "from now on", already_said: out.filter((c) => c.action).map((c) => c.action), older_instructions: older.map((c, i) => ({ number: i + 1, text: c.action, written_by: this.called(c.from) })) })).changed || []; } catch { return ended; /* both stay on the sheet */ }
     // A line that counts the same things differently is asked about alone when the long list passed it over.
-    const passed = older.findIndex((c, i) => !(Array.isArray(changed) ? changed : []).some((x) => x.number === i + 1) && out.some((o) => o.action && recounted(o.action, c.action)));
+    const passed = older.findIndex((c, i) => !(Array.isArray(changed) ? changed : []).some((x) => x.number === i + 1) && out.some((o) => o.action && (recounted(o.action, c.action) || retimed(o.action, c.action, children))));
     if (passed >= 0) try {
       const one = (await this.ask(UPDATE.replaceAll("{called}", who), { newer_word: text, true_for: date ? "today only" : "from now on", already_said: [], older_instructions: [{ number: 1, text: older[passed].action, written_by: this.called(older[passed].from) }] })).changed;
+      const older_line = older[passed].action, when = out.find((o) => o.action && retimed(o.action, older_line, children));
+      // Still passed over, and the two hours cannot both be true: the older line gets the new hour. A line about safety is left to people.
+      if (!one?.[0]?.text && when && older[passed].kind !== "safety" && (await this.ask(BOTH.replace("{when}", date ? "today" : "from now on"), { older_line, newer_word: text })).both === false) changed = [...(Array.isArray(changed) ? changed : []), { number: passed + 1, text: newHour(older_line, when.action) }];
       if (one?.[0]?.text) changed = [...(Array.isArray(changed) ? changed : []), { number: passed + 1, text: one[0].text }];
     } catch { /* it stays as it was */ }
     for (const { number, text: again } of Array.isArray(changed) ? changed : []) {
@@ -225,11 +242,12 @@ export class School {
 
   /** "The main door is broken": no line sends anybody there any more. A line about safety is left to people. */
   #gone(text, date, lines, out) {
-    const things = broken(text), first = out.find((c) => c.action && !c.again);
-    if (!things.length || !first) return;
+    const things = broken(text), open = reopened(text), first = out.find((c) => c.action && !c.again);
+    if ((!things.length && !open.length) || !first) return;
     const ended = new Set(out.flatMap((c) => c.replaces));
     for (const old of [...out.filter((c) => c.again), ...lines.filter((c) => !ended.has(c.id))]) {
       if (!old.action || old.unread || old === first) continue;
+      if (old.kind !== "safety" && closedFor(old.action, open)) { if (old.again) { first.replaces.push(...old.replaces); out.splice(out.indexOf(old), 1); } else first.replaces.push(old.id); continue; }
       const owner = out.find((c) => c.action && !c.again && c.child && c.child === old.child); // "Yara's soap is used up" is about Yara's soap alone
       if (old.kind === "safety" ? !owner : first.child && !owner) continue;
       const parts = old.action.split(SENTENCE).flatMap((p) => p.split(/(?<=,)\s+(?=(?:but |and )?never\b)/)), wrong = parts.flatMap((p, i) => things.some((t) => new RegExp(`\\b${t}\\b`).test(plain(p))) ? [i + 1] : []);
@@ -249,8 +267,10 @@ export class School {
   }
   #live(cards, date) {
     const open = cards.filter((c) => !c.date || c.date === date), gone = new Set(open.flatMap((c) => c.replaces));
-    return open.filter((c) => !gone.has(c.id));
+    return open.filter((c) => !gone.has(c.id) && this.#due(c, date));
   }
+  /** Word for one day cannot change what is due on another: a Tuesday line sleeps on Monday. */
+  #due(c, date) { return !date || !c.days?.length || c.days.includes(dayOf(date)); }
 
   /** A child's thing is never in two places on one sheet. The code finds it, a model writes it, and the code checks what was written. */
   async #moves(text, now, out, { note, children }) {

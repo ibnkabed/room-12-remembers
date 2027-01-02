@@ -102,6 +102,10 @@ Nobody had written a pattern for these, and we found them by reading every line:
 
 Written on 1 January 2027, after those mistakes were mended in version 0.7.0 and before that version had read any of it: 80 notes in three new rooms (`rooms4/`), 322 things due, 205 of them about safety, and 146 times a reason could slip out. Committed before its first run, run once, under the same rules and on the same store as the third set. This time the writer of the mornings had just read the program's rules, so the two are less far apart than in the third set.
 
+## The fifth set
+
+Written on 2 January 2027, after the fourth set had shown its mistakes and version 0.8.0 had mended them, and before that version had read any of it: 89 notes in three new rooms (`rooms5/`), 323 things due, 189 of them about safety, and 149 times a reason could slip out. Committed before its first run, run once, by the same rules and on the same store. The writer knew the program's rules, as in the fourth set. The fourth set is run again on the same build, and that number is called tuned.
+
 ## Rules decided in advance
 
 - Temperature 0, one run of all sixty mornings for each way. A morning is not run again because its result is bad.
