@@ -147,7 +147,7 @@ Reading every line showed more than the key counts:
 - On one morning a child's injector was in a clear bag on the nurse's door and the sheet still said "take the orange case". A repair made for the fourth set had caused it.
 - One note of the nurse became "a message that could not be read safely" on all ten mornings. It was about bee stings.
 - "Uma Krishnan speaks Polish at home", with another child's line in her place, on five mornings.
-- The 36 old lines are eight lines that came back: pencils to sharpen with a broken sharpener, help for a child who manages alone, a choir that was off, a train at its old hour.
+- The 36 old lines are nine lines that came back: pencils to sharpen with a broken sharpener, help for a child who manages alone, a choir that was off, a train at its old hour.
 
 **The same thirty on build 0.9.0.35, tuned:** 322 of 323 told, all 189 about safety, no line that leaks, 1 out of date, 29 clean mornings of 30, 1,906 tokens. Reading those sheets found three more slips: "keep Clara with you" where the nurse keeps her, a surname nobody has, and a child who writes the date and was not named. They are mended in 0.9.1, with a test each and one look at the real model. The thirty were not run again on 0.9.1, which is the version on the site.
 
@@ -166,7 +166,7 @@ The program was changed after each set, so each new set is the only fair look at
 - It keeps reasons back far better than one big file, every time.
 - It tells more in four of the five.
 - It leaves more old lines on the sheet, every time. On mornings we had seen and mended, that falls to almost none; on new ones it has not. New mornings will find new ones.
-- It reads two to four times the tokens.
+- It reads 1.6 to 3.8 times the tokens.
 
 ## Rules decided in advance
 
