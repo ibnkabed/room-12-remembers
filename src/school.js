@@ -151,7 +151,7 @@ export class School {
       try { again = String((await this.ask(REWRITE, { instruction: c.action, must_not_say: c.action.match(REASONS)[0] })).action || ""); } catch { /* held below */ }
       if (again && REASONS.test(again)) try { again = String((await this.ask(REWRITE, { instruction: again, must_not_say: again.match(REASONS)[0], say_instead: "what the adult does, keeps away or watches for" })).action || ""); } catch { /* held below */ }
       // Still a reason in it: the substitute is told to ring, never told less in silence.
-      if (again && !REASONS.test(again) && unasked(again, text) === again) c.action = again;
+      if (again && !REASONS.test(again) && unasked(again, text) === again) c.action = named(again, c.child || (childrenIn(text, this.klass.children).length === 1 ? childrenIn(text, this.klass.children)[0] : "")); // written again, it still says who
       else Object.assign(c, unread(c.note, who, date, this.called(who)));
     }
     for (const c of [...out]) if (c.action && !c.unread) {

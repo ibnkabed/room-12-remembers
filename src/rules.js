@@ -461,6 +461,8 @@ export function decide(cards, date, activities) {
   const inside = (a, b) => {
     const x = meaning(a.action, []), y = words(b.action), numbers = (t) => plain(t).match(/\b\d+([:.]\d+)?\b/g) || [], there = new Set(numbers(b.action));
     if (!numbers(a.action).every((n) => there.has(n))) return false; // a time or a number is never lost
+    if (ALONG.test(plain(a.action)) && !ALONG.test(plain(b.action))) return false; // nor that a thing goes where the class goes
+    if (places(a.action).some((p) => !words(p).size || [...words(p)].some((w) => !y.has(w)))) return false; // nor where a thing is
     if (x.length && x.filter((w) => y.has(w)).length / x.length >= 0.8) return true;
     // Two cards of one note, one of them an older line put right: most of the words will do, but every number and every "not" must be there.
     const p = roots(a.action, [a.child]), hard = (t) => plain(t).match(/\b(\d+([:.]\d+)?|no|not|never|only|nobody)\b|n't\b/g) || [], kept = new Set(hard(b.action));

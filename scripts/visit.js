@@ -24,6 +24,7 @@ check(`the room says its version (${room.version})`, room.copies && room.version
 const t1 = Date.now(), one = await see(me(`sheet?date=${MON}`)), took = Date.now() - t1;
 check(`a new visitor has the sheet in ${took} ms`, one.first?.length === 5 && took < 8000, one);
 check("Leo: no nuts, and the injector's new place", says(one, "Leo", "nut") && says(one, "white box") && !says(one, "red bag"), one);
+check("where the injector is, and that it goes along", says(one, "white box", "desk") && says(one, "white box", "wherever the class goes"), one);
 check("Sam, Owen, Noah and the drill", says(one, "Sam", "114") && says(one, "Owen", "10:30", "partner") && says(one, "Noah", "aunt|Carol") && says(one, "10:15"), one);
 check("two things are kept", one.kept?.reduce((n, k) => n + k.count, 0) === 2, one.kept);
 const leo = lines(one).find((l) => /white box/.test(l.text)), why = await see(me(`why?date=${MON}&line=${leo?.n}&card=${leo?.id}`));

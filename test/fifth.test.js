@@ -1,7 +1,7 @@
 // What the fifth set of mornings showed, each mistake with its own test.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { aloneNow, keepAway, onHisOwn, takesOver, untold, allClear, bothNames, broken, meets, moved, moveHour, noGuess, notOurs, orphaned, recoloured, REASONS, unshared, rightNames, unnamed, withMe } from "../src/rules.js";
+import { decide, aloneNow, keepAway, onHisOwn, takesOver, untold, allClear, bothNames, broken, meets, moved, moveHour, noGuess, notOurs, orphaned, recoloured, REASONS, unshared, rightNames, unnamed, withMe } from "../src/rules.js";
 import { School } from "../src/school.js";
 
 const children = ["Anouk Visser", "Tomasz Zielinski", "Wanda Kowal", "Uma Krishnan", "Katya Petrova", "Pedro Alves", "Leif Hansen", "Nils Bergman", "Orla Byrne", "Emeka Nwosu", "Flora Jessop", "Yusuf Demir", "Viktor Orlov", "Sofie Jensen", "Desmond Achebe"];
@@ -121,4 +121,16 @@ test("with me is with the nurse, a surname is not made up, and no child is passe
   for (const t of ["Desmond has a cold. Katya is ill.", "Desmond is off. Katya has asthma."]) assert.deepEqual(unnamed(t, "Desmond rests.", children), [], t);
   const out = await split("teacher", text, "2027-02-03", [], { cards: [{ kind: "today", child: "Desmond Achebe", action: "Desmond does not write the date on the board today." }] });
   assert.deepEqual(out.map((c) => [c.child, c.action]), [["Desmond Achebe", "Desmond does not write the date on the board today."], ["Katya Petrova", "Katya writes the date today."]]);
+});
+test("a line written again without its reason still says who it is about", async () => {
+  const school = new School({ klass: { children, desks }, meko: {}, packs: {}, ask: async (s, i) => "existing_cards" in i ? { cards: [{ kind: "safety", child: "", action: "Katya needs help with her coat after her surgery." }] } : "must_not_say" in i ? { action: "If she needs help with her coat, help her." } : {} });
+  const [c] = await school.split("nurse", "n", "Katya Petrova had surgery in December. She needs help with her coat.", "", []);
+  assert.equal(c.action, "Katya Petrova: If she needs help with her coat, help her.");
+});
+test("a fuller line never swallows where a thing is, or that it goes along with the class", () => {
+  const line = (id, action) => ({ ...card(id, "nurse", action, { kind: "safety", child: "Anouk Visser" }), note: "n" });
+  const said = (...c) => decide(c, "2027-02-01", []).said.map((x) => x.id);
+  assert.deepEqual(said(line("a", "No nuts on Anouk's table. Keep Anouk's pen in the white box on the teacher's desk."), line("b", "The white box with Anouk's pen goes wherever the class goes. No nuts or nut products are on Anouk's table.")), ["a", "b"]);
+  assert.deepEqual(said(line("a", "No nuts on Anouk's table. Keep her red bag with her pen on the hook by the door."), line("b", "The red bag with Anouk's pen goes wherever the class goes.")), ["a", "b"]);
+  assert.deepEqual(said(line("a", "Anouk's pen is in the white box on the teacher's desk."), line("b", "Anouk's pen is in the white box on the teacher's desk. Take it wherever the class goes.")), ["b"]);
 });

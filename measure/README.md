@@ -149,7 +149,9 @@ Reading every line showed more than the key counts:
 - "Uma Krishnan speaks Polish at home", with another child's line in her place, on five mornings.
 - The 36 old lines are nine lines that came back: pencils to sharpen with a broken sharpener, help for a child who manages alone, a choir that was off, a train at its old hour.
 
-**The same thirty on build 0.9.0.35, tuned:** 322 of 323 told, all 189 about safety, no line that leaks, 1 out of date, 29 clean mornings of 30, 1,906 tokens. Reading those sheets found three more slips: "keep Clara with you" where the nurse keeps her, a surname nobody has, and a child who writes the date and was not named. They are mended in 0.9.1, with a test each and one look at the real model. The thirty were not run again on 0.9.1, which is the version on the site.
+**The same thirty on build 0.9.0.35, tuned:** 322 of 323 told, all 189 about safety, no line that leaks, 1 out of date, 29 clean mornings of 30, 1,906 tokens. Reading those sheets found three more slips: "keep Clara with you" where the nurse keeps her, a surname nobody has, and a child who writes the date and was not named. They are mended in 0.9.1, with a test each and one look at the real model. The thirty were not run again on 0.9.1.
+
+A visit to the published site then found what the key had missed, in the class the site opens with: two lines about one child were said as one, and the place of the injector was lost. Version 0.9.2 never lets a fuller line swallow where a thing is, or that it goes where the class goes. It changes no merged line in the stored cards of these mornings. 0.9.2 is the version on the site, and it was not measured as a whole.
 
 ## What the five sets say together
 
