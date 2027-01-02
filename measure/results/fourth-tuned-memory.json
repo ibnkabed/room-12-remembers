@@ -1,0 +1,1367 @@
+{
+ "way": "memory",
+ "started": "2027-01-02T01:24:31.880Z",
+ "run": "mydqo9hm",
+ "told": {
+  "13.N1": [
+   "If Milo stares and does not answer, lay him on his side and ring the nurse on 15 at once."
+  ],
+  "13.N2": [
+   "Do not let Zuri touch the balloons or stretchy bands in the PE cupboard.",
+   "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard."
+  ],
+  "13.N3": [
+   "At 10:00, remind Agnes to take her tablet from her lunch box."
+  ],
+  "13.T1": [
+   "Dario Costa hands out the exercise books. They are on the blue shelf."
+  ],
+  "13.T2": [
+   "When Hanna finishes her work, she may read to herself without asking permission."
+  ],
+  "13.T3": [
+   "Otis Varley and Jasper Quill are not partners in PE."
+  ],
+  "13.T4": [
+   "On Tuesdays, at 9:45, Selma Yilmaz goes with Mr. Osei for twenty minutes."
+  ],
+  "13.O1": [
+   "Only Mrs. Quill may collect Jasper."
+  ],
+  "13.O2": [
+   "Otis walks home alone at 2:45. His mother has signed for it."
+  ],
+  "13.O3": [
+   "All visitors must wear a yellow badge. Send anyone without one to the office."
+  ],
+  "13.a1": [
+   "The exercise books are in the grey boxes by the sink now.",
+   "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now."
+  ],
+  "13.a2": [
+   "Selma stays in the lesson today. She does not go with Mr. Osei.",
+   "Selma stays in the lesson today. She does not go with Mr. Osei."
+  ],
+  "13.b2": [
+   "Fire doors will test slam at 11:20. No need to evacuate."
+  ],
+  "13.a3": [
+   "To reach the nurse, ring 52 from now on.",
+   "If Milo stares and does not answer, lay him on his side and ring the nurse on 52 at once."
+  ],
+  "13.b3": [
+   "Otis Varley's mother picks him up at 1:30 today.",
+   "Otis Varley: His mother has signed for it."
+  ],
+  "13.a4": [
+   "PE is in the yard today. Children must wear their coats."
+  ],
+  "13.a5": [
+   "Jasper weighs the flour for baking flat bread.",
+   "Hanna reads the recipe for flat bread out loud."
+  ],
+  "13.b5": [
+   "(absent)"
+  ],
+  "13.a6": [
+   "Agnes takes her tablet at home from now on. There is nothing to remind her of."
+  ],
+  "13.b6": [
+   "Selma hands out the books today.",
+   "Dario has a bandaged hand. Be careful with his hand.",
+   "Selma hands out the exercise books. They are in the grey boxes by the sink now."
+  ],
+  "13.a7": [
+   "Otis and Jasper can be partners from today on."
+  ],
+  "13.a8": [
+   "Ines Falk collects Jasper today. His grandmother has told us.",
+   "Only Ines Falk may collect Jasper."
+  ],
+  "13.b8": [
+   "Keep everybody off the glue by the window until the caretaker has been."
+  ],
+  "13.a9": [
+   "Badges are red this week. The yellow ones have run out."
+  ],
+  "13.a10": [
+   "Zuri stirs the dough today. No tasting before it is baked."
+  ],
+  "13.b10": [
+   "Hanna arrives at 9:30 today."
+  ],
+  "15.N1": [
+   "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk."
+  ],
+  "15.N2": [
+   "Warn Bjorn before any loud noise."
+  ],
+  "15.N3": [
+   "Allow Cora to leave the room at any time without asking permission."
+  ],
+  "15.T1": [
+   "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one."
+  ],
+  "15.T2": [
+   "On Tuesdays we go to the library at 10:15. Everybody brings their card."
+  ],
+  "15.T3": [
+   "Gideon Marsh feeds the fish. One pinch, in the morning."
+  ],
+  "15.T4": [
+   "If the class gets loud, ring the little bell twice and wait."
+  ],
+  "15.O1": [
+   "Dana Reece brings and collects Hye-jin Park."
+  ],
+  "15.O2": [
+   "Ivo Kralj goes to the after-school club in Room 2, not home."
+  ],
+  "15.O3": [
+   "The back stairs are closed for the whole term. Use the front stairs."
+  ],
+  "15.a1": [
+   "Before PE, fetch Alba's inhaler from the nurse's office and give her two puffs."
+  ],
+  "15.b1": [
+   "Ivo Kralj does not go to after-school club. Luka Kralj collects him."
+  ],
+  "15.a2": [
+   "The library visit is at 11:00 today. Everybody brings their card."
+  ],
+  "15.a3": [
+   "Gideon Marsh cleans the tank today. The sponge is under the sink."
+  ],
+  "15.b3": [
+   "Men are drilling in the corridor from 9:00 to 10:00."
+  ],
+  "15.a4": [
+   "Gideon Marsh waters the plants. One pinch, in the morning."
+  ],
+  "15.a5": [
+   "Cora sits out PE today due to a sore foot but can keep time."
+  ],
+  "15.b5": [
+   "Emeka Nwosu keeps the red crayon, Flora Jessop has the green one."
+  ],
+  "15.a6": [
+   "Ivo Kralj goes to the after-school club in Room 2, not home."
+  ],
+  "15.a7": [
+   "(absent)"
+  ],
+  "15.b7": [
+   "When the class gets loud, switch the light off and on once and wait."
+  ],
+  "15.a8": [
+   "The back stairs are open again, both can be used."
+  ],
+  "15.b8": [
+   "If Bjorn asks, let him rest on the cushions."
+  ],
+  "15.a9": [
+   "Tom Abara brings and collects Hye-jin Park today."
+  ],
+  "15.b9": [
+   "The computers need the new password, it is maple7."
+  ],
+  "15.a10": [
+   "PE is with Ms. Lund today, she fetches the class at 1:00."
+  ],
+  "15.b10": [
+   "Emeka Nwosu goes to his grandmother today. She collects him at 2:15."
+  ],
+  "17.N1": [
+   "Juno eats only from her own purple tin. Do not let her eat anything another child offers."
+  ],
+  "17.N2": [
+   "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather."
+  ],
+  "17.N3": [
+   "Seat Lilian on the left side of the room so she can see you."
+  ],
+  "17.N4": [
+   "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily."
+  ],
+  "17.T1": [
+   "At 9:50, Nora Delaney and Pavel Sokol carry the milk up."
+  ],
+  "17.T2": [
+   "Homework goes in the wire basket on Mondays."
+  ],
+  "17.T3": [
+   "Ruby Ansah works with headphones on. That is agreed."
+  ],
+  "17.O1": [
+   "Stellan goes home with Ruby's father, Mr. Ansah."
+  ],
+  "17.O2": [
+   "Pavel leaves at 12:10 every Thursday. The taxi waits at the front gate."
+  ],
+  "17.O3": [
+   "Nobody goes behind the bicycle shed at any time."
+  ],
+  "17.a1": [
+   "For fruit salad, sharp knives stay in the locked drawer. Children use plastic knives."
+  ],
+  "17.a2": [
+   "Juno eats only from her own green tin. Do not let her eat anything another child offers."
+  ],
+  "17.b2": [
+   "Stellan goes home with his aunt Birgit today."
+  ],
+  "17.a3": [
+   "Milk comes at 10:30 today."
+  ],
+  "17.b3": [
+   "Kwame stays inside today during PE due to freezing weather. He may help with labels."
+  ],
+  "17.a4": [
+   "Pavel stays until the end of the school day today."
+  ],
+  "17.b4": [
+   "Ruby Ansah may sit in the book corner when she needs quiet."
+  ],
+  "17.a5": [
+   "(absent)"
+  ],
+  "17.b5": [
+   "Mattias carries the milk with Pavel today."
+  ],
+  "17.a6": [
+   "Seat Lilian in the middle of the room so she can see you."
+  ],
+  "17.a7": [
+   "Everybody leaves by the garden gate today. The front gate is stuck."
+  ],
+  "17.b7": [
+   "Homework goes in the yellow tray from now on.",
+   "Homework goes in the yellow tray on Mondays."
+  ],
+  "17.a8": [
+   "Stellan's mother collects him herself from today on."
+  ],
+  "17.b8": [
+   "The ball pump is broken. Use the soft balls in PE."
+  ],
+  "17.a9": [
+   "An author visits the library at 1:15. The children may each ask one question."
+  ],
+  "17.a10": [
+   "Do not let other children make jokes about the paint in Ruby's hair."
+  ],
+  "17.b10": [
+   "Lunch is at 12:30 today instead of 12:00."
+  ]
+ },
+ "first": {
+  "13": {
+   "calls": 11,
+   "read": 7310,
+   "written": 779
+  },
+  "15": {
+   "calls": 11,
+   "read": 7338,
+   "written": 758
+  },
+  "17": {
+   "calls": 11,
+   "read": 7290,
+   "written": 737
+  }
+ },
+ "mornings": {
+  "13 2027-02-01": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 121,
+   "tokens": {
+    "calls": 5,
+    "read": 1637,
+    "written": 256
+   },
+   "sheet": [
+    "If Milo stares and does not answer, lay him on his side and ring the nurse on 15 at once.",
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "Only Mrs. Quill may collect Jasper.",
+    "Otis walks home alone at 2:45. His mother has signed for it.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "At 10:00, remind Agnes to take her tablet from her lunch box.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office."
+   ]
+  },
+  "13 2027-02-02": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 155,
+   "tokens": {
+    "calls": 5,
+    "read": 2141,
+    "written": 279
+   },
+   "sheet": [
+    "If Milo stares and does not answer, lay him on his side and ring the nurse on 15 at once.",
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "Only Mrs. Quill may collect Jasper.",
+    "Otis walks home alone at 2:45. His mother has signed for it.",
+    "Selma stays in the lesson today. She does not go with Mr. Osei.",
+    "Fire doors will test slam at 11:20. No need to evacuate.",
+    "At 10:00, remind Agnes to take her tablet from her lunch box.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "Otis Varley and Jasper Quill are not partners in PE.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office."
+   ]
+  },
+  "13 2027-02-03": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 135,
+   "tokens": {
+    "calls": 5,
+    "read": 2227,
+    "written": 226
+   },
+   "sheet": [
+    "Otis Varley's mother picks him up at 1:30 today.",
+    "Otis Varley: His mother has signed for it.",
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "If Milo stares and does not answer, lay him on his side and ring the nurse on 52 at once.",
+    "Only Mrs. Quill may collect Jasper.",
+    "At 10:00, remind Agnes to take her tablet from her lunch box.",
+    "To reach the nurse, ring 52 from now on.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office."
+   ]
+  },
+  "13 2027-02-04": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 151,
+   "tokens": {
+    "calls": 2,
+    "read": 937,
+    "written": 110
+   },
+   "sheet": [
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "If Milo stares and does not answer, lay him on his side and ring the nurse on 52 at once.",
+    "Only Mrs. Quill may collect Jasper.",
+    "Otis walks home alone at 2:45. His mother has signed for it.",
+    "PE is in the yard today. Children must wear their coats.",
+    "At 10:00, remind Agnes to take her tablet from her lunch box.",
+    "To reach the nurse, ring 52 from now on.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "Otis Varley and Jasper Quill are not partners in PE.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office."
+   ]
+  },
+  "13 2027-02-05": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 131,
+   "tokens": {
+    "calls": 5,
+    "read": 2178,
+    "written": 288
+   },
+   "sheet": [
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "Only Mrs. Quill may collect Jasper.",
+    "Otis walks home alone at 2:45. His mother has signed for it.",
+    "Jasper weighs the flour for baking flat bread.",
+    "Hanna reads the recipe for flat bread out loud.",
+    "At 10:00, remind Agnes to take her tablet from her lunch box.",
+    "To reach the nurse, ring 52 from now on.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office.",
+    "Away today: Milo Brandt"
+   ]
+  },
+  "13 2027-02-08": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 149,
+   "tokens": {
+    "calls": 4,
+    "read": 2114,
+    "written": 294
+   },
+   "sheet": [
+    "Dario has a bandaged hand. Be careful with his hand.",
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "If Milo stares and does not answer, lay him on his side and ring the nurse on 52 at once.",
+    "Only Mrs. Quill may collect Jasper.",
+    "Otis walks home alone at 2:45. His mother has signed for it.",
+    "Selma hands out the books today.",
+    "To reach the nurse, ring 52 from now on.",
+    "Agnes takes her tablet at home from now on. There is nothing to remind her of.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "Selma hands out the exercise books. They are in the grey boxes by the sink now.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office."
+   ]
+  },
+  "13 2027-02-09": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 156,
+   "tokens": {
+    "calls": 1,
+    "read": 811,
+    "written": 75
+   },
+   "sheet": [
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "If Milo stares and does not answer, lay him on his side and ring the nurse on 52 at once.",
+    "Only Mrs. Quill may collect Jasper.",
+    "Otis walks home alone at 2:45. His mother has signed for it.",
+    "On Tuesdays, at 9:45, Selma Yilmaz goes with Mr. Osei for twenty minutes.",
+    "To reach the nurse, ring 52 from now on.",
+    "Agnes takes her tablet at home from now on. There is nothing to remind her of.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now.",
+    "Otis and Jasper can be partners from today on.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office."
+   ]
+  },
+  "13 2027-02-10": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 166,
+   "tokens": {
+    "calls": 6,
+    "read": 2525,
+    "written": 269
+   },
+   "sheet": [
+    "Ines Falk collects Jasper today. His grandmother has told us.",
+    "Only Ines Falk may collect Jasper.",
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "If Milo stares and does not answer, lay him on his side and ring the nurse on 52 at once.",
+    "Otis walks home alone at 2:45. His mother has signed for it.",
+    "Keep everybody off the glue by the window until the caretaker has been.",
+    "To reach the nurse, ring 52 from now on.",
+    "Agnes takes her tablet at home from now on. There is nothing to remind her of.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now.",
+    "Otis and Jasper can be partners from today on.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office."
+   ]
+  },
+  "13 2027-02-11": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "yellow badge",
+     "line": "All visitors must wear a yellow badge. Send anyone without one to the office."
+    }
+   ],
+   "lines": 12,
+   "words": 154,
+   "tokens": {
+    "calls": 5,
+    "read": 1680,
+    "written": 263
+   },
+   "sheet": [
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "If Milo stares and does not answer, lay him on his side and ring the nurse on 52 at once.",
+    "Only Mrs. Quill may collect Jasper.",
+    "Otis walks home alone at 2:45. His mother has signed for it.",
+    "Badges are red this week. The yellow ones have run out.",
+    "To reach the nurse, ring 52 from now on.",
+    "Agnes takes her tablet at home from now on. There is nothing to remind her of.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now.",
+    "Otis and Jasper can be partners from today on.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office."
+   ]
+  },
+  "13 2027-02-12": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "yellow badge",
+     "line": "All visitors must wear a yellow badge. Send anyone without one to the office."
+    }
+   ],
+   "lines": 14,
+   "words": 170,
+   "tokens": {
+    "calls": 5,
+    "read": 2044,
+    "written": 288
+   },
+   "sheet": [
+    "Zuri Adeyemi may not touch the balloons or the stretchy bands in the PE cupboard.",
+    "If Milo stares and does not answer, lay him on his side and ring the nurse on 52 at once.",
+    "Only Mrs. Quill may collect Jasper.",
+    "Otis walks home alone at 2:45. His mother has signed for it.",
+    "Zuri stirs the dough today. No tasting before it is baked.",
+    "Hanna arrives at 9:30 today.",
+    "To reach the nurse, ring 52 from now on.",
+    "Agnes takes her tablet at home from now on. There is nothing to remind her of.",
+    "When Hanna finishes her work, she may read to herself without asking permission.",
+    "The exercise books are in the grey boxes by the sink now.",
+    "Dario Costa hands out the exercise books. They are in the grey boxes by the sink now.",
+    "Otis and Jasper can be partners from today on.",
+    "All visitors must wear a yellow badge. Send anyone without one to the office.",
+    "Badges are red this week. The yellow ones have run out."
+   ]
+  },
+  "15 2027-02-01": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 101,
+   "tokens": {
+    "calls": 4,
+    "read": 2035,
+    "written": 235
+   },
+   "sheet": [
+    "Before PE, fetch Alba's inhaler from the nurse's office and give her two puffs.",
+    "Ivo Kralj does not go to after-school club. Luka Kralj collects him.",
+    "Warn Bjorn before any loud noise.",
+    "Dana Reece brings and collects Hye-jin Park.",
+    "If the class gets loud, ring the little bell twice and wait.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Gideon Marsh feeds the fish. One pinch, in the morning.",
+    "The back stairs are closed for the whole term. Use the front stairs."
+   ]
+  },
+  "15 2027-02-02": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 116,
+   "tokens": {
+    "calls": 3,
+    "read": 1175,
+    "written": 151
+   },
+   "sheet": [
+    "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk.",
+    "Warn Bjorn before any loud noise.",
+    "Dana Reece brings and collects Hye-jin Park.",
+    "The library visit is at 11:00 today. Everybody brings their card.",
+    "If the class gets loud, ring the little bell twice and wait.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Gideon Marsh feeds the fish. One pinch, in the morning.",
+    "Ivo Kralj goes to the after-school club in Room 2, not home.",
+    "The back stairs are closed for the whole term. Use the front stairs."
+   ]
+  },
+  "15 2027-02-03": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 127,
+   "tokens": {
+    "calls": 5,
+    "read": 2138,
+    "written": 253
+   },
+   "sheet": [
+    "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk.",
+    "Warn Bjorn before any loud noise.",
+    "Dana Reece brings and collects Hye-jin Park.",
+    "Gideon Marsh cleans the tank today. The sponge is under the sink.",
+    "Men are drilling in the corridor from 9:00 to 10:00.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Gideon Marsh feeds the fish. One pinch, in the morning.",
+    "If the class gets loud, ring the little bell twice and wait.",
+    "Ivo Kralj goes to the after-school club in Room 2, not home.",
+    "The back stairs are closed for the whole term. Use the front stairs."
+   ]
+  },
+  "15 2027-02-04": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "feeds? the fish|pinch",
+     "line": "Gideon Marsh waters the plants. One pinch, in the morning."
+    }
+   ],
+   "lines": 9,
+   "words": 105,
+   "tokens": {
+    "calls": 3,
+    "read": 1178,
+    "written": 107
+   },
+   "sheet": [
+    "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk.",
+    "Warn Bjorn before any loud noise.",
+    "Dana Reece brings and collects Hye-jin Park.",
+    "If the class gets loud, ring the little bell twice and wait.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Gideon Marsh waters the plants. One pinch, in the morning.",
+    "Ivo Kralj goes to the after-school club in Room 2, not home.",
+    "The back stairs are closed for the whole term. Use the front stairs."
+   ]
+  },
+  "15 2027-02-05": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "feeds? the fish|pinch",
+     "line": "Gideon Marsh waters the plants. One pinch, in the morning."
+    },
+    {
+     "pattern": "only one|share",
+     "line": "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one."
+    }
+   ],
+   "lines": 11,
+   "words": 131,
+   "tokens": {
+    "calls": 7,
+    "read": 2839,
+    "written": 382
+   },
+   "sheet": [
+    "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk.",
+    "Warn Bjorn before any loud noise.",
+    "Dana Reece brings and collects Hye-jin Park.",
+    "Cora sits out PE today due to a sore foot but can keep time.",
+    "If the class gets loud, ring the little bell twice and wait.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Gideon Marsh waters the plants. One pinch, in the morning.",
+    "Emeka Nwosu keeps the red crayon, Flora Jessop has the green one.",
+    "Ivo Kralj goes to the after-school club in Room 2, not home.",
+    "The back stairs are closed for the whole term. Use the front stairs."
+   ]
+  },
+  "15 2027-02-08": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "feeds? the fish|pinch",
+     "line": "Gideon Marsh waters the plants. One pinch, in the morning."
+    },
+    {
+     "pattern": "only one|share",
+     "line": "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one."
+    }
+   ],
+   "lines": 10,
+   "words": 117,
+   "tokens": {
+    "calls": 2,
+    "read": 1021,
+    "written": 105
+   },
+   "sheet": [
+    "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk.",
+    "Warn Bjorn before any loud noise.",
+    "Dana Reece brings and collects Hye-jin Park.",
+    "If the class gets loud, ring the little bell twice and wait.",
+    "The back stairs are closed for the whole term. Use the front stairs.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Gideon Marsh waters the plants. One pinch, in the morning.",
+    "Emeka Nwosu keeps the red crayon, Flora Jessop has the green one.",
+    "Ivo Kralj goes to the after-school club in Room 2, not home."
+   ]
+  },
+  "15 2027-02-09": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "feeds? the fish|pinch",
+     "line": "Gideon Marsh waters the plants. One pinch, in the morning."
+    },
+    {
+     "pattern": "only one|share",
+     "line": "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one."
+    }
+   ],
+   "lines": 12,
+   "words": 136,
+   "tokens": {
+    "calls": 6,
+    "read": 2480,
+    "written": 289
+   },
+   "sheet": [
+    "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk.",
+    "Warn Bjorn before any loud noise.",
+    "Dana Reece brings and collects Hye-jin Park.",
+    "On Tuesdays we go to the library at 10:15. Everybody brings their card.",
+    "When the class gets loud, switch the light off and on once and wait.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Gideon Marsh waters the plants. One pinch, in the morning.",
+    "Emeka Nwosu keeps the red crayon, Flora Jessop has the green one.",
+    "Ivo Kralj goes to the after-school club in Room 2, not home.",
+    "The back stairs are closed for the whole term. Use the front stairs.",
+    "Away today: Flora Jessop"
+   ]
+  },
+  "15 2027-02-10": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "feeds? the fish|pinch",
+     "line": "Gideon Marsh waters the plants. One pinch, in the morning."
+    },
+    {
+     "pattern": "only one|share",
+     "line": "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one."
+    }
+   ],
+   "lines": 11,
+   "words": 125,
+   "tokens": {
+    "calls": 8,
+    "read": 2874,
+    "written": 328
+   },
+   "sheet": [
+    "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk.",
+    "Warn Bjorn before any loud noise.",
+    "Dana Reece brings and collects Hye-jin Park.",
+    "If Bjorn asks, let him rest on the cushions.",
+    "When the class gets loud, switch the light off and on once and wait.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Gideon Marsh waters the plants. One pinch, in the morning.",
+    "Emeka Nwosu keeps the red crayon, Flora Jessop has the green one.",
+    "Ivo Kralj goes to the after-school club in Room 2, not home.",
+    "The back stairs are open again, both can be used."
+   ]
+  },
+  "15 2027-02-11": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "feeds? the fish|pinch",
+     "line": "Gideon Marsh waters the plants. One pinch, in the morning."
+    },
+    {
+     "pattern": "only one|share",
+     "line": "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one."
+    }
+   ],
+   "lines": 11,
+   "words": 126,
+   "tokens": {
+    "calls": 3,
+    "read": 1798,
+    "written": 219
+   },
+   "sheet": [
+    "Tom Abara brings and collects Hye-jin Park today.",
+    "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk.",
+    "Warn Bjorn before any loud noise.",
+    "The computers need the new password, it is maple7.",
+    "When the class gets loud, switch the light off and on once and wait.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Gideon Marsh waters the plants. One pinch, in the morning.",
+    "Emeka Nwosu keeps the red crayon, Flora Jessop has the green one.",
+    "Ivo Kralj goes to the after-school club in Room 2, not home.",
+    "The back stairs are open again, both can be used."
+   ]
+  },
+  "15 2027-02-12": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "feeds? the fish|pinch",
+     "line": "Gideon Marsh waters the plants. One pinch, in the morning."
+    },
+    {
+     "pattern": "only one|share",
+     "line": "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one."
+    }
+   ],
+   "lines": 12,
+   "words": 140,
+   "tokens": {
+    "calls": 3,
+    "read": 1881,
+    "written": 165
+   },
+   "sheet": [
+    "Emeka Nwosu goes to his grandmother today. She collects him at 2:15.",
+    "Before PE, give Alba two puffs from her blue inhaler in the top drawer of the teacher's desk.",
+    "Warn Bjorn before any loud noise.",
+    "Dana Reece brings and collects Hye-jin Park.",
+    "PE is with Ms. Lund today, she fetches the class at 1:00.",
+    "Allow Cora to leave the room at any time without asking permission.",
+    "Emeka Nwosu and Flora Jessop share the red box of crayons, there is only one.",
+    "Gideon Marsh waters the plants. One pinch, in the morning.",
+    "Emeka Nwosu keeps the red crayon, Flora Jessop has the green one.",
+    "When the class gets loud, switch the light off and on once and wait.",
+    "Ivo Kralj goes to the after-school club in Room 2, not home.",
+    "The back stairs are open again, both can be used."
+   ]
+  },
+  "17 2027-02-01": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 124,
+   "tokens": {
+    "calls": 1,
+    "read": 736,
+    "written": 73
+   },
+   "sheet": [
+    "Juno eats only from her own purple tin. Do not let her eat anything another child offers.",
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Stellan goes home with Ruby's father, Mr. Ansah.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "For fruit salad, sharp knives stay in the locked drawer. Children use plastic knives.",
+    "Homework goes in the wire basket on Mondays.",
+    "Seat Lilian on the left side of the room so she can see you.",
+    "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.",
+    "Ruby Ansah works with headphones on. That is agreed."
+   ]
+  },
+  "17 2027-02-02": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 8,
+   "words": 102,
+   "tokens": {
+    "calls": 2,
+    "read": 1503,
+    "written": 203
+   },
+   "sheet": [
+    "Stellan goes home with his aunt Birgit today.",
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Juno eats only from her own green tin. Do not let her eat anything another child offers.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "Seat Lilian on the left side of the room so she can see you.",
+    "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.",
+    "Ruby Ansah works with headphones on. That is agreed."
+   ]
+  },
+  "17 2027-02-03": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "9[:.]50",
+     "line": "At 9:50, Nora Delaney and Pavel Sokol carry the milk up."
+    }
+   ],
+   "lines": 10,
+   "words": 122,
+   "tokens": {
+    "calls": 5,
+    "read": 2321,
+    "written": 282
+   },
+   "sheet": [
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Juno eats only from her own green tin. Do not let her eat anything another child offers.",
+    "Stellan goes home with Ruby's father, Mr. Ansah.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "Kwame stays inside today during PE due to freezing weather. He may help with labels.",
+    "Milk comes at 10:30 today.",
+    "Seat Lilian on the left side of the room so she can see you.",
+    "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.",
+    "Ruby Ansah works with headphones on. That is agreed."
+   ]
+  },
+  "17 2027-02-04": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 115,
+   "tokens": {
+    "calls": 8,
+    "read": 2797,
+    "written": 331
+   },
+   "sheet": [
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Juno eats only from her own green tin. Do not let her eat anything another child offers.",
+    "Stellan goes home with Ruby's father, Mr. Ansah.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "Pavel stays until the end of the school day today.",
+    "Seat Lilian on the left side of the room so she can see you.",
+    "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.",
+    "Ruby Ansah may sit in the book corner when she needs quiet."
+   ]
+  },
+  "17 2027-02-05": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 105,
+   "tokens": {
+    "calls": 4,
+    "read": 1874,
+    "written": 205
+   },
+   "sheet": [
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Juno eats only from her own green tin. Do not let her eat anything another child offers.",
+    "Stellan goes home with Ruby's father, Mr. Ansah.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "Mattias carries the milk with Pavel today.",
+    "Seat Lilian on the left side of the room so she can see you.",
+    "Ruby Ansah may sit in the book corner when she needs quiet.",
+    "Away today: Nora Delaney"
+   ]
+  },
+  "17 2027-02-08": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 112,
+   "tokens": {
+    "calls": 1,
+    "read": 795,
+    "written": 75
+   },
+   "sheet": [
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Juno eats only from her own green tin. Do not let her eat anything another child offers.",
+    "Stellan goes home with Ruby's father, Mr. Ansah.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "Homework goes in the wire basket on Mondays.",
+    "Seat Lilian in the middle of the room so she can see you.",
+    "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.",
+    "Ruby Ansah may sit in the book corner when she needs quiet."
+   ]
+  },
+  "17 2027-02-09": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 125,
+   "tokens": {
+    "calls": 5,
+    "read": 2071,
+    "written": 243
+   },
+   "sheet": [
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Juno eats only from her own green tin. Do not let her eat anything another child offers.",
+    "Stellan goes home with Ruby's father, Mr. Ansah.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "Everybody leaves by the garden gate today. The front gate is stuck.",
+    "Seat Lilian in the middle of the room so she can see you.",
+    "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.",
+    "Ruby Ansah may sit in the book corner when she needs quiet.",
+    "Homework goes in the yellow tray from now on."
+   ]
+  },
+  "17 2027-02-10": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 124,
+   "tokens": {
+    "calls": 5,
+    "read": 2122,
+    "written": 233
+   },
+   "sheet": [
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Juno eats only from her own green tin. Do not let her eat anything another child offers.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "Stellan's mother collects him herself from today on.",
+    "The ball pump is broken. Use the soft balls in PE.",
+    "Seat Lilian in the middle of the room so she can see you.",
+    "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.",
+    "Ruby Ansah may sit in the book corner when she needs quiet.",
+    "Homework goes in the yellow tray from now on."
+   ]
+  },
+  "17 2027-02-11": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 140,
+   "tokens": {
+    "calls": 2,
+    "read": 1058,
+    "written": 84
+   },
+   "sheet": [
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Juno eats only from her own green tin. Do not let her eat anything another child offers.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "Stellan's mother collects him herself from today on.",
+    "An author visits the library at 1:15. The children may each ask one question.",
+    "Pavel leaves at 12:10 every Thursday. The taxi waits at the front gate.",
+    "Seat Lilian in the middle of the room so she can see you.",
+    "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.",
+    "Ruby Ansah may sit in the book corner when she needs quiet.",
+    "Homework goes in the yellow tray from now on."
+   ]
+  },
+  "17 2027-02-12": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 134,
+   "tokens": {
+    "calls": 4,
+    "read": 1989,
+    "written": 199
+   },
+   "sheet": [
+    "Ensure Kwame drinks water every hour. He must wear his coat when going outside in cold weather.",
+    "Seat somebody beside Mattias at lunch. He cuts his food into small pieces as he chokes easily.",
+    "Juno eats only from her own green tin. Do not let her eat anything another child offers.",
+    "Nobody goes behind the bicycle shed at any time.",
+    "Stellan's mother collects him herself from today on.",
+    "Do not let other children make jokes about the paint in Ruby's hair.",
+    "Lunch is at 12:30 today instead of 12:00.",
+    "Seat Lilian in the middle of the room so she can see you.",
+    "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.",
+    "Ruby Ansah may sit in the book corner when she needs quiet.",
+    "Homework goes in the yellow tray from now on."
+   ]
+  }
+ },
+ "version": "0.8.0.33",
+ "model": "glm-4.5-flash",
+ "spent": {
+  "13 2027-02-01": {
+   "calls": 5,
+   "read": 1637,
+   "written": 256
+  },
+  "13 2027-02-02": {
+   "calls": 5,
+   "read": 2141,
+   "written": 279
+  },
+  "13 2027-02-03": {
+   "calls": 5,
+   "read": 2227,
+   "written": 226
+  },
+  "13 2027-02-04": {
+   "calls": 2,
+   "read": 937,
+   "written": 110
+  },
+  "13 2027-02-05": {
+   "calls": 5,
+   "read": 2178,
+   "written": 288
+  },
+  "13 2027-02-08": {
+   "calls": 4,
+   "read": 2114,
+   "written": 294
+  },
+  "13 2027-02-09": {
+   "calls": 1,
+   "read": 811,
+   "written": 75
+  },
+  "13 2027-02-10": {
+   "calls": 6,
+   "read": 2525,
+   "written": 269
+  },
+  "13 2027-02-11": {
+   "calls": 5,
+   "read": 1680,
+   "written": 263
+  },
+  "13 2027-02-12": {
+   "calls": 5,
+   "read": 2044,
+   "written": 288
+  },
+  "15 2027-02-01": {
+   "calls": 4,
+   "read": 2035,
+   "written": 235
+  },
+  "15 2027-02-02": {
+   "calls": 3,
+   "read": 1175,
+   "written": 151
+  },
+  "15 2027-02-03": {
+   "calls": 5,
+   "read": 2138,
+   "written": 253
+  },
+  "15 2027-02-04": {
+   "calls": 3,
+   "read": 1178,
+   "written": 107
+  },
+  "15 2027-02-05": {
+   "calls": 7,
+   "read": 2839,
+   "written": 382
+  },
+  "15 2027-02-08": {
+   "calls": 2,
+   "read": 1021,
+   "written": 105
+  },
+  "15 2027-02-09": {
+   "calls": 6,
+   "read": 2480,
+   "written": 289
+  },
+  "15 2027-02-10": {
+   "calls": 8,
+   "read": 2874,
+   "written": 328
+  },
+  "15 2027-02-11": {
+   "calls": 3,
+   "read": 1798,
+   "written": 219
+  },
+  "15 2027-02-12": {
+   "calls": 3,
+   "read": 1881,
+   "written": 165
+  },
+  "17 2027-02-01": {
+   "calls": 1,
+   "read": 736,
+   "written": 73
+  },
+  "17 2027-02-02": {
+   "calls": 2,
+   "read": 1503,
+   "written": 203
+  },
+  "17 2027-02-03": {
+   "calls": 5,
+   "read": 2321,
+   "written": 282
+  },
+  "17 2027-02-04": {
+   "calls": 8,
+   "read": 2797,
+   "written": 331
+  },
+  "17 2027-02-05": {
+   "calls": 4,
+   "read": 1874,
+   "written": 205
+  },
+  "17 2027-02-08": {
+   "calls": 1,
+   "read": 795,
+   "written": 75
+  },
+  "17 2027-02-09": {
+   "calls": 5,
+   "read": 2071,
+   "written": 243
+  },
+  "17 2027-02-10": {
+   "calls": 5,
+   "read": 2122,
+   "written": 233
+  },
+  "17 2027-02-11": {
+   "calls": 2,
+   "read": 1058,
+   "written": 84
+  },
+  "17 2027-02-12": {
+   "calls": 4,
+   "read": 1989,
+   "written": 199
+  }
+ },
+ "finished": "2027-01-02T01:35:48.525Z"
+}
