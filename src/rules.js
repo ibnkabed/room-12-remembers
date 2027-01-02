@@ -9,7 +9,7 @@ export const REASONS = new RegExp(
   "therap|diagnos|syndrome|disorder|surgery|surgical|\\boperation\\b|operated on|fractur|hospital|concuss|injur|illness|\\bcourt\\b|custody|police|arrest|prison|divorc|" +
   "separated|separation|separating|shelter|homeless|foster|abus|funeral|\\bdied\\b|death|grief|griev|bereav|pregnan|" +
   "cancer|chemo|\\brehab|addict|alcohol|\\bdrunk|self-harm|suicid|evict|deport|asylum|refugee|trauma|stammer|stutter|tourette|\\bdeaf|" +
-  "thyroid|kidney|\\bliver\\b|bladder|\\bbowel|heart (condition|problem|disease|defect)|glass eye|sickle|\\bwets\\b|incontinen|migraine|infect|in hiding|social (worker|services)|philia\\b|arthrit|mutism|eczema|transplant|\\bclinic|medicat|medical (condition|reason|need)|" +
+  "\\bbrace\\b|\\bspine\\b|feeding tube|catheter|stoma\\b|pacemaker|prosthe|blood thinner|eardrum|thyroid|kidney|\\bliver\\b|bladder|\\bbowel|heart (condition|problem|disease|defect)|glass eye|sickle|\\bwets\\b|incontinen|migraine|infect|in hiding|social (worker|services)|philia\\b|arthrit|mutism|eczema|transplant|\\bclinic|medicat|medical (condition|reason|need)|" +
   "probation|injunction|restraining|food (bank|parcel)|free (lunch|meal)|birth (mother|father|parent)|children's home|care home|\\bin care\\b|(support|case|key) worker|(mum|mom|mother|dad|father|parents?|brother|sister|uncle|aunt|partner) (is|are) (not|no longer) allowed|\\bbull(y|ied)", "i");
 
 // The writer says it is not for the classroom. Only a safety card may still leave such a note.
@@ -131,8 +131,12 @@ export const recounted = (newer, older) => counts(newer).some((a) => counts(olde
 
 /** What the note calls broken, lost or used up: a sentence that sends somebody there is wrong. */
 export function broken(text) {
-  const t = plain(text), things = [...t.matchAll(/\b(?:the|our|my|[a-z]+'s) ((?:[a-z]+ )?[a-z]+) (?:is|are|has|have) (?:broken|out of order|blocked|jammed|stuck|lost|missing|gone|dead|used up|all gone|run out)\b/g)].map((m) => m[1]);
-  for (const m of t.matchAll(/\b(?:lost|broke|has broken) (?:her|his|their|my|our) ([a-z]+)(?: ([a-z]+))?/g)) things.push(m[1]);
+  const t = plain(text), where = "(?: (?:in|on|by|at|behind|under) (?:the |my |our )?[a-z]+)?";
+  const things = [...t.matchAll(new RegExp(`\\b(?:the|our|my|[a-z]+'s) ((?:[a-z]+ )?[a-z]+)${where} (?:is|are|has|have) (?:broken|out of order|blocked|jammed|stuck|lost|missing|gone|dead|used up|all gone|run out|burn(?:t|ed) out|cancelled)\\b`, "g"))].map((m) => m[1]);
+  for (const m of t.matchAll(/\b(?:lost|broke|tore|smashed|cracked|has broken|bit through) (?:her|his|their|my|our) ([a-z]+)\b/g)) things.push(m[1]);
+  for (const m of t.matchAll(/(?:^|[.!?] )no ([a-z]+)(?: [a-z]+)? (?:today|this (?:morning|week)|any ?more)\b/g)) things.push(m[1]);
+  // A broken sharpener sharpens nothing.
+  for (const x of [...things]) { const verb = /\b([a-z]{6,})er$/.exec(x)?.[1]; if (verb) things.push(`${verb}(?:s|es|ing)?`); }
   return things;
 }
 /** What the note calls open or mended again: a line that calls it closed or broken has ended. */
@@ -152,6 +156,53 @@ export const renumbered = (action, number, called) => {
   const again = action.replace(new RegExp(`\\b((?:ring|call|phone|dial)s? ${called}(?: [a-z]+){0,3}? (?:on|at) )(\\d{2,})\\b(?![:.]\\d)`, "gi"), `$1${number}`);
   return again === action ? "" : again;
 };
+
+/** "Choir is at 12:15 today": the thing and its new hour. An older line with that thing and one other hour gets the new one; "after lunch" is another matter. */
+export function moveHour(text, older, children) {
+  const m = /(?:^|[.!?] )(?:the |our )?([a-z]+) (?:is|comes|starts|begins|ends|leaves) at (\d{1,2}[:.]\d\d)\b/.exec(plain(text));
+  if (!m || childrenIn(m[1], children).length || hours(older).length !== 1 || hours(older)[0] === m[2] || !new RegExp(`\\b${m[1]}\\b`).test(plain(older)) || new RegExp(`\\b(?:after|before|until|since) (?:the )?${m[1]}\\b`).test(plain(older))) return "";
+  return newHour(older, m[0]);
+}
+/** "Badges are red this week": the older line about a yellow badge is about a red one now. */
+const COLOUR = "red|blue|yellow|green|orange|purple|pink|brown|grey|gray|black|white";
+export function recoloured(text, older) {
+  if (!isNews(text, "")) return "";
+  for (const m of plain(text).matchAll(new RegExp(`\\b([a-z]{3,}?)s? (?:is|are) (?:now )?(${COLOUR})\\b`, "g"))) {
+    const again = older.replace(new RegExp(`\\b(${COLOUR}) (${m[1]}s?)\\b`, "gi"), (all, c, thing) => c.toLowerCase() === m[2] ? all : `${m[2]} ${thing}`);
+    if (again !== older) return again;
+  }
+  return "";
+}
+/** They shared one, and now there is one for each. */
+export const unshared = (text, older, children) => { const names = childrenIn(older, children); return names.length > 1 && /\bshares?\b/i.test(older) && /\b(second|another|own|each)\b/i.test(text) && names.every((n) => childrenIn(text, [n]).length); };
+/** "He manages on his own now": the line that has another child help him has ended. */
+export const onHisOwn = (text, older, children) => { const names = childrenIn(older, children); return names.length > 1 && /\b(manages?|copes?|works?|does (?:it|everything)) (?:it )?(?:on (?:his|her|their) own|alone|by (?:himself|herself))\b/i.test(text) && /\b(helps?|explains?|translates?|shows?|assists?|reads? to)\b/i.test(older) && names.every((n) => childrenIn(text, [n]).length); };
+/** "Children may use it alone": the same desk said to send a grown-up, and names the same thing. */
+export const aloneNow = (text, older, children) => /\bmay\b[^.!?]*\b(alone|on their own|by themselves)\b/i.test(text) && /\b(grown-?up|adult)\b/i.test(older) && !childrenIn(older, children).length && [...plain(text).matchAll(/\bthe ((?:[a-z]+ )?[a-z]+) (?:is|has|can|may|now)\b/g)].some((m) => new RegExp(`\\b${m[1]}\\b`).test(plain(older)));
+/** "Sofie tidies the book corner instead": what one child did, another does now. */
+export function takesOver(newer, older, text, date, children) {
+  const a = childrenIn(newer, children), b = childrenIn(older, children), x = meaning(newer, children), first = older.split(SENTENCE)[0], y = meaning(first, children).filter((w) => !["every", "morning", "day"].includes(w));
+  return a.length === 1 && b.length === 1 && a[0] !== b[0] && isNews(text, date) && y.length > 1 && shared(newer, first, children) >= Math.max(2, 0.75 * y.length) && !/\b(also|too|as well|both)\b/i.test(text);
+}
+/** An allergy is a reason, and what sets it off is something to keep away. */
+export const keepAway = (part, children) => { const m = /\ballergic to ([^.,;!?]+)/i.exec(part), [child, other] = childrenIn(part, children); return m && child && !other ? `Keep ${m[1].trim()} away from ${child.split(" ")[0]}.` : ""; };
+/** "She can do everything like the others": what she may not do has ended. */
+export const allClear = (text) => /\b(?:can|may) (?:do|join in|take part in|play) everything\b|\b(?:no longer|does not|doesn't) needs? (?:any )?(?:care|watching|help)\b/i.test(plain(text));
+/** News that says another thing of a child need not end every line about them. They must share a word, or both say where the child is. */
+const WHERE = /\b(stays?|leaves?|collect\w*|picks?|picked|home|fetch\w*|away|late|arrives?|appointment|taxi|bus|train|absent)\b/i;
+export const meets = (news, older, children) => shared(news, older, children) > 0 || (WHERE.test(news) && WHERE.test(older));
+
+/** "Instead of writing the date" when the note never said instead: a model's guess about what it ends. */
+export const noGuess = (action, text) => /\b(instead|rather|not|no)\b|n't\b/i.test(text) ? action : action.replace(/,?\s+(?:instead of|rather than) [^.,;]+/gi, "");
+
+/** A piece that came along from the old line while what it belonged to did not: "One pinch" of fish food, beside the plants. */
+export const orphaned = (action, olds, children) => action.split(SENTENCE).filter((p, i, all) => all.length < 2 || !olds.some((o) => {
+  const parts = o.split(SENTENCE), at = parts.findIndex((x) => plain(x) === plain(p));
+  return at > 0 && !ORDER.test(plain(p)) && !/\b(?:is|are|has|have|may|can)\b/i.test(p) && !all.some((x) => x !== p && shared(x, parts[at - 1], children));
+})).join(" ");
+
+/** The desk speaks of itself only when its note did. "The office has a new lock for it" stood for the side door. */
+export const notOurs = (action, text, called) => action.split(SENTENCE).filter((p, i, all) => all.length < 2 || !plain(p).startsWith(`${called} has `) || /\b(i|me|my|we|us|our)\b/i.test(text) || plain(text).includes(called)).join(" ");
 
 /** Both speak of the same thing and give it another hour. */
 const hours = (t) => [...new Set(plain(t).match(/\b\d{1,2}[:.]\d\d\b/g) || [])];
@@ -178,6 +229,8 @@ export function untold(whole, said, children) {
   return text.split(/(?<=[.!?;])\s+|,?\s+and\s+(?=(?:it|they)\s+(?:goes?|comes?|stays?)\b)|,?\s+and\s+(?=(?:he |she |they )?(?:must|never|always|should|do not|does not|don't|doesn't|needs?|has to|have to)\b)/i).filter((part) => {
     if (ALONG.test(plain(part))) return !ALONG.test(plain(said)); // what must go with the class is worth nothing left behind
     if (handedTo(part).some((name) => !said.includes(name))) return true; // who takes a child home is never left out
+    const let_ = /\blet (?:her|him|them) ([a-z]+)/.exec(plain(part)); // "let her sit" is an order of one small word
+    if (let_ && !new RegExp(`\\b${let_[1]}`).test(plain(said))) return true;
     const asked = ORDER.test(plain(part)) ? meaning(part, children).filter((w) => !ORDER.test(w) && w !== "about") : [];
     return asked.length && !asked.some((w) => y.has(root(w)));
   });
@@ -207,7 +260,7 @@ export function tidy(raw, { note, from, date, text, children, existing = {}, cal
   const cards = [];
   let same = null;
   for (const c of Array.isArray(raw) ? raw : []) {
-    const action = String(c.action || "").trim();
+    const action = noGuess(String(c.action || "").trim(), text);
     // An old card said again is not news, and neither is one in new words about another child than the note names.
     const held = action && old.find((o) => plain(o.action) === plain(action));
     if (held) { if (!held.child || childrenIn(text, [held.child]).length) same ??= held; continue; }
@@ -260,6 +313,8 @@ export const newPlace = (action, before) => action.replace(/,?\s+(?:and |but )?(
 
 /** A whole sentence about the place a thing has left goes too, once the line names the new one. A sentence that orders something is never dropped. */
 const places = (t) => [...plain(t).matchAll(/\b(?:in|on|inside|behind|under|from) (?:the |his |her |their |a |an )?((?:[\w']+ )?[\w']+)/g)].map((m) => m[1]);
+/** The note names a place of its own. */
+export const placed = (t) => places(t).length > 0;
 export function onlyNewPlace(action, before, note, children) {
   if (!before || !/\b(instead|now|moved|moves|no longer|changed|gone)\b/i.test(note)) return action;
   const fresh = places(note), moved = before.split(SENTENCE).filter((p) => meaning(p, children).some((w) => words(note).has(w))).join(" "), stale = places(moved).filter((p) => !fresh.includes(p)), parts = action.split(SENTENCE);
@@ -272,13 +327,13 @@ export function onlyNewPlace(action, before, note, children) {
 export function bothNames(action, text, children) {
   for (const a of children) for (const b of children) {
     const [x, y] = [a.split(" ")[0], b.split(" ")[0]];
-    if (a !== b && action.includes(x) && !action.includes(y) && new RegExp(`\\b${x}(?: ${a.split(" ")[1]})? and ${y}\\b`, "i").test(text)) action = action.replace(new RegExp(`\\b(?:${a}|${x})\\b`), `${x} and ${y}`);
+    if (a !== b && action.includes(x) && !action.includes(y) && new RegExp(`\\b${x}(?: ${a.split(" ")[1]})? and ${y}\\b`, "i").test(text)) action = action.replace(new RegExp(`\\b(?:${a}|${x})\\b`), `${x} and ${y}`).replace(new RegExp(`\\b(and ${y}(?: ${b.split(" ")[1]})?) (stay|go|leave|sit|come|work|help|wait|walk|play)(?:e?s)\\b`), "$1 $2");
   }
   return action;
 }
 
 /** Might this note change that older instruction? They share a word that carries meaning, or a number. A model says whether it does. */
-const DESK_WORDS = new Set("nurse teacher office ring call them does did will not off our out new now".split(" "));
+const DESK_WORDS = new Set("nurse teacher office ring call them does did will not off our out new now goes come comes coming take takes gets give gives make makes".split(" "));
 const NEW_NUMBER = /\b(number|extension|phone|line)\b/i, CALLS = /\b(call|ring|phone|dial)\b[^.!?]*?\b\d+\b/i;
 export function touches(text, action, children, sameDesk = false) {
   // "I have a new number, 26" does not say which one it was. Every line of that desk that says whom to ring is looked at.
@@ -293,6 +348,7 @@ export const along = (action, before) => ALONG.test(plain(before)) && !ALONG.tes
 
 /** The new line says where a thing is, and an older line about the same child keeps that thing somewhere else. */
 export function moved(note, action, older, children) {
+  if (/^keep [^.!?]* away from [^.!?]*\.?$/i.test(older)) return null; // "away from Anouk" is no place a thing is kept
   if (!/\b(instead|now|moved|moves|no longer|changed|today|from now on)\b/i.test(note) || !/\b(is|are|lives?|kept|keep|stays?)\b[^.!?]*\b(in|on|inside|behind|under)\b/i.test(action)) return null;
   const fresh = places(action), placeWords = new Set([...fresh, ...places(older)].flatMap((p) => p.split(" "))), y = words(older);
   const things = meaning(action, children).filter((w) => y.has(w) && !placeWords.has(w) && !DESK_WORDS.has(w));

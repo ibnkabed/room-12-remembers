@@ -1,4 +1,4 @@
-// Measures one way on the sixty mornings: node measure/run.js memory|file|news [second|third|third-tuned|fourth|fourth-tuned|fifth|tuned|--try]
+// Measures one way on the sixty mornings: node measure/run.js memory|file|news [second|third|third-tuned|fourth|fourth-tuned|fifth|fifth-tuned|tuned|--try]
 // third = the thirty written for build 0.6.0; they run without Meko, on the store every visitor of the public site has (store.js).
 // fourth = the thirty written after the third set had shown its mistakes, run the same way; third-tuned = the third again on that program.
 // fifth = thirty more, written after the fourth had shown its mistakes; fourth-tuned = the fourth again on that program.
@@ -11,8 +11,8 @@ import { DATES, morning } from "./key.js";
 import { score } from "./score.js";
 import { openShelf } from "./store.js";
 
-const way = process.argv[2], trial = process.argv.includes("--try"), set = ["second-tuned", "second", "third-tuned", "third", "fourth-tuned", "fourth", "fifth", "tuned"].find((s) => process.argv.includes(s));
-const { ROOMS } = await import(set === "fifth" ? "./rooms5/index.js" : set?.startsWith("fourth") ? "./rooms4/index.js" : set?.startsWith("third") ? "./rooms3/index.js" : set?.startsWith("second") ? "./rooms2/index.js" : "./rooms/index.js");
+const way = process.argv[2], trial = process.argv.includes("--try"), set = ["second-tuned", "second", "third-tuned", "third", "fourth-tuned", "fourth", "fifth-tuned", "fifth", "tuned"].find((s) => process.argv.includes(s));
+const { ROOMS } = await import(set?.startsWith("fifth") ? "./rooms5/index.js" : set?.startsWith("fourth") ? "./rooms4/index.js" : set?.startsWith("third") ? "./rooms3/index.js" : set?.startsWith("second") ? "./rooms2/index.js" : "./rooms/index.js");
 if (!["memory", "file", "news"].includes(way)) throw new Error("memory, file or news");
 const here = new URL("./", import.meta.url), out = new URL(`results/${trial ? "try-" : set ? `${set}-` : ""}${way}.json`, here);
 const rooms = trial ? { 0: (await import("./try.js")).default } : ROOMS, dates = trial ? DATES.slice(0, 3) : DATES;

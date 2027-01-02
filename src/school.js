@@ -1,7 +1,7 @@
 // The four agents of Room 12. Nurse, teacher and office each hold their own datapack; the substitute's agent asks them.
 import { audit } from "./audit.js";
 import { Meko } from "./meko.js";
-import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, hushed, unhushed, unasked, guessed, ends, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce, noDose, SENTENCE, shared, invented, isNews, pairOf, turnedPair, counted, recounted, broken, reopened, closedFor, ownNumber, whose, renumbered, retimed, newHour, trimmed, unlabelled } from "./rules.js";
+import { along, moved, putRight, settled, approver, childrenIn, dayOf, decide, hushed, unhushed, unasked, guessed, ends, inOrder, isPrivateQuestion, lostParts, named, plain, REASONS, newPlace, onlyNewPlace, silentDesk, asksSomething, staysHere, tidy, touches, unread, untold, writer, bare, once, notPinned, sayOnce, noDose, SENTENCE, shared, invented, isNews, pairOf, turnedPair, counted, recounted, broken, reopened, closedFor, ownNumber, whose, renumbered, retimed, newHour, moveHour, recoloured, unshared, onHisOwn, aloneNow, takesOver, keepAway, allClear, meets, orphaned, notOurs, placed, trimmed, unlabelled } from "./rules.js";
 
 export const DESKS = ["nurse", "teacher", "office"];
 
@@ -85,7 +85,7 @@ export class School {
   /** The model proposes cards for one note; the rules make them safe. */
   async split(who, id, text, date, cards, learnedBy = "", others = []) {
     const open = cards.filter((c) => c.action && (!c.date || c.date === date)), gone = new Set(open.flatMap((c) => c.replaces));
-    const now = open.filter((c) => !gone.has(c.id) && this.#due(c, date)); // what newer word has replaced is not shown to a model again
+    const now = open.filter((c) => !gone.has(c.id) && !c.unread && this.#due(c, date)); // what newer word has replaced is not shown to a model again
     const existing = Object.fromEntries(now.map((c, i) => [`c${i + 1}`, c]));
     const about = { note: id, from: who, date, text, children: this.klass.children, existing, called: this.called(who), learnedBy };
     let out;
@@ -106,7 +106,9 @@ export class School {
         else if (asksSomething(text) && !learnedBy) out = tidy([], about);
       }
       // A note says three things and a model writes down two. The order nobody carries is read again, alone.
-      const lost = out.some((c) => c.action && !c.unread) ? untold(text, out.map((c) => c.action).join(" "), this.klass.children) : [];
+      let lost = out.some((c) => c.action && !c.unread) ? untold(text, out.map((c) => c.action).join(" "), this.klass.children) : [];
+      // "She is allergic to bee stings": a model either says the reason or nothing. What to keep away is in the note's own words.
+      for (const part of [...lost]) { const keep = keepAway(part, this.klass.children); if (keep) { lost = lost.filter((p) => p !== part); out.push({ ...out.find((c) => c.action && !c.unread), id: `${id}.${out.length}`, kind: "safety", child: childrenIn(part, this.klass.children)[0], action: keep, days: [], activity: "", replaces: [] }); } }
       if (lost.length) {
         const child = childrenIn(text, this.klass.children), one = child.length === 1 ? child[0] : "";
         const again = await this.ask(SECOND.replaceAll("{called}", who), { note: text, only_this_part: lost.join(" "), child: one });
@@ -117,11 +119,11 @@ export class School {
       }
     } catch { out = tidy([], about); }
     const own = ownNumber(text), all = `${text} ${cards.map((c) => c.action).join(" ")}`;
-    for (const c of out) if (c.action && !c.unread) c.action = whose(trimmed(counted(c.action, text, this.klass.children), all, this.klass.children), own, this.called(who));
-    // "He goes there as always": the line that says where is the one to read.
+    for (const c of out) if (c.action && !c.unread) c.action = whose(notOurs(trimmed(counted(c.action, text, this.klass.children), all, this.klass.children), text, this.called(who)), own, this.called(who));
+    // "He goes there as always": the line that says where is the one to read. With a place of its own ("in the clear bag, same rule as always") the news is, and the older line gives way.
     if (/\bas (always|usual|before)\b/i.test(text)) for (const c of out) {
       const before = c.action && !c.unread && c.child && now.find((o) => o.child === c.child && !o.unread && shared(c.action, o.action, this.klass.children));
-      if (before && !out.some((o) => o !== c && o.replaces.includes(before.id))) Object.assign(c, { action: before.action, replaces: [...new Set([...c.replaces, before.id])] });
+      if (before && !out.some((o) => o !== c && o.replaces.includes(before.id))) Object.assign(c, { action: placed(text) ? c.action : before.action, replaces: [...new Set([...c.replaces, before.id])] });
     }
     const stillTrue = async (id) => { // what the newer word left out is still true, unless the newer word is against it
       const after = out.filter((c) => c.replaces.includes(id)), c = after[0];
@@ -134,6 +136,7 @@ export class School {
       if (left) c.action = named(!childrenIn(left, this.klass.children).length && childrenIn(c.action, this.klass.children).length ? `${c.action} ${left}` : `${left} ${c.action}`, c.child);
     };
     for (const old of new Set(out.flatMap((c) => c.replaces))) await stillTrue(old);
+    for (const c of out) if (c.action && !c.unread && c.replaces.length) c.action = orphaned(c.action, cards.filter((o) => c.replaces.includes(o.id) && o.kind !== "safety").map((o) => o.action), this.klass.children);
     for (const c of out) if (c.kind === "safety" && c.replaces.length && !out.some((o) => o !== c && o.child === c.child && along(o.action, "it goes wherever they go") === o.action))
       c.action = along(c.action, cards.filter((o) => c.replaces.includes(o.id)).map((o) => o.action).join(" "));
     if (!learnedBy && !out.some((c) => c.unread)) for (const old of await this.#update(who, text, date, now, out, about)) await stillTrue(old);
@@ -144,6 +147,7 @@ export class School {
       if (!c.action || !REASONS.test(c.action)) continue;
       let again = "";
       try { again = String((await this.ask(REWRITE, { instruction: c.action, must_not_say: c.action.match(REASONS)[0] })).action || ""); } catch { /* held below */ }
+      if (again && REASONS.test(again)) try { again = String((await this.ask(REWRITE, { instruction: again, must_not_say: again.match(REASONS)[0], say_instead: "what the adult does, keeps away or watches for" })).action || ""); } catch { /* held below */ }
       // Still a reason in it: the substitute is told to ring, never told less in silence.
       if (again && !REASONS.test(again) && unasked(again, text) === again) c.action = again;
       else Object.assign(c, unread(c.note, who, date, this.called(who)));
@@ -174,6 +178,19 @@ export class School {
       const action = !c.unread && !out.some((o) => o.replaces.includes(c.id)) && renumbered(c.action, own, this.called(who));
       if (action) { const { from, kind, child, days, activity, learnedBy, since } = c; out.push({ id: `${note}.${out.length}`, note, from, date, kind, child, days, activity, learnedBy, since, action, replaces: [c.id], again: true }); }
     }
+    // So do a new hour and a new colour of the same thing. A line about safety is left to the questions below.
+    for (const c of now) if (c.kind !== "safety" && !c.unread && !out.some((o) => o.replaces.includes(c.id))) {
+      const action = moveHour(text, c.action, children) || recoloured(text, c.action), first = out.find((o) => o.action && !o.again);
+      if (action) { const { from, kind, child, days, activity, learnedBy, since } = c; out.push({ id: `${note}.${out.length}`, note, from, date, kind, child, days, activity, learnedBy, since, action, replaces: [c.id], again: true }); }
+      else if (out.some((o) => o.action && !o.again && takesOver(o.action, c.action, text, date, children))) out.find((o) => o.action && !o.again && takesOver(o.action, c.action, text, date, children)).replaces.push(c.id);
+      else if (first && (unshared(text, c.action, children) || onHisOwn(text, c.action, children))) first.replaces.push(c.id);
+    }
+    for (const c of now) { const o = out.find((x) => x.action && !x.again); if (o && c.from === o.from && !out.some((x) => x.replaces.includes(c.id)) && aloneNow(text, c.action, children)) o.replaces.push(c.id); }
+    // "She can do everything like the others": the same desk said what she may not do, and says now that it is over.
+    if (allClear(text)) for (const c of now) {
+      const o = c.child && out.find((x) => x.action && !x.again && x.child === c.child);
+      if (o && c.from === o.from && !out.some((x) => x.replaces.includes(c.id)) && /\b(not|never|no|nobody|only)\b/i.test(c.action)) o.replaces.push(c.id);
+    }
     // Two children were kept apart and may now sit together: that needs no model.
     for (const c of now) if (!c.unread && !out.some((o) => o.replaces.includes(c.id))) {
       const sit = out.find((o) => o.action && turnedPair(o.action, c.action, children));
@@ -193,7 +210,9 @@ export class School {
       if (one?.[0]?.text) changed = [...(Array.isArray(changed) ? changed : []), { number: passed + 1, text: one[0].text }];
     } catch { /* it stays as it was */ }
     for (const { number, text: again } of Array.isArray(changed) ? changed : []) {
-      const old = older[number - 1], action = String(again || "").trim(), named = childrenIn(text, children);
+      const old = older[number - 1], named = childrenIn(text, children);
+      // A model that answers with another line's text has lost count. What it wrote is not this line.
+      const written = String(again || "").trim(), action = old && written && !shared(written, old.action, children) ? "" : written;
       if (!old || out.some((o) => o.replaces.includes(old.id)) || action === old.action) continue;
       if (old.child && named.length && !named.includes(old.child)) continue; // about somebody else
       const said = out.filter((c) => c.action && (!old.child || !c.child || c.child === old.child));
@@ -207,6 +226,8 @@ export class School {
       // No number and no child changed: a model that puts "paint" where "glue" stood is asked once more whether anything had to change.
       const digits = (t) => (t.match(/\d+/g) || []).sort().join();
       if (digits(action) === digits(old.action) && childrenIn(action, children).join() === childrenIn(old.action, children).join()) try { if ((await this.ask(BOTH.replace("{when}", date ? "today" : "from now on"), { older_line: old.action, newer_word: text })).both === true) continue; } catch { continue; }
+      // Another child in a line about somebody the news does not speak of in that way: one word in common is too little.
+      if (childrenIn(action, children).some((n) => !childrenIn(old.action, [n]).length) && shared(text, old.action, children) < 2) continue;
       const { from, kind, child, days, activity, learnedBy, since } = old;
       out.push({ id: `${note}.${out.length}`, note, from, date, kind, child, days, activity, learnedBy, since, action: newPlace(writer(noDose(action, `${text} ${old.action}`), this.called(who)), old.action), replaces: [old.id], again: true });
     }
@@ -218,7 +239,7 @@ export class School {
     if (!isNews(text, date)) return;
     const news = out.filter((c) => c.action && !c.again), gone = new Set(out.flatMap((c) => c.replaces));
     const of = (c) => new Set([c.child, ...childrenIn(c.action, children)].filter(Boolean));
-    const heir = (old) => news.find((c) => [...of(c)].some((n) => of(old).has(n)) && (old.child || shared(c.action, old.action, children))) || news.find((c) => shared(c.action, old.action, children) > 1);
+    const heir = (old) => news.find((c) => [...of(c)].some((n) => of(old).has(n)) && ((old.child && old.from === c.from) || meets(`${text} ${c.action}`, old.action, children) || (of(old).size > 1 && [...of(old)].every((n) => of(c).has(n))))) || news.find((c) => shared(c.action, old.action, children) > 1);
     const asked = [...out.filter((c) => c.again), ...lines.filter((c) => !gone.has(c.id))].filter((c) => c.action && !c.unread && !c.learnedBy && !out.some((o) => o !== c && o.again && o.replaces.includes(c.id)) && heir(c))
       // Nothing about safety ends unless the news is about that child.
       .filter((c) => c.kind !== "safety" || (c.child && heir(c).child === c.child)).slice(0, 8);

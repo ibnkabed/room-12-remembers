@@ -81,7 +81,7 @@ test("another hour for the same thing is asked about alone", async () => {
   assert.ok(out.some((c) => c.replaces.includes("a") && /10:30, Nora/.test(c.action)));
 });
 test("two hours that cannot both be true: the older line gets the new one, a safety line does not", async () => {
-  const run = (kind, both) => split("teacher", "Milk comes at 10:30 today.", "2027-02-03", [card("a", "teacher", "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.", { kind })], { both: (i) => ({ both: both || !/9:50/.test(i.older_line) }), cards: [{ kind: "today", child: "", action: "Milk comes at 10:30 today." }] });
+  const run = (kind, both) => split("teacher", "Today the milk is late, 10:30.", "2027-02-03", [card("a", "teacher", "At 9:50, Nora Delaney and Pavel Sokol carry the milk up.", { kind })], { both: (i) => ({ both: both || !/9:50/.test(i.older_line) }), cards: [{ kind: "today", child: "", action: "The milk is late today, 10:30." }] });
   assert.ok((await run("useful", false)).some((c) => c.replaces.includes("a") && c.action === "At 10:30, Nora Delaney and Pavel Sokol carry the milk up."));
   assert.deepEqual((await run("useful", true)).flatMap((c) => c.replaces), []);
   assert.deepEqual((await run("safety", false)).flatMap((c) => c.replaces), []);
