@@ -385,6 +385,16 @@ export const rightNames = (action, text, children) => children.reduce((t, c) => 
 /** A sentence that gives a child something to do, when no card names that child. */
 export const unnamed = (text, said, children) => staysHere(text) ? [] : String(text).split(SENTENCE).filter((p) => { const names = childrenIn(p, children); return names.length === 1 && !REASONS.test(p) && !childrenIn(said, names).length && new RegExp(`^${names[0].split(" ")[0]}(?: ${names[0].split(" ")[1]})? [a-z]+s\\b(?! (?:ill|away|off|absent|late|not)\\b)`).test(p); });
 
+/**
+ * What a substitute learned is short and in plain words, and a desk reads it before anybody else does. When a model loses it, or loses who it is about,
+ * the substitute's own words are the line. Not when they hold a reason, speak of themselves, or only tell what happened.
+ */
+export const ownLesson = (text, actions, children) => {
+  const said = actions.join(" "), names = childrenIn(text, children);
+  return text.length <= 200 && !REASONS.test(text) && !staysHere(text) && !/\b(i|me|my|we|us|our)\b/i.test(text) && /\b(when|if|works?|helps?|better|faster|easier|quieter|calmer|best)\b/i.test(text)
+    && (!said.trim() || names.some((n) => !childrenIn(said, [n]).length));
+};
+
 /** "He" helps nobody who has not met him. */
 export const named = (action, child) => child && !action.includes(child.split(" ")[0]) ? `${child}: ${action}` : action;
 

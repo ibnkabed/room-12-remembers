@@ -1,7 +1,7 @@
 // What the fifth set of mornings showed, each mistake with its own test.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { decide, aloneNow, keepAway, onHisOwn, takesOver, untold, allClear, bothNames, broken, meets, moved, moveHour, noGuess, notOurs, orphaned, recoloured, REASONS, unshared, rightNames, unnamed, withMe } from "../src/rules.js";
+import { decide, aloneNow, keepAway, onHisOwn, takesOver, untold, allClear, bothNames, broken, meets, moved, moveHour, noGuess, notOurs, orphaned, recoloured, REASONS, unshared, rightNames, unnamed, ownLesson, withMe } from "../src/rules.js";
 import { School } from "../src/school.js";
 
 const children = ["Anouk Visser", "Tomasz Zielinski", "Wanda Kowal", "Uma Krishnan", "Katya Petrova", "Pedro Alves", "Leif Hansen", "Nils Bergman", "Orla Byrne", "Emeka Nwosu", "Flora Jessop", "Yusuf Demir", "Viktor Orlov", "Sofie Jensen", "Desmond Achebe"];
@@ -133,4 +133,20 @@ test("a fuller line never swallows where a thing is, or that it goes along with 
   assert.deepEqual(said(line("a", "No nuts on Anouk's table. Keep Anouk's pen in the white box on the teacher's desk."), line("b", "The white box with Anouk's pen goes wherever the class goes. No nuts or nut products are on Anouk's table.")), ["a", "b"]);
   assert.deepEqual(said(line("a", "No nuts on Anouk's table. Keep her red bag with her pen on the hook by the door."), line("b", "The red bag with Anouk's pen goes wherever the class goes.")), ["a", "b"]);
   assert.deepEqual(said(line("a", "Anouk's pen is in the white box on the teacher's desk."), line("b", "Anouk's pen is in the white box on the teacher's desk. Take it wherever the class goes.")), ["b"]);
+});
+test("whatever was taken out on the way, she still has a name", async () => {
+  const note = "Katya had an operation and her family does not want it talked about. She needs help with her coat.";
+  const [c] = await split("nurse", note, "", [], { cards: [{ kind: "safety", child: "", action: "Do not talk about Katya's arm. If she needs help with her coat, help her." }] });
+  assert.match(c.action, /Katya/);
+  assert.match(c.action, /coat/);
+  assert.equal(c.child, "Katya Petrova");
+});
+test("what a substitute learned is not lost, and still says who it is about", async () => {
+  const text = "Group B starts much faster when Katya reads the first line aloud with them.";
+  for (const cards of [[{ kind: "private", child: "", action: "" }], [{ kind: "useful", child: "", action: "Read the first line aloud with Group B to help them start faster." }]]) {
+    const school = new School({ klass: { children, desks }, meko: {}, packs: {}, ask: async (s, i) => "existing_cards" in i ? { cards } : { action: "" } });
+    assert.deepEqual((await school.split("teacher", "n", text, "", [], "Maya Brooks")).map((c) => [c.kind, c.child, c.action, c.learnedBy]), [["useful", "Katya Petrova", text, "Maya Brooks"]]);
+  }
+  for (const t of ["Katya works better alone since her operation.", "Katya cried in my lesson.", "I think Katya works better alone.", "Katya was sad today."]) assert.ok(!ownLesson(t, [], children), t);
+  assert.ok(!ownLesson(text, ["Let Katya read the first line aloud with Group B."], children));
 });

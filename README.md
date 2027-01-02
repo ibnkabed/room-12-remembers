@@ -103,7 +103,7 @@ npm run measure:report  # the first result, added up from measure/results; add "
 
 ### 2027-01-02
 
-**Three more sets of mornings, versions 0.7 to 0.9.2.** Each set showed mistakes, and each mistake has a rule and a test now (`test/third.test.js`, `fourth.test.js`, `fifth.test.js`; 131 tests in all). What changed for a school:
+**Three more sets of mornings, versions 0.7 to 0.9.3.** Each set showed mistakes, and each mistake has a rule and a test now (`test/third.test.js`, `fourth.test.js`, `fifth.test.js`; 133 tests in all). What changed for a school:
 
 - A desk's new number reaches every line that rings that desk, without asking a model.
 - What is broken, lost, closed or used up is asked for no more, and what is open again is not called closed.
@@ -111,4 +111,5 @@ npm run measure:report  # the first result, added up from measure/results; add "
 - What a medicine is for is not said. An allergy becomes "keep bee stings away from Anouk".
 - With whom a child leaves is always safety.
 - Two lines about one child are said as one only when no place is lost, and a line written again still names the child.
+- A substitute's lesson that a model loses or blurs is kept in the substitute's own words, and a desk still has to approve it.
 - A line for Tuesday sleeps on Monday, and advice no note contains is taken out.
