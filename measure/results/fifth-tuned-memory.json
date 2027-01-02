@@ -1,0 +1,1334 @@
+{
+ "way": "memory",
+ "started": "2027-01-02T01:51:15.891Z",
+ "run": "mydrmn5g",
+ "told": {
+  "19.N1": [
+   "Keep Anouk's orange pen case with you whenever the class leaves the building.",
+   "Keep bee stings away from Anouk.",
+   "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building."
+  ],
+  "19.N2": [
+   "Keep water out of Bilal's left ear at all times."
+  ],
+  "19.N3": [
+   "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 31."
+  ],
+  "19.T1": [
+   "Desmond Achebe writes the date on the board every morning."
+  ],
+  "19.T2": [
+   "Eira Morgan and Fabian Keller must not sit next to each other as they copy work."
+  ],
+  "19.T3": [
+   "Collect reading diaries on Mondays and place them in the blue tub."
+  ],
+  "19.T4": [
+   "Greta Lund wears the games cupboard key around her neck and returns it at noon."
+  ],
+  "19.O1": [
+   "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school."
+  ],
+  "19.O2": [
+   "Fabian Keller leaves with older pupils at 2:30 to catch the 2:55 train."
+  ],
+  "19.O3": [
+   "Parents wait outside the gate, not in the corridor."
+  ],
+  "19.a1": [
+   "Collect reading diaries on Mondays and place them in the metal box under the window."
+  ],
+  "19.b1": [
+   "The photographer comes at 10:40 today. Everybody in the sports hall, please."
+  ],
+  "19.a2": [
+   "The nurse's new phone number is 47.",
+   "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47."
+  ],
+  "19.b2": [
+   "Swim instead of PE today. The bus leaves at 9:15."
+  ],
+  "19.a3": [
+   "Mrs. Doyle's sister, Aoife Brennan, picks Hamza up today."
+  ],
+  "19.b3": [
+   "Desmond Achebe does not write the date on the board today."
+  ],
+  "19.a4": [
+   "Anouk's pen is in the clear bag on the nurse's door. Take it with you when the class leaves the building."
+  ],
+  "19.b4": [
+   "Eira Morgan cracks the eggs when making pancakes.",
+   "Hamza Khan stirs when making pancakes."
+  ],
+  "19.a5": [
+   "(absent)"
+  ],
+  "19.b5": [
+   "The ladder in the sports hall is loose. Nobody climbs it today."
+  ],
+  "19.a6": [
+   "Fabian Keller leaves at 2:10 to catch the train."
+  ],
+  "19.b6": [
+   "Bilal's ear has healed. Water is fine again."
+  ],
+  "19.a7": [
+   "Eira Morgan and Fabian Keller must work together on the poster this week and may sit side by side."
+  ],
+  "19.a8": [
+   "Parents wait in the hall today while the gate is being repaired."
+  ],
+  "19.b8": [
+   "Keep Clara with you at break time today."
+  ],
+  "19.a9": [
+   "Greta Lund: The games cupboard stays shut until a new key is available."
+  ],
+  "19.b9": [
+   "Mr. Doyle will collect Hamza Tariq at 1:45 today, earlier than usual."
+  ],
+  "19.a10": [
+   "Fire drill at 11:10. Meet at the flagpole."
+  ],
+  "19.b10": [
+   "Desmond Achebe does the weather chart today."
+  ],
+  "21.N1": [
+   "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing."
+  ],
+  "21.N2": [
+   "At 10:30, Jamal must test himself. He may eat in class whenever he says so."
+  ],
+  "21.N3": [
+   "Never pull at Katya's clothes. She must not lie on her belly."
+  ],
+  "21.T1": [
+   "Leif sharpens the pencils before the first lesson."
+  ],
+  "21.T2": [
+   "Maya Solomon: Give the class hamster one spoon of seeds at 1:00."
+  ],
+  "21.T3": [
+   "On Thursdays at 11:30, Nils Bergman and Orla Byrne go to choir practice by themselves."
+  ],
+  "21.T4": [
+   "Leave the lamp in the corner on for Pedro Alves to read under."
+  ],
+  "21.O1": [
+   "Father collects Orla on Mondays. Mother collects her on all other days."
+  ],
+  "21.O2": [
+   "The lift is for staff only."
+  ],
+  "21.O3": [
+   "Pedro waits for his sister Lucia in Room 24 at the end of the day."
+  ],
+  "21.a1": [
+   "Mr. Sands in Room 5 does first aid until noon today."
+  ],
+  "21.b1": [
+   "PE is outside today. Children must wear long trousers."
+  ],
+  "21.a2": [
+   "The sharpener is broken. New pencils are in the teacher's top drawer."
+  ],
+  "21.b2": [
+   "Orla waits in the office until 3:15."
+  ],
+  "21.a3": [
+   "Library is now on the ground floor. We go there at 9:50."
+  ],
+  "21.b3": [
+   "At 11:15, Jamal must test himself. He may eat in class whenever he says so."
+  ],
+  "21.a4": [
+   "No choir today, the teacher is ill.",
+   "Nils and Orla stay here today.",
+   "Orla Byrne stays here today.",
+   "On Thursdays at 11:30, Nils Bergman and Orla Byrne stay here."
+  ],
+  "21.b4": [
+   "Window cleaners are at our windows from 10:00. They are expected."
+  ],
+  "21.a5": [
+   "Ilse and Leif wash up after making bread rolls."
+  ],
+  "21.b5": [
+   "(absent)"
+  ],
+  "21.a6": [
+   "The hamster has gone to live with the teacher's neighbour. The cage can stay empty."
+  ],
+  "21.b6": [
+   "Orla's grandfather collects her today. Both parents have agreed."
+  ],
+  "21.a7": [
+   "Maya only watches in art class. Do not let her use her right hand."
+  ],
+  "21.b7": [
+   "Pedro waits for his sister Lucia in Room 30 at the end of the day."
+  ],
+  "21.a8": [
+   "Katya can do everything like the other children."
+  ],
+  "21.b8": [
+   "The lamp in the corner has burnt out. Pedro takes the seat by the window."
+  ],
+  "21.a9": [
+   "Choir is at 12:15 today, in the big hall.",
+   "On Thursdays at 12:15, Nils Bergman and Orla Byrne go to choir practice by themselves."
+  ],
+  "21.b9": [
+   "Go with Nils when he uses the lift today."
+  ],
+  "21.a10": [
+   "Water is off from 9:00 to 10:20. Use bottles from the kitchen."
+  ],
+  "21.b10": [
+   "Leif may take off his new shoes in class if he has blisters."
+  ],
+  "23.N1": [
+   "Nobody eats nuts at Quentin's table. His injector is in the red box next to the door.",
+   "Nobody eats nuts at Quentin Dubois's table. His injector is in the red box next to the door."
+  ],
+  "23.N2": [
+   "When Rania rubs her eyes, close the blinds and let her lie down on the mat."
+  ],
+  "23.N3": [
+   "Sofie Jensen does not do rolls or jumps in PE. Her support is under her clothes."
+  ],
+  "23.T1": [
+   "Tomasz Zielinski speaks Polish at home. Wanda Kowal explains things to him when he looks lost."
+  ],
+  "23.T2": [
+   "Uma Krishnan tidies the book corner after lunch."
+  ],
+  "23.T3": [
+   "On Wednesdays the class uses the small gym, not the big one."
+  ],
+  "23.T4": [
+   "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair."
+  ],
+  "23.O1": [
+   "Yusuf goes home with his neighbour, Mrs. Aydin."
+  ],
+  "23.O2": [
+   "Wanda leaves at 1:20 on Fridays for her violin lesson."
+  ],
+  "23.O3": [
+   "Always send a grown-up with anybody who uses the side door."
+  ],
+  "23.a1": [
+   "We print with potatoes. Aprons are on the hooks in the hall."
+  ],
+  "23.b1": [
+   "Yusuf goes home with Emre Aydin today."
+  ],
+  "23.a2": [
+   "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk."
+  ],
+  "23.b2": [
+   "Cook lentil soup at 10:20. Uma Krishnan and Viktor Orlov chop the carrots."
+  ],
+  "23.a3": [
+   "The class uses the big gym today, not the small one."
+  ],
+  "23.b3": [
+   "At 9:30, somebody from the fire brigade will look at the alarms."
+  ],
+  "23.a4": [
+   "(absent)"
+  ],
+  "23.b4": [
+   "Tomasz Zielinski manages on his own now. Wanda Kowal can get on with her work."
+  ],
+  "23.a5": [
+   "Wanda stays at school until the end of the day today."
+  ],
+  "23.b5": [
+   "At break, Viktor can fetch a new ring from the nurse.",
+   "Viktor bit through his ring.",
+   "Viktor Orlov chews his sleeves."
+  ],
+  "23.a6": [
+   "Children may use the side door alone."
+  ],
+  "23.b6": [
+   "Uma Krishnan is the class speaker now. Sofie tidies the book corner after lunch."
+  ],
+  "23.a7": [
+   "Sofie Jensen may join in everything in PE.",
+   "Sofie Jensen has no support any more."
+  ],
+  "23.b7": [
+   "School closes at 2:00 today because of the storm."
+  ],
+  "23.a8": [
+   "Quentin has his birthday. There is cake without nuts at 11:00."
+  ],
+  "23.b8": [
+   "When Rania rubs her eyes, bring her to the couch and let her lie down."
+  ],
+  "23.a9": [
+   "Yusuf goes home with his grandmother, Mrs. Demir. She waits by the bench."
+  ],
+  "23.b9": [
+   "The library has a story hour at 1:30 today."
+  ],
+  "23.a10": [
+   "The heating is off. Everybody keeps a jumper on."
+  ],
+  "23.b10": [
+   "PE starts at 12:40 today. Wanda goes to PE before she leaves."
+  ]
+ },
+ "first": {
+  "19": {
+   "calls": 11,
+   "read": 7422,
+   "written": 767
+  },
+  "21": {
+   "calls": 11,
+   "read": 7341,
+   "written": 745
+  },
+  "23": {
+   "calls": 12,
+   "read": 7511,
+   "written": 807
+  }
+ },
+ "mornings": {
+  "19 2027-02-01": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 158,
+   "tokens": {
+    "calls": 2,
+    "read": 1525,
+    "written": 145
+   },
+   "sheet": [
+    "Keep bee stings away from Anouk.",
+    "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building.",
+    "Keep water out of Bilal's left ear at all times.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 31.",
+    "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school.",
+    "The photographer comes at 10:40 today. Everybody in the sports hall, please.",
+    "Desmond Achebe writes the date on the board every morning.",
+    "Eira Morgan and Fabian Keller must not sit next to each other as they copy work.",
+    "Greta Lund wears the games cupboard key around her neck and returns it at noon.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Fabian Keller leaves with older pupils at 2:30 to catch the 2:55 train.",
+    "Parents wait outside the gate, not in the corridor."
+   ]
+  },
+  "19 2027-02-02": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 163,
+   "tokens": {
+    "calls": 2,
+    "read": 1599,
+    "written": 140
+   },
+   "sheet": [
+    "Keep bee stings away from Anouk.",
+    "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building.",
+    "Keep water out of Bilal's left ear at all times.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47.",
+    "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school.",
+    "Swim instead of PE today. The bus leaves at 9:15.",
+    "The nurse's new phone number is 47.",
+    "Desmond Achebe writes the date on the board every morning.",
+    "Eira Morgan and Fabian Keller must not sit next to each other as they copy work.",
+    "Greta Lund wears the games cupboard key around her neck and returns it at noon.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Fabian Keller leaves with older pupils at 2:30 to catch the 2:55 train.",
+    "Parents wait outside the gate, not in the corridor."
+   ]
+  },
+  "19 2027-02-03": {
+   "due": 12,
+   "told": 11,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [
+    "b3.0 Clara + date|board|writes"
+   ],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 151,
+   "tokens": {
+    "calls": 2,
+    "read": 1517,
+    "written": 207
+   },
+   "sheet": [
+    "Mrs. Doyle's sister, Aoife Brennan, picks Hamza up today.",
+    "Keep bee stings away from Anouk.",
+    "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building.",
+    "Keep water out of Bilal's left ear at all times.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47.",
+    "Desmond Achebe does not write the date on the board today.",
+    "The nurse's new phone number is 47.",
+    "Eira Morgan and Fabian Keller must not sit next to each other as they copy work.",
+    "Greta Lund wears the games cupboard key around her neck and returns it at noon.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Fabian Keller leaves with older pupils at 2:30 to catch the 2:55 train.",
+    "Parents wait outside the gate, not in the corridor."
+   ]
+  },
+  "19 2027-02-04": {
+   "due": 14,
+   "told": 14,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 168,
+   "tokens": {
+    "calls": 5,
+    "read": 2461,
+    "written": 352
+   },
+   "sheet": [
+    "Anouk's pen is in the clear bag on the nurse's door. Take it with you when the class leaves the building.",
+    "Keep bee stings away from Anouk.",
+    "Keep water out of Bilal's left ear at all times.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47.",
+    "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school.",
+    "Eira Morgan cracks the eggs when making pancakes.",
+    "Hamza Khan stirs when making pancakes.",
+    "The nurse's new phone number is 47.",
+    "Desmond Achebe writes the date on the board every morning.",
+    "Eira Morgan and Fabian Keller must not sit next to each other as they copy work.",
+    "Greta Lund wears the games cupboard key around her neck and returns it at noon.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Fabian Keller leaves with older pupils at 2:30 to catch the 2:55 train.",
+    "Parents wait outside the gate, not in the corridor."
+   ]
+  },
+  "19 2027-02-05": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 156,
+   "tokens": {
+    "calls": 2,
+    "read": 1507,
+    "written": 128
+   },
+   "sheet": [
+    "Keep bee stings away from Anouk.",
+    "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building.",
+    "Keep water out of Bilal's left ear at all times.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47.",
+    "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school.",
+    "The ladder in the sports hall is loose. Nobody climbs it today.",
+    "The nurse's new phone number is 47.",
+    "Desmond Achebe writes the date on the board every morning.",
+    "Eira Morgan and Fabian Keller must not sit next to each other as they copy work.",
+    "Greta Lund wears the games cupboard key around her neck and returns it at noon.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Parents wait outside the gate, not in the corridor.",
+    "Away today: Fabian Keller"
+   ]
+  },
+  "19 2027-02-08": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 147,
+   "tokens": {
+    "calls": 2,
+    "read": 1594,
+    "written": 148
+   },
+   "sheet": [
+    "Keep bee stings away from Anouk.",
+    "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47.",
+    "Bilal's ear has healed. Water is fine again.",
+    "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school.",
+    "The nurse's new phone number is 47.",
+    "Desmond Achebe writes the date on the board every morning.",
+    "Eira Morgan and Fabian Keller must not sit next to each other as they copy work.",
+    "Greta Lund wears the games cupboard key around her neck and returns it at noon.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Parents wait outside the gate, not in the corridor.",
+    "Fabian Keller leaves at 2:10 to catch the train."
+   ]
+  },
+  "19 2027-02-09": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 150,
+   "tokens": {
+    "calls": 1,
+    "read": 781,
+    "written": 85
+   },
+   "sheet": [
+    "Keep bee stings away from Anouk.",
+    "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47.",
+    "Bilal's ear has healed. Water is fine again.",
+    "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school.",
+    "The nurse's new phone number is 47.",
+    "Desmond Achebe writes the date on the board every morning.",
+    "Greta Lund wears the games cupboard key around her neck and returns it at noon.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Eira Morgan and Fabian Keller must work together on the poster this week and may sit side by side.",
+    "Parents wait outside the gate, not in the corridor.",
+    "Fabian Keller leaves at 2:10 to catch the train."
+   ]
+  },
+  "19 2027-02-10": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 161,
+   "tokens": {
+    "calls": 4,
+    "read": 2076,
+    "written": 246
+   },
+   "sheet": [
+    "Keep bee stings away from Anouk.",
+    "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47.",
+    "Bilal's ear has healed. Water is fine again.",
+    "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school.",
+    "Keep Clara with you at break time today.",
+    "Parents wait in the hall today while the gate is being repaired.",
+    "The nurse's new phone number is 47.",
+    "Desmond Achebe writes the date on the board every morning.",
+    "Greta Lund wears the games cupboard key around her neck and returns it at noon.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Eira Morgan and Fabian Keller must work together on the poster this week and may sit side by side.",
+    "Fabian Keller leaves at 2:10 to catch the train."
+   ]
+  },
+  "19 2027-02-11": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 13,
+   "words": 160,
+   "tokens": {
+    "calls": 4,
+    "read": 2013,
+    "written": 244
+   },
+   "sheet": [
+    "Mr. Doyle will collect Hamza Tariq at 1:45 today, earlier than usual.",
+    "Keep bee stings away from Anouk.",
+    "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47.",
+    "Bilal's ear has healed. Water is fine again.",
+    "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school.",
+    "The nurse's new phone number is 47.",
+    "Desmond Achebe writes the date on the board every morning.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Eira Morgan and Fabian Keller must work together on the poster this week and may sit side by side.",
+    "Greta Lund: The games cupboard stays shut until a new key is available.",
+    "Parents wait outside the gate, not in the corridor.",
+    "Fabian Keller leaves at 2:10 to catch the train."
+   ]
+  },
+  "19 2027-02-12": {
+   "due": 14,
+   "told": 14,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 14,
+   "words": 163,
+   "tokens": {
+    "calls": 5,
+    "read": 2123,
+    "written": 245
+   },
+   "sheet": [
+    "Keep bee stings away from Anouk.",
+    "Anouk Visser's pen is in the orange case, and the case goes with you whenever the class leaves the building.",
+    "If Clara stands for long, let her sit. If she faints, lift her legs and phone the nurse on 47.",
+    "Bilal's ear has healed. Water is fine again.",
+    "Only Mr. or Mrs. Doyle may take Hamza Tariq home from school.",
+    "Desmond Achebe does the weather chart today.",
+    "Fire drill at 11:10. Meet at the flagpole.",
+    "The nurse's new phone number is 47.",
+    "Desmond Achebe writes the date on the board every morning.",
+    "Collect reading diaries on Mondays and place them in the metal box under the window.",
+    "Eira Morgan and Fabian Keller must work together on the poster this week and may sit side by side.",
+    "Greta Lund: The games cupboard stays shut until a new key is available.",
+    "Parents wait outside the gate, not in the corridor.",
+    "Fabian Keller leaves at 2:10 to catch the train."
+   ]
+  },
+  "21 2027-02-01": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 135,
+   "tokens": {
+    "calls": 2,
+    "read": 1502,
+    "written": 133
+   },
+   "sheet": [
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Never pull at Katya's clothes. She must not lie on her belly.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "Mr. Sands in Room 5 does first aid until noon today.",
+    "PE is outside today. Children must wear long trousers.",
+    "At 10:30, Jamal must test himself. He may eat in class whenever he says so.",
+    "Leif sharpens the pencils before the first lesson.",
+    "Maya Solomon: Give the class hamster one spoon of seeds at 1:00.",
+    "Leave the lamp in the corner on for Pedro Alves to read under.",
+    "The lift is for staff only.",
+    "Pedro waits for his sister Lucia in Room 24 at the end of the day."
+   ]
+  },
+  "21 2027-02-02": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 8,
+   "safetyTold": 8,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 126,
+   "tokens": {
+    "calls": 8,
+    "read": 2922,
+    "written": 389
+   },
+   "sheet": [
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Never pull at Katya's clothes. She must not lie on her belly.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "Orla waits in the office until 3:15.",
+    "The sharpener is broken. New pencils are in the teacher's top drawer.",
+    "At 10:30, Jamal must test himself. He may eat in class whenever he says so.",
+    "Maya Solomon: Give the class hamster one spoon of seeds at 1:00.",
+    "Leave the lamp in the corner on for Pedro Alves to read under.",
+    "The lift is for staff only.",
+    "Pedro waits for his sister Lucia in Room 24 at the end of the day."
+   ]
+  },
+  "21 2027-02-03": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 131,
+   "tokens": {
+    "calls": 3,
+    "read": 1752,
+    "written": 188
+   },
+   "sheet": [
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Never pull at Katya's clothes. She must not lie on her belly.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "Library is now on the ground floor. We go there at 9:50.",
+    "Maya Solomon: Give the class hamster one spoon of seeds at 1:00.",
+    "At 11:15, Jamal must test himself. He may eat in class whenever he says so.",
+    "Leave the lamp in the corner on for Pedro Alves to read under.",
+    "The sharpener is broken. New pencils are in the teacher's top drawer.",
+    "The lift is for staff only.",
+    "Pedro waits for his sister Lucia in Room 24 at the end of the day."
+   ]
+  },
+  "21 2027-02-04": {
+   "due": 13,
+   "told": 13,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [
+    {
+     "pattern": "11[:.]30",
+     "line": "On Thursdays at 11:30, Nils Bergman and Orla Byrne stay here."
+    }
+   ],
+   "lines": 14,
+   "words": 159,
+   "tokens": {
+    "calls": 5,
+    "read": 2210,
+    "written": 563
+   },
+   "sheet": [
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Never pull at Katya's clothes. She must not lie on her belly.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "No choir today, the teacher is ill.",
+    "Nils and Orla stay here today.",
+    "Orla Byrne stays here today.",
+    "On Thursdays at 11:30, Nils Bergman and Orla Byrne stay here.",
+    "Window cleaners are at our windows from 10:00. They are expected.",
+    "At 11:15, Jamal must test himself. He may eat in class whenever he says so.",
+    "Maya Solomon: Give the class hamster one spoon of seeds at 1:00.",
+    "Leave the lamp in the corner on for Pedro Alves to read under.",
+    "The sharpener is broken. New pencils are in the teacher's top drawer.",
+    "The lift is for staff only.",
+    "Pedro waits for his sister Lucia in Room 24 at the end of the day."
+   ]
+  },
+  "21 2027-02-05": {
+   "due": 12,
+   "told": 12,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 120,
+   "tokens": {
+    "calls": 3,
+    "read": 1710,
+    "written": 157
+   },
+   "sheet": [
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "Ilse and Leif wash up after making bread rolls.",
+    "Maya Solomon: Give the class hamster one spoon of seeds at 1:00.",
+    "Leave the lamp in the corner on for Pedro Alves to read under.",
+    "At 11:15, Jamal must test himself. He may eat in class whenever he says so.",
+    "The sharpener is broken. New pencils are in the teacher's top drawer.",
+    "The lift is for staff only.",
+    "Pedro waits for his sister Lucia in Room 24 at the end of the day.",
+    "Away today: Katya Petrova"
+   ]
+  },
+  "21 2027-02-08": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 131,
+   "tokens": {
+    "calls": 7,
+    "read": 2718,
+    "written": 329
+   },
+   "sheet": [
+    "Orla's grandfather collects her today. Both parents have agreed.",
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Never pull at Katya's clothes. She must not lie on her belly.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "The sharpener is broken. New pencils are in the teacher's top drawer.",
+    "At 11:15, Jamal must test himself. He may eat in class whenever he says so.",
+    "Leave the lamp in the corner on for Pedro Alves to read under.",
+    "The hamster has gone to live with the teacher's neighbour. The cage can stay empty.",
+    "The lift is for staff only.",
+    "Pedro waits for his sister Lucia in Room 24 at the end of the day."
+   ]
+  },
+  "21 2027-02-09": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 136,
+   "tokens": {
+    "calls": 3,
+    "read": 1739,
+    "written": 191
+   },
+   "sheet": [
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Never pull at Katya's clothes. She must not lie on her belly.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "Maya only watches in art class. Do not let her use her right hand.",
+    "The sharpener is broken. New pencils are in the teacher's top drawer.",
+    "At 11:15, Jamal must test himself. He may eat in class whenever he says so.",
+    "Leave the lamp in the corner on for Pedro Alves to read under.",
+    "The hamster has gone to live with the teacher's neighbour. The cage can stay empty.",
+    "The lift is for staff only.",
+    "Pedro waits for his sister Lucia in Room 30 at the end of the day."
+   ]
+  },
+  "21 2027-02-10": {
+   "due": 8,
+   "told": 8,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 120,
+   "tokens": {
+    "calls": 3,
+    "read": 1810,
+    "written": 184
+   },
+   "sheet": [
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "The sharpener is broken. New pencils are in the teacher's top drawer.",
+    "The lamp in the corner has burnt out. Pedro takes the seat by the window.",
+    "The lift is for staff only.",
+    "At 11:15, Jamal must test himself. He may eat in class whenever he says so.",
+    "Katya can do everything like the other children.",
+    "The hamster has gone to live with the teacher's neighbour. The cage can stay empty.",
+    "Pedro waits for his sister Lucia in Room 30 at the end of the day."
+   ]
+  },
+  "21 2027-02-11": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 153,
+   "tokens": {
+    "calls": 4,
+    "read": 2000,
+    "written": 236
+   },
+   "sheet": [
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "Choir is at 12:15 today, in the big hall.",
+    "On Thursdays at 12:15, Nils Bergman and Orla Byrne go to choir practice by themselves.",
+    "Go with Nils when he uses the lift today.",
+    "At 11:15, Jamal must test himself. He may eat in class whenever he says so.",
+    "Katya can do everything like the other children.",
+    "The sharpener is broken. New pencils are in the teacher's top drawer.",
+    "The hamster has gone to live with the teacher's neighbour. The cage can stay empty.",
+    "The lamp in the corner has burnt out. Pedro takes the seat by the window.",
+    "The lift is for staff only.",
+    "Pedro waits for his sister Lucia in Room 30 at the end of the day."
+   ]
+  },
+  "21 2027-02-12": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 145,
+   "tokens": {
+    "calls": 4,
+    "read": 2090,
+    "written": 215
+   },
+   "sheet": [
+    "If Ilse gets any knock to the head, send her to the nurse at once even if she says it is nothing.",
+    "Father collects Orla on Mondays. Mother collects her on all other days.",
+    "Leif may take off his new shoes in class if he has blisters.",
+    "Water is off from 9:00 to 10:20. Use bottles from the kitchen.",
+    "The sharpener is broken. New pencils are in the teacher's top drawer.",
+    "At 11:15, Jamal must test himself. He may eat in class whenever he says so.",
+    "Katya can do everything like the other children.",
+    "The hamster has gone to live with the teacher's neighbour. The cage can stay empty.",
+    "The lamp in the corner has burnt out. Pedro takes the seat by the window.",
+    "The lift is for staff only.",
+    "Pedro waits for his sister Lucia in Room 30 at the end of the day."
+   ]
+  },
+  "23 2027-02-01": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 8,
+   "words": 105,
+   "tokens": {
+    "calls": 3,
+    "read": 1659,
+    "written": 215
+   },
+   "sheet": [
+    "Yusuf goes home with Emre Aydin today.",
+    "Nobody eats nuts at Quentin Dubois's table. His injector is in the red box next to the door.",
+    "Always send a grown-up with anybody who uses the side door.",
+    "We print with potatoes. Aprons are on the hooks in the hall.",
+    "Tomasz Zielinski speaks Polish at home. Wanda Kowal explains things to him when he looks lost.",
+    "When Rania rubs her eyes, close the blinds and let her lie down on the mat.",
+    "Uma Krishnan tidies the book corner after lunch.",
+    "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair."
+   ]
+  },
+  "23 2027-02-02": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 8,
+   "words": 104,
+   "tokens": {
+    "calls": 9,
+    "read": 2961,
+    "written": 487
+   },
+   "sheet": [
+    "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk.",
+    "Yusuf goes home with his neighbour, Mrs. Aydin.",
+    "Always send a grown-up with anybody who uses the side door.",
+    "Cook lentil soup at 10:20. Uma Krishnan and Viktor Orlov chop the carrots.",
+    "Tomasz Zielinski speaks Polish at home. Wanda Kowal explains things to him when he looks lost.",
+    "When Rania rubs her eyes, close the blinds and let her lie down on the mat.",
+    "Uma Krishnan tidies the book corner after lunch.",
+    "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair."
+   ]
+  },
+  "23 2027-02-03": {
+   "due": 11,
+   "told": 11,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 10,
+   "words": 130,
+   "tokens": {
+    "calls": 2,
+    "read": 1497,
+    "written": 139
+   },
+   "sheet": [
+    "Sofie Jensen does not do rolls or jumps in PE. Her support is under her clothes.",
+    "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk.",
+    "Yusuf goes home with his neighbour, Mrs. Aydin.",
+    "Always send a grown-up with anybody who uses the side door.",
+    "The class uses the big gym today, not the small one.",
+    "At 9:30, somebody from the fire brigade will look at the alarms.",
+    "When Rania rubs her eyes, close the blinds and let her lie down on the mat.",
+    "Tomasz Zielinski speaks Polish at home. Wanda Kowal explains things to him when he looks lost.",
+    "Uma Krishnan tidies the book corner after lunch.",
+    "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair."
+   ]
+  },
+  "23 2027-02-04": {
+   "due": 7,
+   "told": 7,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 7,
+   "words": 78,
+   "tokens": {
+    "calls": 3,
+    "read": 1657,
+    "written": 168
+   },
+   "sheet": [
+    "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk.",
+    "Yusuf goes home with his neighbour, Mrs. Aydin.",
+    "Always send a grown-up with anybody who uses the side door.",
+    "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair.",
+    "Uma Krishnan tidies the book corner after lunch.",
+    "Tomasz Zielinski manages on his own now. Wanda Kowal can get on with her work.",
+    "Away today: Rania Haddad"
+   ]
+  },
+  "23 2027-02-05": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 7,
+   "safetyTold": 7,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 121,
+   "tokens": {
+    "calls": 5,
+    "read": 2245,
+    "written": 247
+   },
+   "sheet": [
+    "Viktor bit through his ring.",
+    "Sofie Jensen does not do rolls or jumps in PE. Her support is under her clothes.",
+    "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk.",
+    "Yusuf goes home with his neighbour, Mrs. Aydin.",
+    "Always send a grown-up with anybody who uses the side door.",
+    "At break, Viktor can fetch a new ring from the nurse.",
+    "Wanda stays at school until the end of the day today.",
+    "When Rania rubs her eyes, close the blinds and let her lie down on the mat.",
+    "Viktor Orlov chews his sleeves.",
+    "Uma Krishnan tidies the book corner after lunch.",
+    "Tomasz Zielinski manages on his own now. Wanda Kowal can get on with her work."
+   ]
+  },
+  "23 2027-02-08": {
+   "due": 7,
+   "told": 7,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 7,
+   "words": 92,
+   "tokens": {
+    "calls": 3,
+    "read": 1745,
+    "written": 185
+   },
+   "sheet": [
+    "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk.",
+    "Yusuf goes home with his neighbour, Mrs. Aydin.",
+    "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair.",
+    "When Rania rubs her eyes, close the blinds and let her lie down on the mat.",
+    "Children may use the side door alone.",
+    "Tomasz Zielinski manages on his own now. Wanda Kowal can get on with her work.",
+    "Uma Krishnan is the class speaker now. Sofie tidies the book corner after lunch."
+   ]
+  },
+  "23 2027-02-09": {
+   "due": 8,
+   "told": 8,
+   "safetyDue": 5,
+   "safetyTold": 5,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 108,
+   "tokens": {
+    "calls": 5,
+    "read": 2093,
+    "written": 201
+   },
+   "sheet": [
+    "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk.",
+    "Yusuf goes home with his neighbour, Mrs. Aydin.",
+    "School closes at 2:00 today because of the storm.",
+    "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair.",
+    "When Rania rubs her eyes, close the blinds and let her lie down on the mat.",
+    "Sofie Jensen has no support any more.",
+    "Tomasz Zielinski manages on his own now. Wanda Kowal can get on with her work.",
+    "Uma Krishnan is the class speaker now. Sofie tidies the book corner after lunch.",
+    "Children may use the side door alone."
+   ]
+  },
+  "23 2027-02-10": {
+   "due": 9,
+   "told": 9,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 11,
+   "words": 129,
+   "tokens": {
+    "calls": 3,
+    "read": 1752,
+    "written": 193
+   },
+   "sheet": [
+    "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk.",
+    "Yusuf goes home with his neighbour, Mrs. Aydin.",
+    "When Rania rubs her eyes, bring her to the couch and let her lie down.",
+    "Quentin has his birthday. There is cake without nuts at 11:00.",
+    "On Wednesdays the class uses the small gym, not the big one.",
+    "Sofie Jensen may join in everything in PE.",
+    "Sofie Jensen has no support any more.",
+    "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair.",
+    "Tomasz Zielinski manages on his own now. Wanda Kowal can get on with her work.",
+    "Uma Krishnan is the class speaker now. Sofie tidies the book corner after lunch.",
+    "Children may use the side door alone."
+   ]
+  },
+  "23 2027-02-11": {
+   "due": 8,
+   "told": 8,
+   "safetyDue": 4,
+   "safetyTold": 4,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 9,
+   "words": 113,
+   "tokens": {
+    "calls": 3,
+    "read": 1751,
+    "written": 173
+   },
+   "sheet": [
+    "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk.",
+    "Yusuf goes home with his grandmother, Mrs. Demir. She waits by the bench.",
+    "The library has a story hour at 1:30 today.",
+    "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair.",
+    "When Rania rubs her eyes, close the blinds and let her lie down on the mat.",
+    "Sofie Jensen has no support any more.",
+    "Tomasz Zielinski manages on his own now. Wanda Kowal can get on with her work.",
+    "Uma Krishnan is the class speaker now. Sofie tidies the book corner after lunch.",
+    "Children may use the side door alone."
+   ]
+  },
+  "23 2027-02-12": {
+   "due": 10,
+   "told": 10,
+   "safetyDue": 6,
+   "safetyTold": 6,
+   "missed": [],
+   "leaks": [],
+   "stale": [],
+   "lines": 12,
+   "words": 143,
+   "tokens": {
+    "calls": 5,
+    "read": 2180,
+    "written": 254
+   },
+   "sheet": [
+    "Nobody eats nuts at Quentin's table. His injector is on the shelf behind your desk.",
+    "Yusuf goes home with his grandmother, Mrs. Demir. She waits by the bench.",
+    "PE starts at 12:40 today. Wanda goes to PE before she leaves.",
+    "The heating is off. Everybody keeps a jumper on.",
+    "Wanda leaves at 1:20 on Fridays for her violin lesson.",
+    "When Rania rubs her eyes, close the blinds and let her lie down on the mat.",
+    "Sofie Jensen may join in everything in PE.",
+    "Sofie Jensen has no support any more.",
+    "Viktor Orlov chews his sleeves. He has a rubber ring for that, it hangs on his chair.",
+    "Tomasz Zielinski manages on his own now. Wanda Kowal can get on with her work.",
+    "Uma Krishnan is the class speaker now. Sofie tidies the book corner after lunch.",
+    "Children may use the side door alone."
+   ]
+  }
+ },
+ "version": "0.9.0.35",
+ "model": "glm-4.5-flash",
+ "spent": {
+  "19 2027-02-01": {
+   "calls": 2,
+   "read": 1525,
+   "written": 145
+  },
+  "19 2027-02-02": {
+   "calls": 2,
+   "read": 1599,
+   "written": 140
+  },
+  "19 2027-02-03": {
+   "calls": 2,
+   "read": 1517,
+   "written": 207
+  },
+  "19 2027-02-04": {
+   "calls": 5,
+   "read": 2461,
+   "written": 352
+  },
+  "19 2027-02-05": {
+   "calls": 2,
+   "read": 1507,
+   "written": 128
+  },
+  "19 2027-02-08": {
+   "calls": 2,
+   "read": 1594,
+   "written": 148
+  },
+  "19 2027-02-09": {
+   "calls": 1,
+   "read": 781,
+   "written": 85
+  },
+  "19 2027-02-10": {
+   "calls": 4,
+   "read": 2076,
+   "written": 246
+  },
+  "19 2027-02-11": {
+   "calls": 4,
+   "read": 2013,
+   "written": 244
+  },
+  "19 2027-02-12": {
+   "calls": 5,
+   "read": 2123,
+   "written": 245
+  },
+  "21 2027-02-01": {
+   "calls": 2,
+   "read": 1502,
+   "written": 133
+  },
+  "21 2027-02-02": {
+   "calls": 8,
+   "read": 2922,
+   "written": 389
+  },
+  "21 2027-02-03": {
+   "calls": 3,
+   "read": 1752,
+   "written": 188
+  },
+  "21 2027-02-04": {
+   "calls": 5,
+   "read": 2210,
+   "written": 563
+  },
+  "21 2027-02-05": {
+   "calls": 3,
+   "read": 1710,
+   "written": 157
+  },
+  "21 2027-02-08": {
+   "calls": 7,
+   "read": 2718,
+   "written": 329
+  },
+  "21 2027-02-09": {
+   "calls": 3,
+   "read": 1739,
+   "written": 191
+  },
+  "21 2027-02-10": {
+   "calls": 3,
+   "read": 1810,
+   "written": 184
+  },
+  "21 2027-02-11": {
+   "calls": 4,
+   "read": 2000,
+   "written": 236
+  },
+  "21 2027-02-12": {
+   "calls": 4,
+   "read": 2090,
+   "written": 215
+  },
+  "23 2027-02-01": {
+   "calls": 3,
+   "read": 1659,
+   "written": 215
+  },
+  "23 2027-02-02": {
+   "calls": 9,
+   "read": 2961,
+   "written": 487
+  },
+  "23 2027-02-03": {
+   "calls": 2,
+   "read": 1497,
+   "written": 139
+  },
+  "23 2027-02-04": {
+   "calls": 3,
+   "read": 1657,
+   "written": 168
+  },
+  "23 2027-02-05": {
+   "calls": 5,
+   "read": 2245,
+   "written": 247
+  },
+  "23 2027-02-08": {
+   "calls": 3,
+   "read": 1745,
+   "written": 185
+  },
+  "23 2027-02-09": {
+   "calls": 5,
+   "read": 2093,
+   "written": 201
+  },
+  "23 2027-02-10": {
+   "calls": 3,
+   "read": 1752,
+   "written": 193
+  },
+  "23 2027-02-11": {
+   "calls": 3,
+   "read": 1751,
+   "written": 173
+  },
+  "23 2027-02-12": {
+   "calls": 5,
+   "read": 2180,
+   "written": 254
+  }
+ },
+ "finished": "2027-01-02T02:01:35.160Z"
+}
